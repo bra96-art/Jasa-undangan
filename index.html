@@ -1,30 +1,117 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jasa Undangan - Dashboard</title>
+<title>Embra Invitation - Dashboard Pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;background:#f5f5f5;padding:20px}
-.card{background:#fff;padding:20px;border-radius:12px;max-width:400px;margin:auto}
-input,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;box-sizing:border-box}
-button{background:#111;color:#fff;border:none;cursor:pointer}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fdf6f0,#f3e8d8)}
+.serif{font-family:'Playfair Display',serif}
+.card{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid #ead9c2}
+input,textarea,select{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #e5d5bd;background:#fffaf4;outline:none;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:#b48a4f;box-shadow:0 0 0 4px rgba(180,138,79,.15)}
+.btn{background:linear-gradient(135deg,#b48a4f,#8c6a3a);color:#fff;font-weight:600;padding:14px;border-radius:12px;width:100%;transition:.2s;box-shadow:0 10px 20px rgba(180,138,79,.3)}
+.btn:hover{transform:translateY(-2px)}
+.preview{background:linear-gradient(180deg,#fffaf4,#fdf0dc);border:1.5px dashed #d4b48a}
+label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8c6a3a}
 </style>
 </head>
-<body>
-<div class="card">
-<h2>Dashboard Undangan</h2>
-<input id="nama" placeholder="Nama Pengantin">
-<input id="pasangan" placeholder="Nama Pasangan">
-<input id="tanggal" type="date">
-<button onclick="simpan()">Simpan Undangan</button>
-<p id="msg"></p>
+<body class="min-h-screen p-4 md:p-8">
+<div class="max-w-5xl mx-auto">
+  <div class="text-center mb-6">
+    <p class="text-xs tracking-[.3em] text-[#b48a4f] font-semibold">EMBRA INVITATION</p>
+    <h1 class="serif text-3xl md:text-4xl text-[#3d2c17] mt-1">Dashboard Undangan Pro</h1>
+    <p class="text-sm text-gray-500 mt-1">Buat undangan digital elegan dalam 1 menit</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="card rounded-3xl p-6 shadow-xl">
+      <h2 class="serif text-xl mb-4">✏️ Data Pengantin</h2>
+      <label>Nama Pengantin Wanita</label>
+      <input id="nama" placeholder="cth: Siti Nurhaliza" class="mt-1 mb-3" oninput="updatePreview()">
+      <label>Nama Pasangan Pria</label>
+      <input id="pasangan" placeholder="cth: Ahmad Fauzi" class="mt-1 mb-3" oninput="updatePreview()">
+      <label>Tanggal Acara</label>
+      <input id="tanggal" type="date" class="mt-1 mb-3" onchange="updatePreview()">
+      <label>Lokasi Acara</label>
+      <input id="lokasi" placeholder="cth: Gedung Serbaguna, Jakarta" class="mt-1 mb-3" oninput="updatePreview()">
+      <label>Pesan / Quotes</label>
+      <textarea id="pesan" rows="2" placeholder="Tulis quotes romantis..." class="mt-1 mb-4" oninput="updatePreview()"></textarea>
+      <label>Tema</label>
+      <select id="tema" class="mt-1 mb-5" onchange="updatePreview()">
+        <option value="gold">🌿 Gold Elegant</option>
+        <option value="pink">🌸 Pink Soft</option>
+        <option value="blue">💙 Blue Navy</option>
+      </select>
+      <button class="btn" onclick="simpan()">💾 Simpan Undangan</button>
+      <p id="msg" class="text-center text-sm mt-3 font-medium"></p>
+      <button onclick="copyLink()" class="w-full mt-2 py-3 rounded-xl border-2 border-[#b48a4f] text-[#8c6a3a] font-semibold text-sm">🔗 Copy Link Undangan</button>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold tracking-widest text-[#b48a4f] mb-2">👀 LIVE PREVIEW</p>
+      <div id="previewCard" class="preview rounded-3xl p-6 text-center shadow-xl min-h-[420px] flex flex-col justify-center">
+        <p class="text-xs tracking-[.3em] text-[#b48a4f]">THE WEDDING OF</p>
+        <h2 id="pNama" class="serif text-3xl text-[#3d2c17] mt-3">Nama Pengantin</h2>
+        <p class="serif text-2xl text-[#b48a4f] my-1">&</p>
+        <h2 id="pPasangan" class="serif text-3xl text-[#3d2c17]">Pasangan</h2>
+        <div class="w-16 h-[2px] bg-[#b48a4f] mx-auto my-4"></div>
+        <p id="pTanggal" class="font-medium">Pilih tanggal acara</p>
+        <p id="pLokasi" class="text-sm text-gray-500">Lokasi acara</p>
+        <p id="pPesan" class="italic text-sm text-gray-600 mt-3">"Love is the master key..."</p>
+        <div class="mt-5 flex justify-center gap-2 text-xs">
+          <span class="bg-white px-3 py-2 rounded-full shadow">📅 <span id="cdH">--</span> Hari</span>
+          <span class="bg-white px-3 py-2 rounded-full shadow">⏰ <span id="cdJ">--</span> Jam</span>
+          <span class="bg-white px-3 py-2 rounded-full shadow">⏱️ <span id="cdM">--</span> Menit</span>
+        </div>
+      </div>
+      <p class="text-center text-xs text-gray-400 mt-3">Powered by Embra Invitation • Vercel + Firebase</p>
+    </div>
+  </div>
 </div>
+
+<script>
+function formatTanggal(v){
+  if(!v) return "Pilih tanggal acara";
+  return new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function updatePreview(){
+  document.getElementById('pNama').innerText = document.getElementById('nama').value || 'Nama Pengantin';
+  document.getElementById('pPasangan').innerText = document.getElementById('pasangan').value || 'Pasangan';
+  document.getElementById('pTanggal').innerText = formatTanggal(document.getElementById('tanggal').value);
+  document.getElementById('pLokasi').innerText = document.getElementById('lokasi').value || 'Lokasi acara';
+  document.getElementById('pPesan').innerText = '"' + (document.getElementById('pesan').value || 'Love is the master key...') + '"';
+  const tema = document.getElementById('tema').value;
+  const card = document.getElementById('previewCard');
+  if(tema==='pink') card.style.background='linear-gradient(180deg,#fff5f7,#ffe4ec)';
+  else if(tema==='blue') card.style.background='linear-gradient(180deg,#f0f6ff,#dbeafe)';
+  else card.style.background='linear-gradient(180deg,#fffaf4,#fdf0dc)';
+  hitungCountdown();
+}
+function hitungCountdown(){
+  const t = document.getElementById('tanggal').value;
+  if(!t) return;
+  const diff = new Date(t+'T00:00:00') - new Date();
+  if(diff<0) return;
+  document.getElementById('cdH').innerText = Math.floor(diff/86400000);
+  document.getElementById('cdJ').innerText = Math.floor(diff/3600000)%24;
+  document.getElementById('cdM').innerText = Math.floor(diff/60000)%60;
+}
+function copyLink(){
+  const nama = document.getElementById('nama').value || 'Pengantin';
+  const link = location.origin + '/?untuk=' + encodeURIComponent(nama);
+  navigator.clipboard.writeText(link);
+  document.getElementById('msg').innerText = '✅ Link tercopy: ' + link;
+  document.getElementById('msg').style.color='green';
+}
+setInterval(hitungCountdown,1000);
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyCwd5kCXPhm9JTNbpAuUYCxoADDzRfXZxM",
   authDomain: "jasa-undangan.firebaseapp.com",
@@ -33,20 +120,23 @@ const firebaseConfig = {
   messagingSenderId: "506125177260",
   appId: "1:506125177260:web:662b31895113ff6cd62a09"
 };
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 window.simpan = async () => {
-  const nama = document.getElementById('nama').value;
-  const pasangan = document.getElementById('pasangan').value;
+  const nama = document.getElementById('nama').value.trim();
+  const pasangan = document.getElementById('pasangan').value.trim();
   const tanggal = document.getElementById('tanggal').value;
-  try {
-    await addDoc(collection(db, "undangan"), {nama, pasangan, tanggal, createdAt: new Date()});
-    document.getElementById('msg').innerText = "Berhasil disimpan bro!";
-  } catch(e) {
-    document.getElementById('msg').innerText = "Gagal: " + e.message;
-  }
+  const lokasi = document.getElementById('lokasi').value.trim();
+  const pesan = document.getElementById('pesan').value.trim();
+  const tema = document.getElementById('tema').value;
+  const msg = document.getElementById('msg');
+  if(!nama || !pasangan || !tanggal){ msg.innerText='⚠️ Nama, Pasangan & Tanggal wajib diisi bro!'; msg.style.color='red'; return; }
+  msg.innerText='⏳ Menyimpan...'; msg.style.color='#8c6a3a';
+  try{
+    await addDoc(collection(db,"undangan"),{nama,pasangan,tanggal,lokasi,pesan,tema,createdAt:new Date()});
+    msg.innerText='✅ Berhasil disimpan bro! Undangan Pro lu udah live 🔥';
+    msg.style.color='green';
+  }catch(e){ msg.innerText='Gagal: '+e.message; msg.style.color='red'; }
 }
 </script>
 </body>
