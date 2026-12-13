@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasa Undangan - Dashboard</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;padding:20px}
+.card{background:#fff;padding:20px;border-radius:12px;max-width:400px;margin:auto}
+input,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;box-sizing:border-box}
+button{background:#111;color:#fff;border:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Dashboard Undangan</h2>
+<input id="nama" placeholder="Nama Pengantin">
+<input id="pasangan" placeholder="Nama Pasangan">
+<input id="tanggal" type="date">
+<button onclick="simpan()">Simpan Undangan</button>
+<p id="msg"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// GANTI BAGIAN INI DENGAN firebaseConfig PUNYA LU
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY_LU_DISINI",
+  authDomain: "PASTE_DISINI",
+  projectId: "PASTE_DISINI",
+  storageBucket: "PASTE_DISINI",
+  messagingSenderId: "PASTE_DISINI",
+  appId: "PASTE_DISINI"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.simpan = async () => {
+  const nama = document.getElementById('nama').value;
+  const pasangan = document.getElementById('pasangan').value;
+  const tanggal = document.getElementById('tanggal').value;
+  try {
+    await addDoc(collection(db, "undangan"), {nama, pasangan, tanggal, createdAt: new Date()});
+    document.getElementById('msg').innerText = "Berhasil disimpan bro!";
+  } catch(e) {
+    document.getElementById('msg').innerText = "Gagal: " + e.message;
+  }
+}
+</script>
+</body>
+</html>
