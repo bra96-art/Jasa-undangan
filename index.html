@@ -16,69 +16,32 @@ input:focus,textarea:focus{border-color:#b48a4f}
 .btn-soft{background:#fdf0dc;color:#8c6a3a;padding:12px;border-radius:12px;font-weight:600}
 label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8c6a3a;display:block;margin-top:6px}
 .upload{border:2px dashed #d4b48a;border-radius:16px;padding:18px;text-align:center;background:#fffaf4;cursor:pointer}
-.menu-box{background:#fff;border-radius:20px;padding:20px 10px;text-align:center;border:1px solid #f0e6d6;box-shadow:0 8px 20px rgba(61,44,23,.05);cursor:pointer;transition:.2s}
+.menu-box{background:#fff;border-radius:20px;padding:20px 10px;text-align:center;border:1px solid #f0e6d6;box-shadow:0 8px 20px rgba(61,44,23,.05);cursor:pointer}
 .menu-box:active{transform:scale(.96)}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(26,26,46,.97);backdrop-filter:blur(10px);color:#fff;display:flex;justify-content:space-around;padding:10px 0 16px;z-index:50;border-top:1px solid rgba(212,180,138,.4)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(26,26,46,.97);color:#fff;display:flex;justify-content:space-around;padding:10px 0 16px;z-index:50;border-top:1px solid rgba(212,180,138,.4)}
 .bottom-nav button{font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#b8b8c8}
 .bottom-nav button.active{color:#d4b48a}
-.hero{background:linear-gradient(135deg,#1a1a2e 0%,#2d2416 100%);border-radius:24px;padding:22px;color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#1a1a2e,#2d2416);border-radius:24px;padding:22px;color:#fff;position:relative;overflow:hidden}
 .hero:before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(212,180,138,.35),transparent 70%)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(212,180,138,.15);color:#d4b48a;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600}
+.pill{display:inline-flex;background:rgba(212,180,138,.15);color:#d4b48a;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600}
 </style>
 </head>
 <body class="pb-28">
-
-<!-- TAMU PUBLIK -->
 <div id="guestPage" class="hidden">
   <iframe id="guestFrame" class="w-full" style="height:100dvh;border:0" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-  <div id="guestFallback" class="hidden max-w-md mx-auto p-4">
-    <div class="card text-center"><h2 id="gNama" class="serif text-2xl"></h2><p id="gTgl" class="text-[#8c6a3a] font-bold mt-2"></p></div>
-  </div>
+  <div id="guestFallback" class="hidden max-w-md mx-auto p-4"><div class="card text-center"><h2 id="gNama" class="serif text-2xl"></h2><p id="gTgl" class="text-[#8c6a3a] font-bold mt-2"></p></div></div>
 </div>
-
-<!-- LOGIN -->
 <div id="loginPage" class="min-h-screen flex items-center justify-center p-4" style="background:linear-gradient(135deg,#141422,#2d2416)">
   <div class="w-full max-w-sm">
-    <div class="text-center text-white mb-6">
-      <p class="tracking-[.5em] text-[10px] text-[#d4b48a] font-semibold">EMBRA INVITATION</p>
-      <h1 class="serif text-4xl mt-2">Undangan Digital<br>Elegan & Berkelas</h1>
-      <p class="text-sm text-white/60 mt-2">Buat, edit, dan bagikan undangan cantik dalam hitungan menit</p>
-    </div>
-    <div class="card">
-      <input id="email" placeholder="Email">
-      <input id="pass" type="password" placeholder="Sandi">
-      <button class="btn-gold" onclick="loginEmail()">Masuk Dashboard</button>
-      <button onclick="loginGoogle()" class="w-full mt-2 py-3 rounded-xl border font-semibold text-sm">🔵 Masuk dengan Google</button>
-      <p id="msgLogin" class="text-sm mt-3 text-center"></p>
-      <p class="text-center text-xs text-gray-400 mt-3">Belum punya akun? Hubungi admin via WhatsApp</p>
-    </div>
+    <div class="text-center text-white mb-6"><p class="tracking-[.5em] text-[10px] text-[#d4b48a] font-semibold">EMBRA INVITATION</p><h1 class="serif text-4xl mt-2">Undangan Digital<br>Elegan & Berkelas</h1><p class="text-sm text-white/60 mt-2">Buat, edit, dan bagikan undangan cantik dalam hitungan menit</p></div>
+    <div class="card"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Sandi"><button class="btn-gold" onclick="loginEmail()">Masuk Dashboard</button><button onclick="loginGoogle()" class="w-full mt-2 py-3 rounded-xl border font-semibold text-sm">🔵 Masuk dengan Google</button><p id="msgLogin" class="text-sm mt-3 text-center"></p><p class="text-center text-xs text-gray-400 mt-3">Belum punya akun? Hubungi admin via WhatsApp</p></div>
   </div>
 </div>
-
-<!-- APP -->
 <div id="appPage" class="hidden">
-<header class="bg-[#141422]/95 backdrop-blur text-white px-4 py-4 flex justify-between items-center sticky top-0 z-40">
-  <div class="flex items-center gap-3">
-    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#d4b48a] to-[#8c6a3a] flex items-center justify-center font-bold serif">E</div>
-    <div><p class="font-bold leading-none">Embra<span class="text-[#d4b48a]">Invitation</span></p><p id="roleLabel" class="text-[10px] text-gray-400 tracking-widest mt-1">DASHBOARD</p></div>
-  </div>
-  <button onclick="logout()" class="text-xs bg-white/10 px-3 py-2 rounded-full">Logout</button>
-</header>
-
+<header class="bg-[#141422]/95 text-white px-4 py-4 flex justify-between items-center sticky top-0 z-40"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#d4b48a] to-[#8c6a3a] flex items-center justify-center font-bold serif">E</div><div><p class="font-bold leading-none">Embra<span class="text-[#d4b48a]">Invitation</span></p><p id="roleLabel" class="text-[10px] text-gray-400 tracking-widest mt-1">DASHBOARD</p></div></div><button onclick="logout()" class="text-xs bg-white/10 px-3 py-2 rounded-full">Logout</button></header>
 <div class="max-w-md mx-auto p-4">
-
-<!-- HOME -->
 <div id="page-home">
-  <div class="hero mt-2">
-    <span class="pill">✨ Dashboard Pelanggan</span>
-    <h1 class="serif text-2xl mt-3" id="judulHome">Undangan Saya</h1>
-    <p id="paketSaya" class="text-sm text-white/70 mt-1">Memuat paket...</p>
-    <div class="flex gap-2 mt-4">
-      <button onclick="showPage('edit')" class="flex-1 bg-[#d4b48a] text-[#141422] py-3 rounded-xl font-bold text-sm">+ Buat Undangan</button>
-      <button onclick="showPage('undangan')" class="flex-1 bg-white/10 py-3 rounded-xl font-semibold text-sm">👁️ Preview</button>
-    </div>
-  </div>
-
+  <div class="hero mt-2"><span class="pill">✨ Dashboard Pelanggan</span><h1 class="serif text-2xl mt-3" id="judulHome">Undangan Saya</h1><p id="paketSaya" class="text-sm text-white/70 mt-1">Memuat paket...</p><div class="flex gap-2 mt-4"><button onclick="showPage('edit')" class="flex-1 bg-[#d4b48a] text-[#141422] py-3 rounded-xl font-bold text-sm">+ Buat Undangan</button><button onclick="showPage('undangan')" class="flex-1 bg-white/10 py-3 rounded-xl font-semibold text-sm">👁️ Preview</button></div></div>
   <div class="grid grid-cols-3 gap-3 mt-5">
     <div class="menu-box" onclick="showPage('undangan')"><div class="text-3xl">📄</div><p class="text-xs font-semibold mt-1">Undangan</p><p class="text-[10px] text-gray-400">Preview & Edit</p></div>
     <div class="menu-box" onclick="showPage('edit')"><div class="text-3xl">✏️</div><p class="text-xs font-semibold mt-1">Edit</p><p class="text-[10px] text-gray-400">Nama, Foto, Lagu</p></div>
@@ -87,232 +50,76 @@ label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercas
     <div class="menu-box" onclick="showPage('upgrade')" id="boxUpgrade"><div class="text-3xl">🚀</div><p class="text-xs font-semibold mt-1">Upgrade</p><p class="text-[10px] text-gray-400">Paket Premium</p></div>
     <div class="menu-box hidden" id="boxBoss" onclick="showPage('boss')"><div class="text-3xl">👑</div><p class="text-xs font-semibold mt-1">Boss</p><p class="text-[10px] text-gray-400">Template</p></div>
   </div>
-
-  <h3 class="serif text-lg mt-6 mb-2">Undangan Terbaru</h3>
-  <div id="listUndanganHome" class="space-y-4"></div>
+  <h3 class="serif text-lg mt-6 mb-2">Undangan Terbaru</h3><div id="listUndanganHome" class="space-y-4"></div>
 </div>
-
-<!-- UNDANGAN -->
-<div id="page-undangan" class="hidden">
-  <h1 class="serif text-2xl">Undangan Saya</h1>
-  <p class="text-sm text-gray-400">Klik Preview buat liat tampilan tamu, Edit buat ubah isi</p>
-  <div class="card mt-3"><input id="cariUndangan" placeholder="🔍 Cari undangan..." oninput="renderList()"><button class="btn-gold" onclick="showPage('edit')">+ Buat Undangan Baru</button></div>
-  <div id="listUndangan" class="mt-4 space-y-4"></div>
-</div>
-
-<!-- OVERVIEW -->
-<div id="page-overview" class="hidden">
-  <h1 class="serif text-2xl">Overview</h1>
-  <div class="grid grid-cols-2 gap-3 mt-4">
-    <div class="card text-center"><div class="text-3xl">📋</div><p class="font-bold mt-1">Aktif</p></div>
-    <div class="card text-center"><div class="text-3xl">💐</div><p id="ovPaket" class="font-bold mt-1 text-sm">-</p></div>
-    <div class="card text-center"><div class="text-3xl">📅</div><p id="ovTanggal" class="font-bold mt-1 text-sm">-</p></div>
-    <div class="card text-center"><div class="text-3xl">✉️</div><p id="ovTotal" class="font-bold mt-1">0</p></div>
-  </div>
-  <div class="card mt-3"><p class="font-bold serif">Tips biar makin banyak yang dateng:</p><p class="text-sm text-gray-500 mt-1">Bagikan link tamu personal ke WA, tamu yang ngisi Buku Tamu akan muncul otomatis di dashboard lu.</p><button onclick="showPage('bagikan')" class="btn-gold mt-3">Ke Halaman Bagikan</button></div>
-</div>
-
-<!-- EDIT -->
+<div id="page-undangan" class="hidden"><h1 class="serif text-2xl">Undangan Saya</h1><p class="text-sm text-gray-400">Klik Preview buat liat tampilan tamu, Edit buat ubah isi</p><div class="card mt-3"><input id="cariUndangan" placeholder="🔍 Cari undangan..." oninput="renderList()"><button class="btn-gold" onclick="showPage('edit')">+ Buat Undangan Baru</button></div><div id="listUndangan" class="mt-4 space-y-4"></div></div>
+<div id="page-overview" class="hidden"><h1 class="serif text-2xl">Overview</h1><div class="grid grid-cols-2 gap-3 mt-4"><div class="card text-center"><div class="text-3xl">📋</div><p class="font-bold mt-1">Aktif</p></div><div class="card text-center"><div class="text-3xl">💐</div><p id="ovPaket" class="font-bold mt-1 text-sm">-</p></div><div class="card text-center"><div class="text-3xl">📅</div><p id="ovTanggal" class="font-bold mt-1 text-sm">-</p></div><div class="card text-center"><div class="text-3xl">✉️</div><p id="ovTotal" class="font-bold mt-1">0</p></div></div><div class="card mt-3"><p class="font-bold serif">Tips biar makin banyak yang dateng:</p><p class="text-sm text-gray-500 mt-1">Bagikan link tamu personal ke WA, tamu yang ngisi Buku Tamu akan muncul otomatis di dashboard lu.</p><button onclick="showPage('bagikan')" class="btn-gold mt-3">Ke Halaman Bagikan</button></div></div>
 <div id="page-edit" class="hidden">
   <div class="flex justify-between items-center"><h1 class="serif text-2xl">Edit Undangan</h1><button onclick="previewDariEdit()" class="bg-[#141422] text-white px-4 py-2 rounded-full text-xs font-bold">👁️ Preview</button></div>
   <p class="text-sm text-gray-400">Semua yang lu edit disini langsung berubah ke tamu bro</p>
   <div class="card mt-3">
     <label>Template Paket Lu (Dikunci Boss)</label><div id="templateTerkunci" class="mb-3"></div>
-
-    <label>Judul Cover / Nama di Cover</label><input id="judulCover" placeholder="Contoh: Embra & Novi">
+    <label>Judul Cover / Nama di Cover</label><input id="judulCover" placeholder="Contoh: Zaid & Hindun">
     <label>Pesan Pembuka / Sambutan</label><textarea id="pembuka" rows="3"></textarea>
     <label>Kata di Cover Bawah Nama Tamu</label><textarea id="coverInvite" rows="2"></textarea>
     <label>Kata di Kotak Countdown</label><textarea id="homeInvite" rows="2"></textarea>
-
-    <label>Foto Cover - Upload dari HP ke Catbox</label>
-    <div class="upload" onclick="document.getElementById('fileFotoCover').click()">📸 Klik Pilih Foto Cover<input id="fileFotoCover" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'fotoCover')"></div>
-    <input id="fotoCover" placeholder="Link foto cover">
+    <label>Foto Cover - Upload dari HP ke Catbox</label><div class="upload" onclick="document.getElementById('fileFotoCover').click()">📸 Klik Pilih Foto Cover<input id="fileFotoCover" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'fotoCover')"></div><input id="fotoCover" placeholder="Link foto cover">
     <label>Foto Home</label><div class="upload" onclick="document.getElementById('fileFotoHome').click()">🏠 Klik Pilih Foto Home<input id="fileFotoHome" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'fotoHome')"></div><input id="fotoHome">
     <label>Foto Wanita</label><div class="upload" onclick="document.getElementById('fileFotoWanita').click()">👰 Klik Pilih Foto Wanita<input id="fileFotoWanita" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'fotoWanita')"></div><input id="fotoWanita">
     <label>Foto Pria</label><div class="upload" onclick="document.getElementById('fileFotoPria').click()">🤵 Klik Pilih Foto Pria<input id="fileFotoPria" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'fotoPria')"></div><input id="fotoPria">
     <label>Foto Penutup</label><div class="upload" onclick="document.getElementById('fileFotoPenutup').click()">✨ Klik Pilih Foto Penutup<input id="fileFotoPenutup" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'fotoPenutup')"></div><input id="fotoPenutup">
     <label>QRIS - Upload dari HP</label><div class="upload" onclick="document.getElementById('fileQris').click()">▣ Klik Pilih QRIS<input id="fileQris" type="file" accept="image/*" class="hidden" onchange="uploadFotoCatbox(this,'qris')"></div><input id="qris">
-
-    <label>Nama Wanita Lengkap</label><input id="nama">
-    <label>Nama Panggilan Wanita (buat penutup)</label><input id="namaPanggilW">
-    <label>Nama Ayah Wanita</label><input id="ayahW"><label>Nama Ibu Wanita</label><input id="ibuW">
-    <label>Nama Pria Lengkap</label><input id="pasangan">
-    <label>Nama Panggilan Pria</label><input id="namaPanggilP">
-    <label>Nama Ayah Pria</label><input id="ayahP"><label>Nama Ibu Pria</label><input id="ibuP">
-
-    <label>Tanggal Acara</label><input id="tanggal" type="date">
-    <label>Jam Akad - Teks Tampil</label><input id="jamAkad" placeholder="Pukul 09.00 WIB s.d Selesai">
-    <label>Tempat Akad</label><input id="tempatAkad">
-    <label>Alamat Akad</label><textarea id="alamatAkad" rows="2"></textarea>
-    <label>Link Maps Akad</label><input id="mapsAkad">
-    <label>Jam Resepsi</label><input id="jamResepsi">
-    <label>Tempat Resepsi</label><input id="tempatResepsi">
-    <label>Alamat Resepsi</label><textarea id="alamatResepsi" rows="2"></textarea>
-    <label>Link Maps Resepsi</label><input id="mapsResepsi">
-
-    <label>🎵 Lagu - Pilih File dari HP (Catbox) ATAU Paste Link</label>
-    <div class="upload" onclick="document.getElementById('fileLagu').click()">📁 Klik Pilih MP3 dari HP<input id="fileLagu" type="file" accept="audio/*" class="hidden" onchange="uploadLaguCatbox(this)"></div>
-    <p id="namaLagu" class="text-xs text-center text-[#8c6a3a] mt-2"></p>
-    <p class="text-center text-xs text-gray-400 my-2">— ATAU —</p>
-    <input id="laguUrl" placeholder="Paste link MP3 disini" oninput="previewLinkLagu(this.value)">
-    <audio id="previewLagu" controls class="w-full mt-2 hidden"></audio>
-
-    <label>Pesan Penutup Simpel</label><textarea id="penutupSimple" rows="2"></textarea>
-    <label>Pesan Penutup</label><textarea id="penutup" rows="2"></textarea>
-    <label>Terjemah Ayat</label><textarea id="ayat" rows="2"></textarea>
-    <label>Kata Galeri</label><textarea id="kataSimpel" rows="2"></textarea>
-    <label>Judul Buku Tamu</label><input id="judulBukuTamu">
-    <label>Sub Judul Buku Tamu</label><textarea id="subBukuTamu" rows="2"></textarea>
-
-    <label>Amplop - Bank 1</label><input id="bank1" placeholder="DANA / BCA">
-    <label>Nomor 1</label><input id="norek1"><label>Atas Nama 1</label><input id="atasNama1">
-    <label>Bank 2</label><input id="bank2"><label>Nomor 2</label><input id="norek2"><label>Atas Nama 2</label><input id="atasNama2">
-
-    <div class="grid grid-cols-2 gap-2 mt-3">
-      <button class="btn-gold" onclick="simpan()">💾 Simpan</button>
-      <button onclick="previewDariEdit()" class="bg-[#141422] text-white py-3 rounded-xl font-bold">👁️ Preview</button>
-    </div>
-    <p id="msg" class="text-center text-sm mt-2"></p>
+    <label>Nama Wanita Lengkap</label><input id="nama"><label>Nama Panggilan Wanita</label><input id="namaPanggilW"><label>Nama Ayah Wanita</label><input id="ayahW"><label>Nama Ibu Wanita</label><input id="ibuW">
+    <label>Nama Pria Lengkap</label><input id="pasangan"><label>Nama Panggilan Pria</label><input id="namaPanggilP"><label>Nama Ayah Pria</label><input id="ayahP"><label>Nama Ibu Pria</label><input id="ibuP">
+    <label>Tanggal Acara</label><input id="tanggal" type="date"><label>Jam Akad - Teks Tampil</label><input id="jamAkad" placeholder="Pukul 09.00 WIB s.d Selesai"><label>Tempat Akad</label><input id="tempatAkad"><label>Alamat Akad</label><textarea id="alamatAkad" rows="2"></textarea><label>Link Maps Akad</label><input id="mapsAkad">
+    <label>Jam Resepsi</label><input id="jamResepsi"><label>Tempat Resepsi</label><input id="tempatResepsi"><label>Alamat Resepsi</label><textarea id="alamatResepsi" rows="2"></textarea><label>Link Maps Resepsi</label><input id="mapsResepsi">
+    <label>🎵 Lagu - Pilih File dari HP (Catbox) ATAU Paste Link</label><div class="upload" onclick="document.getElementById('fileLagu').click()">📁 Klik Pilih MP3 dari HP<input id="fileLagu" type="file" accept="audio/*" class="hidden" onchange="uploadLaguCatbox(this)"></div><p id="namaLagu" class="text-xs text-center text-[#8c6a3a] mt-2"></p><p class="text-center text-xs text-gray-400 my-2">— ATAU —</p><input id="laguUrl" placeholder="Paste link MP3 disini" oninput="previewLinkLagu(this.value)"><audio id="previewLagu" controls class="w-full mt-2 hidden"></audio>
+    <label>Pesan Penutup Simpel</label><textarea id="penutupSimple" rows="2"></textarea><label>Pesan Penutup</label><textarea id="penutup" rows="2"></textarea><label>Terjemah Ayat</label><textarea id="ayat" rows="2"></textarea><label>Kata Galeri</label><textarea id="kataSimpel" rows="2"></textarea><label>Judul Buku Tamu</label><input id="judulBukuTamu"><label>Sub Judul Buku Tamu</label><textarea id="subBukuTamu" rows="2"></textarea>
+    <label>Amplop - Bank 1</label><input id="bank1" placeholder="DANA / BCA"><label>Nomor 1</label><input id="norek1"><label>Atas Nama 1</label><input id="atasNama1"><label>Bank 2</label><input id="bank2"><label>Nomor 2</label><input id="norek2"><label>Atas Nama 2</label><input id="atasNama2">
+    <div class="grid grid-cols-2 gap-2 mt-3"><button class="btn-gold" onclick="simpan()">💾 Simpan</button><button onclick="previewDariEdit()" class="bg-[#141422] text-white py-3 rounded-xl font-bold">👁️ Preview</button></div><p id="msg" class="text-center text-sm mt-2"></p>
   </div>
 </div>
-
-<!-- BAGIKAN -->
 <div id="page-bagikan" class="hidden">
   <h1 class="serif text-2xl text-center">Bagikan & Buku Tamu</h1>
   <div class="card mt-3">
     <p class="text-center text-sm text-gray-400"><span id="jmlTamu">0</span> tamu • <span id="jmlUcapan">0</span> RSVP masuk</p>
     <div class="grid grid-cols-2 gap-2 mt-3"><button onclick="tambahTamu()" class="btn-gold">+ Tambah Tamu</button><button onclick="importTamu()" class="btn-soft">⬆ Import</button><button onclick="editTeks()" class="btn-soft">💬 Teks WA</button><button onclick="alert('1. Edit undangan, 2. Tambah tamu, 3. Bagikan. Tamu ngisi RSVP setelah Buka Undangan')" class="btn-soft">❗ Tutorial</button></div>
-    <input id="cariTamu" placeholder="🔍 Cari nama / WA" oninput="renderTamu()">
-    <div id="listTamu" class="space-y-2 mt-2"></div>
+    <input id="cariTamu" placeholder="🔍 Cari nama / WA" oninput="renderTamu()"><div id="listTamu" class="space-y-2 mt-2"></div>
     <div class="grid grid-cols-3 gap-2 mt-4"><button onclick="exportKontak()" class="btn-soft text-xs">📇 Kontak</button><button onclick="exportExcel()" class="btn-soft text-xs">📊 Excel</button><button onclick="exportDoc()" class="btn-soft text-xs">📄 Doc</button></div>
     <button onclick="bagikanSemuaWA()" class="w-full mt-3 py-3 rounded-xl bg-[#25D366] text-white font-semibold">💬 Bagikan Semua via WA</button>
-    <div class="border-t mt-5 pt-4">
-      <p class="font-bold serif text-lg">📖 Buku Tamu / RSVP - Firebase</p>
-      <p class="text-xs text-gray-400">Tamu ngisi SETELAH Buka Undangan, langsung masuk kesini. Hapus disini = ilang ke semua tamu.</p>
-      <input id="btNama" placeholder="Nama Tamu"><select id="btHadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select><input id="btJumlah" type="number" value="1"><textarea id="btUcapan" rows="2" placeholder="Ucapan..."></textarea>
-      <button onclick="tambahUcapanFirebase()" class="btn-gold">Kirim ke Buku Tamu (Firebase)</button>
-      <div class="flex gap-2 mt-3"><button onclick="loadUcapanFirebase()" class="btn-soft flex-1 text-sm">🔄 Refresh</button><button onclick="exportRsvp()" class="btn-soft flex-1 text-sm">⬇ Export RSVP</button></div>
-      <div id="listUcapan" class="mt-3 space-y-2"></div>
-    </div>
+    <div class="border-t mt-5 pt-4"><p class="font-bold serif text-lg">📖 Buku Tamu / RSVP - Firebase</p><p class="text-xs text-gray-400">Tamu ngisi SETELAH Buka Undangan, langsung masuk kesini. Hapus disini = ilang ke semua tamu.</p><input id="btNama" placeholder="Nama Tamu"><select id="btHadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select><input id="btJumlah" type="number" value="1"><textarea id="btUcapan" rows="2" placeholder="Ucapan..."></textarea><button onclick="tambahUcapanFirebase()" class="btn-gold">Kirim ke Buku Tamu (Firebase)</button><div class="flex gap-2 mt-3"><button onclick="loadUcapanFirebase()" class="btn-soft flex-1 text-sm">🔄 Refresh</button><button onclick="exportRsvp()" class="btn-soft flex-1 text-sm">⬇ Export RSVP</button></div><div id="listUcapan" class="mt-3 space-y-2"></div></div>
   </div>
 </div>
-
-<div id="page-upgrade" class="hidden"><h1 class="serif text-2xl">Upgrade Paket</h1><p class="text-sm text-gray-400">Pilih paket yang lebih mewah, pelanggan lain udah banyak yang upgrade bro</p><div id="listPaketUpgrade" class="mt-4 space-y-3"></div></div>
-
-<!-- BOSS -->
+<div id="page-upgrade" class="hidden"><h1 class="serif text-2xl">Upgrade Paket</h1><p class="text-sm text-gray-400">Pilih paket yang lebih mewah</p><div id="listPaketUpgrade" class="mt-4 space-y-3"></div></div>
 <div id="page-boss" class="hidden">
   <h1 class="serif text-2xl">👑 Panel Boss</h1>
-  <div class="card mt-3">
-    <h3 class="font-bold">Buat Paket Baru + Paste HTML Template</h3>
-    <p class="text-xs text-gray-400">Paste HTML yang udah gua bersihin tadi disini. Nama & foto udah kosong, nanti keisi dari dashboard pelanggan.</p>
-    <input id="tmplNama" placeholder="Nama Paket cth: Paket Biru Emas">
-    <input id="tmplHarga" type="number" placeholder="Harga 750000">
-    <label>Cover Paket - Upload ke Catbox</label>
-    <div class="upload" onclick="document.getElementById('fileCoverTmpl').click()">🖼️ Klik Upload Cover<input id="fileCoverTmpl" type="file" accept="image/*" class="hidden" onchange="uploadCoverCatbox(this)"></div>
-    <img id="previewCoverTmpl" class="w-full h-32 object-cover rounded-xl mt-2 hidden"><input id="tmplCover" readonly placeholder="Link cover">
-    <label>Lagu Paket - Upload ke Catbox ATAU paste link</label>
-    <div class="upload" onclick="document.getElementById('fileLaguTmpl').click()">🎵 Klik Pilih Lagu dari HP<input id="fileLaguTmpl" type="file" accept="audio/*" class="hidden" onchange="uploadLaguTmplCatbox(this)"></div>
-    <p id="tmplLaguInfo" class="text-xs text-center mt-1"></p>
-    <input id="tmplLagu" placeholder="Atau paste link lagu disini" oninput="document.getElementById('tmplLaguInfo').innerText=this.value?'🔗 Link lagu terisi':'Belum ada lagu'">
-    <label>Paste FULL HTML Desain (DOCTYPE sampe /html)</label>
-    <textarea id="tmplHtml" class="font-mono text-[11px] bg-[#141422] text-cyan-200 h-40" placeholder="<!DOCTYPE html>... paste disini ..."></textarea>
-    <div class="grid grid-cols-2 gap-2"><button class="btn-gold" onclick="simpanTemplate()">💾 Simpan Paket</button><button onclick="previewTemplateBoss()" class="bg-[#141422] text-white rounded-xl font-bold">👁️ Preview Template</button></div>
-    <p id="msgTmpl" class="text-center text-sm mt-2"></p>
-  </div>
+  <div class="card mt-3"><h3 class="font-bold">Buat Paket Baru + Paste HTML Template</h3><p class="text-xs text-gray-400">Paste HTML yang udah gua bersihin disini. Nama & foto udah kosong, nanti keisi dari dashboard pelanggan. Contoh preview pakai Zaid & Hindun.</p><input id="tmplNama" placeholder="Nama Paket cth: Paket Hijau Emas"><input id="tmplHarga" type="number" placeholder="Harga 750000"><label>Cover Paket - Upload ke Catbox</label><div class="upload" onclick="document.getElementById('fileCoverTmpl').click()">🖼️ Klik Upload Cover<input id="fileCoverTmpl" type="file" accept="image/*" class="hidden" onchange="uploadCoverCatbox(this)"></div><img id="previewCoverTmpl" class="w-full h-32 object-cover rounded-xl mt-2 hidden"><input id="tmplCover" readonly placeholder="Link cover"><label>Lagu Paket - Upload ke Catbox ATAU paste link</label><div class="upload" onclick="document.getElementById('fileLaguTmpl').click()">🎵 Klik Pilih Lagu dari HP<input id="fileLaguTmpl" type="file" accept="audio/*" class="hidden" onchange="uploadLaguTmplCatbox(this)"></div><p id="tmplLaguInfo" class="text-xs text-center mt-1"></p><input id="tmplLagu" placeholder="Atau paste link lagu disini" oninput="document.getElementById('tmplLaguInfo').innerText=this.value?'🔗 Link lagu terisi':'Belum ada lagu'"><label>Paste FULL HTML Desain (DOCTYPE sampe /html)</label><textarea id="tmplHtml" class="font-mono text-[11px] bg-[#141422] text-cyan-200 h-40" placeholder="<!DOCTYPE html>... paste disini ..."></textarea><div class="grid grid-cols-2 gap-2"><button class="btn-gold" onclick="simpanTemplate()">💾 Simpan Paket</button><button onclick="previewTemplateBoss()" class="bg-[#141422] text-white rounded-xl font-bold">👁️ Preview Template</button></div><p id="msgTmpl" class="text-center text-sm mt-2"></p></div>
   <div class="card mt-3"><h3 class="font-bold">Semua Paket</h3><div id="listTemplate" class="mt-2 space-y-2"></div></div>
   <div class="card mt-3"><h3 class="font-bold">Buat Akun Pelanggan</h3><input id="newEmail" placeholder="Email"><input id="newPass" placeholder="Sandi"><label>Pilih Paket</label><select id="newPaket"></select><button class="btn-gold" onclick="buatPelanggan()">+ Buat Pelanggan</button></div>
   <div class="card mt-3"><h3 class="font-bold">Semua Pelanggan</h3><div id="listUser" class="mt-2 space-y-2"></div></div>
   <div class="card mt-3"><h3 class="font-bold">Semua Undangan</h3><div id="listAll" class="mt-2 space-y-2"></div></div>
 </div>
-
 </div>
-<nav class="bottom-nav">
-  <button onclick="showPage('home')" id="nav-home" class="active"><span class="text-xl">🏠</span>Home</button>
-  <button onclick="showPage('undangan')" id="nav-undangan"><span class="text-xl">📄</span>Undangan</button>
-  <button onclick="showPage('edit')" id="nav-edit"><span class="text-xl">✏️</span>Edit</button>
-  <button onclick="showPage('bagikan')" id="nav-bagikan"><span class="text-xl">🔗</span>Bagikan</button>
-  <button onclick="showPage('boss')" id="nav-boss" class="hidden"><span class="text-xl">👑</span>Boss</button>
-</nav>
+<nav class="bottom-nav"><button onclick="showPage('home')" id="nav-home" class="active"><span class="text-xl">🏠</span>Home</button><button onclick="showPage('undangan')" id="nav-undangan"><span class="text-xl">📄</span>Undangan</button><button onclick="showPage('edit')" id="nav-edit"><span class="text-xl">✏️</span>Edit</button><button onclick="showPage('bagikan')" id="nav-bagikan"><span class="text-xl">🔗</span>Bagikan</button><button onclick="showPage('boss')" id="nav-boss" class="hidden"><span class="text-xl">👑</span>Boss</button></nav>
 </div>
-
 <div id="modalPreview" class="fixed inset-0 bg-black/85 hidden z-[60] flex-col"><div class="flex justify-between items-center p-3 text-white"><b>👁️ Preview - Tampilan Tamu</b><button onclick="closePreview()" class="bg-white/20 px-4 py-2 rounded-full text-sm">✕ Tutup</button></div><iframe id="iframePreview" class="flex-1 w-full bg-white" sandbox="allow-scripts allow-same-origin"></iframe></div>
 <div id="modalTamu" class="fixed inset-0 bg-black/50 hidden items-end z-50"><div class="bg-white w-full rounded-t-3xl p-5"><div class="flex justify-between"><h3 class="font-bold">Tambah Tamu</h3><button onclick="closeModal()">✕</button></div><input id="tNama" placeholder="Nama"><input id="tWa" placeholder="WA 62..."><button onclick="simpanTamuFirebase()" class="btn-gold mt-2">Simpan ke Firebase</button></div></div>
-
 <script>
-let tamu=[];let undanganLocal=[];let templatesLocal=[];let ucapanLocal=[];let paketSayaId=localStorage.getItem('embra_paket_saya')||'';let guestData=null;let guestId=null;let guestTemplate=null;
-function showPage(p){
-  if(p==='home'){document.getElementById('page-home').classList.remove('hidden');['undangan','overview','edit','bagikan','upgrade','boss'].forEach(id=>document.getElementById('page-'+id)?.classList.add('hidden'));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));document.getElementById('nav-home')?.classList.add('active');renderList();window.scrollTo(0,0);return}
-  ['home','undangan','overview','edit','bagikan','upgrade','boss'].forEach(id=>{const el=document.getElementById('page-'+id);if(el)el.classList.toggle('hidden',id!==p)});
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  const nav=document.getElementById('nav-'+p);if(nav)nav.classList.add('active');
-  if(p==='undangan')renderList();if(p==='overview')renderOverview();
-  if(p==='bagikan'){loadTamuFirebase();loadUcapanFirebase()}
-  if(p==='boss')renderBoss();if(p==='upgrade')renderUpgrade();if(p==='edit')renderTemplateTerkunci();
-  window.scrollTo(0,0);
-}
+let tamu=[];let undanganLocal=[];let templatesLocal=[];let ucapanLocal=[];let paketSayaId=localStorage.getItem('embra_paket_saya')||'';let guestData=null;let guestId=null;
+function showPage(p){if(p==='home'){document.getElementById('page-home').classList.remove('hidden');['undangan','overview','edit','bagikan','upgrade','boss'].forEach(id=>document.getElementById('page-'+id)?.classList.add('hidden'));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));document.getElementById('nav-home')?.classList.add('active');renderList();window.scrollTo(0,0);return}['home','undangan','overview','edit','bagikan','upgrade','boss'].forEach(id=>{const el=document.getElementById('page-'+id);if(el)el.classList.toggle('hidden',id!==p)});document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));const nav=document.getElementById('nav-'+p);if(nav)nav.classList.add('active');if(p==='undangan')renderList();if(p==='overview')renderOverview();if(p==='bagikan'){loadTamuFirebase();loadUcapanFirebase()}if(p==='boss')renderBoss();if(p==='upgrade')renderUpgrade();if(p==='edit')renderTemplateTerkunci();window.scrollTo(0,0)}
 function formatTgl(v){return v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'-'}
 function formatHarga(h){return h?'Rp '+Number(h).toLocaleString('id-ID'):''}
-function gantiSemua(html,u){
-  if(!html)return '';
-  const p1=(u.namaPanggilP|| (u.pasangan||'').split(' ')[0]||'');const p2=(u.namaPanggilW|| (u.nama||'').split(' ')[0]||'');
-  const map={
-    '{{namaCover}}':u.judulCover||((u.pasangan||'')+' & '+(u.nama||'')),
-    '{{nama}}':u.nama||'', '{{pasangan}}':u.pasangan||'',
-    '{{namaPria}}':u.pasangan||'', '{{namaWanita}}':u.nama||'',
-    '{{namaPriaPendek}}':p1, '{{namaWanitaPendek}}':p2,
-    '{{ortuPria}}':('Putra dari Bapak '+(u.ayahP||'')+' & Ibu '+(u.ibuP||'')),
-    '{{ortuWanita}}':('Putri dari Bapak '+(u.ayahW||'')+' & Ibu '+(u.ibuW||'')),
-    '{{foto}}':u.fotoCover||u.fotoUrl||'', '{{fotoCover}}':u.fotoCover||u.fotoUrl||'', '{{fotoHome}}':u.fotoHome||u.fotoCover||'', '{{fotoPria}}':u.fotoPria||u.fotoCover||'', '{{fotoWanita}}':u.fotoWanita||u.fotoCover||'', '{{fotoPenutup}}':u.fotoPenutup||u.fotoCover||'', '{{qris}}':u.qris||'',
-    '{{tanggal}}':formatTgl(u.tanggal), '{{tglAkad}}':formatTgl(u.tanggal), '{{tglResepsi}}':formatTgl(u.tanggal), '{{tglPenutup}}':(u.tanggal?u.tanggal.split('-').reverse().join(' . '):''),
-    '{{tanggalAkadISO}}':u.tanggal?u.tanggal+'T09:00:00+07:00':'2026-12-20T09:00:00+07:00',
-    '{{jamAkad}}':u.jamAkad||'', '{{jamResepsi}}':u.jamResepsi||'',
-    '{{tempatAkad}}':u.tempatAkad||'', '{{tempatResepsi}}':u.tempatResepsi||'',
-    '{{alamatAkad}}':u.alamatAkad||'', '{{alamatResepsi}}':u.alamatResepsi||'',
-    '{{mapsAkad}}':u.mapsAkad||'#', '{{mapsResepsi}}':u.mapsResepsi||'#',
-    '{{lagu}}':u.laguUrl||'', '{{pembuka}}':u.pembuka||'', '{{sambutan}}':u.pembuka||'',
-    '{{coverInvite}}':u.coverInvite||'', '{{homeInvite}}':u.homeInvite||'',
-    '{{judulBukuTamu}}':u.judulBukuTamu||'Tinggalkan Doa Ucapan', '{{subBukuTamu}}':u.subBukuTamu||'',
-    '{{kataSimpel}}':u.kataSimpel||'', '{{penutupSimple}}':u.penutupSimple||'', '{{penutup}}':u.penutup||'',
-    '{{ayat}}':u.ayat||'', '{{barakArab}}':u.barakArab||'بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ', '{{barakArti}}':u.barakArti||'',
-    '{{bank1}}':u.bank1||'', '{{norek1}}':u.norek1||'', '{{atasNama1}}':u.atasNama1||'',
-    '{{bank2}}':u.bank2||'', '{{norek2}}':u.norek2||'', '{{atasNama2}}':u.atasNama2||'',
-    '{{lokasi}}':u.lokasi||''
-  };
-  let out=html;Object.entries(map).forEach(([k,v])=>{out=out.split(k).join(v||'')});
-  return out;
-}
-function bukaPreview(u){
-  const t=templatesLocal.find(x=>x.id===u.templateId)||templatesLocal.find(x=>x.id===paketSayaId)||templatesLocal[0];
-  const modal=document.getElementById('modalPreview');const iframe=document.getElementById('iframePreview');
-  if(t&&t.htmlCode){iframe.srcdoc=gantiSemua(t.htmlCode,u)}
-  else{iframe.srcdoc=`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:30px;background:#faf7f2"><h1 style="font-family:serif">${u.judulCover||'The Wedding Of'}</h1>${u.fotoCover?`<img src="${u.fotoCover}" style="width:100%;border-radius:20px">`:''}<h2>${u.nama} & ${u.pasangan}</h2><p>${formatTgl(u.tanggal)}</p><p>${u.pembuka||''}</p><p>Akad: ${u.jamAkad||''} - ${u.alamatAkad||''}</p><p>Resepsi: ${u.jamResepsi||''} - ${u.alamatResepsi||''}</p>${u.laguUrl?`<audio controls autoplay src="${u.laguUrl}" style="width:100%"></audio>`:''}</body></html>`}
-  modal.classList.remove('hidden');modal.classList.add('flex');
-}
+function gantiSemua(html,u){if(!html)return '';const p1=(u.namaPanggilP||(u.pasangan||'').split(' ')[0]||'');const p2=(u.namaPanggilW||(u.nama||'').split(' ')[0]||'');const map={'{{namaCover}}':u.judulCover||((u.pasangan||'')+' & '+(u.nama||'')),'{{nama}}':u.nama||'','{{pasangan}}':u.pasangan||'','{{namaPria}}':u.pasangan||'','{{namaWanita}}':u.nama||'','{{namaPriaPendek}}':p1,'{{namaWanitaPendek}}':p2,'{{ortuPria}}':('Putra dari Bapak '+(u.ayahP||'')+' & Ibu '+(u.ibuP||'')),'{{ortuWanita}}':('Putri dari Bapak '+(u.ayahW||'')+' & Ibu '+(u.ibuW||'')),'{{foto}}':u.fotoCover||'','{{fotoCover}}':u.fotoCover||'','{{fotoHome}}':u.fotoHome||u.fotoCover||'','{{fotoPria}}':u.fotoPria||u.fotoCover||'','{{fotoWanita}}':u.fotoWanita||u.fotoCover||'','{{fotoPenutup}}':u.fotoPenutup||u.fotoCover||'','{{qris}}':u.qris||'','{{tanggal}}':formatTgl(u.tanggal),'{{tglAkad}}':formatTgl(u.tanggal),'{{tglResepsi}}':formatTgl(u.tanggal),'{{tglPenutup}}':(u.tanggal?u.tanggal.split('-').reverse().join(' . '):''),'{{tanggalAkadISO}}':u.tanggal?u.tanggal+'T09:00:00+07:00':'2026-12-20T09:00:00+07:00','{{jamAkad}}':u.jamAkad||'','{{jamResepsi}}':u.jamResepsi||'','{{tempatAkad}}':u.tempatAkad||'','{{tempatResepsi}}':u.tempatResepsi||'','{{alamatAkad}}':u.alamatAkad||'','{{alamatResepsi}}':u.alamatResepsi||'','{{mapsAkad}}':u.mapsAkad||'#','{{mapsResepsi}}':u.mapsResepsi||'#','{{lagu}}':u.laguUrl||'','{{pembuka}}':u.pembuka||'','{{sambutan}}':u.pembuka||'','{{coverInvite}}':u.coverInvite||'','{{homeInvite}}':u.homeInvite||'','{{judulBukuTamu}}':u.judulBukuTamu||'Tinggalkan Doa Ucapan','{{subBukuTamu}}':u.subBukuTamu||'','{{kataSimpel}}':u.kataSimpel||'','{{penutupSimple}}':u.penutupSimple||'','{{penutup}}':u.penutup||'','{{ayat}}':u.ayat||'','{{barakArab}}':u.barakArab||'','{{barakArti}}':u.barakArti||'','{{bank1}}':u.bank1||'','{{norek1}}':u.norek1||'','{{atasNama1}}':u.atasNama1||'','{{bank2}}':u.bank2||'','{{norek2}}':u.norek2||'','{{atasNama2}}':u.atasNama2||'','{{lokasi}}':u.lokasi||''};let out=html;Object.entries(map).forEach(([k,v])=>{out=out.split(k).join(v||'')});return out}
+function bukaPreview(u){const t=templatesLocal.find(x=>x.id===u.templateId)||templatesLocal.find(x=>x.id===paketSayaId)||templatesLocal[0];const modal=document.getElementById('modalPreview');const iframe=document.getElementById('iframePreview');if(t&&t.htmlCode){iframe.srcdoc=gantiSemua(t.htmlCode,u)}else{iframe.srcdoc=`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:30px;background:#faf7f2"><h1 style="font-family:serif">${u.judulCover||'The Wedding Of'}</h1>${u.fotoCover?`<img src="${u.fotoCover}" style="width:100%;border-radius:20px">`:''}<h2>${u.nama} & ${u.pasangan}</h2><p>${formatTgl(u.tanggal)}</p><p>${u.pembuka||''}</p>${u.laguUrl?`<audio controls autoplay src="${u.laguUrl}" style="width:100%"></audio>`:''}</body></html>`}modal.classList.remove('hidden');modal.classList.add('flex')}
 function closePreview(){document.getElementById('modalPreview').classList.add('hidden');document.getElementById('modalPreview').classList.remove('flex')}
-function previewDariEdit(){
-  const get=id=>document.getElementById(id)?.value.trim()||'';
-  const u={judulCover:get('judulCover'),pembuka:get('pembuka'),coverInvite:get('coverInvite'),homeInvite:get('homeInvite'),nama:get('nama'),pasangan:get('pasangan'),namaPanggilW:get('namaPanggilW'),namaPanggilP:get('namaPanggilP'),ayahW:get('ayahW'),ibuW:get('ibuW'),ayahP:get('ayahP'),ibuP:get('ibuP'),tanggal:get('tanggal'),jamAkad:get('jamAkad'),tempatAkad:get('tempatAkad'),alamatAkad:get('alamatAkad'),mapsAkad:get('mapsAkad'),jamResepsi:get('jamResepsi'),tempatResepsi:get('tempatResepsi'),alamatResepsi:get('alamatResepsi'),mapsResepsi:get('mapsResepsi'),laguUrl:get('laguUrl'),fotoCover:get('fotoCover'),fotoHome:get('fotoHome'),fotoPria:get('fotoPria'),fotoWanita:get('fotoWanita'),fotoPenutup:get('fotoPenutup'),qris:get('qris'),penutupSimple:get('penutupSimple'),penutup:get('penutup'),ayat:get('ayat'),kataSimpel:get('kataSimpel'),judulBukuTamu:get('judulBukuTamu'),subBukuTamu:get('subBukuTamu'),bank1:get('bank1'),norek1:get('norek1'),atasNama1:get('atasNama1'),templateId:paketSayaId};
-  bukaPreview(u);
-}
-function previewTemplateBoss(){
-  const html=document.getElementById('tmplHtml').value.trim();
-  if(!html)return alert('Paste HTML dulu bro');
-  const dummy={judulCover:'Embra & Novi',nama:'Siti Noviyani',pasangan:'Muhammad Husen',namaPanggilW:'Novi',namaPanggilP:'Embra',tanggal:'2026-12-20',fotoCover:'https://picsum.photos/600/800',fotoHome:'https://picsum.photos/600/800',fotoPria:'https://picsum.photos/600/800',fotoWanita:'https://picsum.photos/600/800',fotoPenutup:'https://picsum.photos/600/800',laguUrl:document.getElementById('tmplLagu').value||''};
-  const modal=document.getElementById('modalPreview');const iframe=document.getElementById('iframePreview');
-  iframe.srcdoc=gantiSemua(html,dummy);modal.classList.remove('hidden');modal.classList.add('flex');
-}
-function renderList(){
-  const q=(document.getElementById('cariUndangan')?.value||'').toLowerCase();
-  const list=undanganLocal.filter(u=>((u.nama||'')+(u.pasangan||'')).toLowerCase().includes(q));
-  const html=list.length?list.map((u,i)=>`<div class="card">${u.fotoCover?`<img src="${u.fotoCover}" class="w-full h-36 object-cover rounded-xl mb-3">`:''}<h3 class="serif text-lg">${u.nama} & ${u.pasangan}</h3><p class="text-sm text-gray-500">${formatTgl(u.tanggal)}</p><p class="text-xs text-[#b48a4f] font-semibold">Paket: ${u.templateNama||'Default'}</p>${u.laguUrl?`<audio controls src="${u.laguUrl}" class="w-full mt-2"></audio>`:''}<div class="grid grid-cols-3 gap-2 mt-3"><button onclick="bukaPreview(undanganLocal[${i}])" class="bg-[#141422] text-white py-2 rounded-xl text-sm font-bold">👁️ Preview</button><button onclick="editUndangan(${i})" class="btn-gold py-2 text-sm">✏️ Edit</button><button onclick="bagikanLink('${u.id||''}')" class="btn-soft py-2 text-sm">↗ Bagikan</button></div></div>`).join(''):`<div class="card text-center text-gray-400 py-8"><div class="text-4xl mb-2">💌</div>Belum ada undangan bro<br><button onclick="showPage('edit')" class="btn-gold mt-3 w-auto px-6 inline-block">Buat Sekarang</button></div>`;
-  const a=document.getElementById('listUndangan');if(a)a.innerHTML=html;
-  const b=document.getElementById('listUndanganHome');if(b)b.innerHTML=html;
-}
+function previewDariEdit(){const get=id=>document.getElementById(id)?.value.trim()||'';const u={judulCover:get('judulCover'),pembuka:get('pembuka'),coverInvite:get('coverInvite'),homeInvite:get('homeInvite'),nama:get('nama'),pasangan:get('pasangan'),namaPanggilW:get('namaPanggilW'),namaPanggilP:get('namaPanggilP'),ayahW:get('ayahW'),ibuW:get('ibuW'),ayahP:get('ayahP'),ibuP:get('ibuP'),tanggal:get('tanggal'),jamAkad:get('jamAkad'),tempatAkad:get('tempatAkad'),alamatAkad:get('alamatAkad'),mapsAkad:get('mapsAkad'),jamResepsi:get('jamResepsi'),tempatResepsi:get('tempatResepsi'),alamatResepsi:get('alamatResepsi'),mapsResepsi:get('mapsResepsi'),laguUrl:get('laguUrl'),fotoCover:get('fotoCover'),fotoHome:get('fotoHome'),fotoPria:get('fotoPria'),fotoWanita:get('fotoWanita'),fotoPenutup:get('fotoPenutup'),qris:get('qris'),penutupSimple:get('penutupSimple'),penutup:get('penutup'),ayat:get('ayat'),kataSimpel:get('kataSimpel'),judulBukuTamu:get('judulBukuTamu'),subBukuTamu:get('subBukuTamu'),bank1:get('bank1'),norek1:get('norek1'),atasNama1:get('atasNama1'),templateId:paketSayaId};bukaPreview(u)}
+function previewTemplateBoss(){const html=document.getElementById('tmplHtml').value.trim();if(!html)return alert('Paste HTML dulu bro');const dummy={judulCover:'Zaid & Hindun',nama:'Hindun',pasangan:'Zaid',namaPanggilW:'Hindun',namaPanggilP:'Zaid',tanggal:'2026-12-20',fotoCover:'https://picsum.photos/600/800',fotoHome:'https://picsum.photos/600/800',fotoPria:'https://picsum.photos/600/800',fotoWanita:'https://picsum.photos/600/800',fotoPenutup:'https://picsum.photos/600/800',laguUrl:document.getElementById('tmplLagu').value||''};const modal=document.getElementById('modalPreview');const iframe=document.getElementById('iframePreview');iframe.srcdoc=gantiSemua(html,dummy);modal.classList.remove('hidden');modal.classList.add('flex')}
+function renderList(){const q=(document.getElementById('cariUndangan')?.value||'').toLowerCase();const list=undanganLocal.filter(u=>((u.nama||'')+(u.pasangan||'')).toLowerCase().includes(q));const html=list.length?list.map((u,i)=>`<div class="card">${u.fotoCover?`<img src="${u.fotoCover}" class="w-full h-36 object-cover rounded-xl mb-3">`:''}<h3 class="serif text-lg">${u.nama} & ${u.pasangan}</h3><p class="text-sm text-gray-500">${formatTgl(u.tanggal)}</p><p class="text-xs text-[#b48a4f] font-semibold">Paket: ${u.templateNama||'Default'}</p>${u.laguUrl?`<audio controls src="${u.laguUrl}" class="w-full mt-2"></audio>`:''}<div class="grid grid-cols-3 gap-2 mt-3"><button onclick="bukaPreview(undanganLocal[${i}])" class="bg-[#141422] text-white py-2 rounded-xl text-sm font-bold">👁️ Preview</button><button onclick="editUndangan(${i})" class="btn-gold py-2 text-sm">✏️ Edit</button><button onclick="bagikanLink('${u.id||''}')" class="btn-soft py-2 text-sm">↗ Bagikan</button></div></div>`).join(''):`<div class="card text-center text-gray-400 py-8"><div class="text-4xl mb-2">💌</div>Belum ada undangan bro<br><button onclick="showPage('edit')" class="btn-gold mt-3 w-auto px-6 inline-block">Buat Sekarang</button></div>`;const a=document.getElementById('listUndangan');if(a)a.innerHTML=html;const b=document.getElementById('listUndanganHome');if(b)b.innerHTML=html}
 function renderOverview(){document.getElementById('ovTotal').innerText=undanganLocal.length;document.getElementById('ovTanggal').innerText=undanganLocal[0]?formatTgl(undanganLocal[0].tanggal):'-';const t=templatesLocal.find(x=>x.id===paketSayaId);document.getElementById('ovPaket').innerText=t?t.nama:'-'}
 function editUndangan(i){const u=undanganLocal[i];['judulCover','pembuka','coverInvite','homeInvite','nama','namaPanggilW','ayahW','ibuW','pasangan','namaPanggilP','ayahP','ibuP','tanggal','jamAkad','tempatAkad','alamatAkad','mapsAkad','jamResepsi','tempatResepsi','alamatResepsi','mapsResepsi','laguUrl','penutupSimple','penutup','ayat','kataSimpel','judulBukuTamu','subBukuTamu','bank1','norek1','atasNama1','bank2','norek2','atasNama2','fotoCover','fotoHome','fotoPria','fotoWanita','fotoPenutup','qris'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=u[id]||''});if(u.laguUrl){const a=document.getElementById('previewLagu');a.src=u.laguUrl;a.classList.remove('hidden')}showPage('edit')}
 function bagikanLink(id){const link=location.origin+location.pathname+'?id='+id;navigator.clipboard.writeText(link);alert('Link tamu tercopy bro:\n'+link)}
 function renderTemplateTerkunci(){const t=templatesLocal.find(x=>x.id===paketSayaId)||templatesLocal[0];const box=document.getElementById('templateTerkunci');if(!t){box.innerHTML='<div class="border rounded-xl p-3 text-center text-gray-400">Belum ada paket Boss, chat Boss ya</div>';return}box.innerHTML=`<div class="border rounded-xl overflow-hidden"><img src="${t.cover}" class="w-full h-28 object-cover"><div class="p-3 flex justify-between items-center"><div><b>${t.nama} • ${formatHarga(t.harga)}</b><p class="text-xs text-gray-400">🔒 Dikunci Boss ${t.htmlCode?'• Ada HTML ✅':''}</p></div><button onclick="previewTemplatePaket('${t.id}')" class="bg-[#141422] text-white px-3 py-2 rounded-lg text-xs font-bold">👁️ Preview</button></div>${t.lagu?`<audio controls src="${t.lagu}" class="w-full px-2 pb-2"></audio>`:''}</div>`;if(t.lagu&&!document.getElementById('laguUrl').value){document.getElementById('laguUrl').value=t.lagu;const a=document.getElementById('previewLagu');a.src=t.lagu;a.classList.remove('hidden')}if(t.cover&&!document.getElementById('fotoCover').value){document.getElementById('fotoCover').value=t.cover}}
-function previewTemplatePaket(id){const t=templatesLocal.find(x=>x.id===id);if(!t)return;const dummy={judulCover:'Embra & Novi',nama:'Siti Noviyani',pasangan:'Muhammad Husen',namaPanggilW:'Novi',namaPanggilP:'Embra',tanggal:'2026-12-20',fotoCover:t.cover||'https://picsum.photos/600/800',laguUrl:t.lagu||''};const modal=document.getElementById('modalPreview');const iframe=document.getElementById('iframePreview');iframe.srcdoc=t.htmlCode?gantiSemua(t.htmlCode,dummy):`<div style="padding:30px;text-align:center"><img src="${t.cover}" style="width:100%;border-radius:16px"><h2>${t.nama}</h2><p>${formatHarga(t.harga)}</p></div>`;modal.classList.remove('hidden');modal.classList.add('flex')}
+function previewTemplatePaket(id){const t=templatesLocal.find(x=>x.id===id);if(!t)return;const dummy={judulCover:'Zaid & Hindun',nama:'Hindun',pasangan:'Zaid',namaPanggilW:'Hindun',namaPanggilP:'Zaid',tanggal:'2026-12-20',fotoCover:t.cover||'https://picsum.photos/600/800',laguUrl:t.lagu||''};const modal=document.getElementById('modalPreview');const iframe=document.getElementById('iframePreview');iframe.srcdoc=t.htmlCode?gantiSemua(t.htmlCode,dummy):`<div style="padding:30px;text-align:center"><img src="${t.cover}" style="width:100%;border-radius:16px"><h2>${t.nama}</h2><p>${formatHarga(t.harga)}</p></div>`;modal.classList.remove('hidden');modal.classList.add('flex')}
 function renderUpgrade(){document.getElementById('listPaketUpgrade').innerHTML=templatesLocal.length?templatesLocal.map(t=>`<div class="card flex gap-3 items-center"><img src="${t.cover}" class="w-16 h-16 object-cover rounded-xl"><div class="flex-1"><b>${t.nama}</b><p class="text-[#b48a4f] font-bold">${formatHarga(t.harga)}</p></div><div class="flex flex-col gap-1"><button onclick="previewTemplatePaket('${t.id}')" class="bg-[#141422] text-white px-3 py-2 rounded-lg text-xs font-bold">👁️ Preview</button><button onclick="mintaUpgrade('${t.nama}')" class="btn-gold w-auto px-3 py-2 text-xs">Upgrade</button></div></div>`).join(''):'<p class="text-gray-400">Belum ada paket</p>'}
 function mintaUpgrade(n){window.open('https://wa.me/6281234567890?text='+encodeURIComponent('Bro mau upgrade ke '+n),'_blank')}
 function tambahTamu(){document.getElementById('modalTamu').classList.remove('hidden');document.getElementById('modalTamu').classList.add('flex')}
@@ -329,25 +136,14 @@ function exportExcel(){downloadFile('Nama,WhatsApp\n'+tamu.map(t=>`${t.nama},${t
 function exportDoc(){downloadFile('DAFTAR TAMU\n\n'+tamu.map((t,i)=>`${i+1}. ${t.nama} - ${t.wa}`).join('\n'),'tamu.txt','text/plain')}
 function exportRsvp(){downloadFile('Nama,Hadir,Jumlah,Ucapan\n'+ucapanLocal.map(u=>`${u.nama},${u.hadir},${u.jumlah},"${(u.ucapan||'').replaceAll('"','')}"`).join('\n'),'rsvp.csv','text/csv')}
 function renderUcapan(){document.getElementById('jmlUcapan').innerText=ucapanLocal.length;document.getElementById('listUcapan').innerHTML=ucapanLocal.length?ucapanLocal.map(u=>`<div class="border p-3 rounded-xl"><div class="flex justify-between"><b>${u.nama}</b><button onclick="hapusUcapanFirebase('${u.id}')" class="text-red-500 text-xs">Hapus</button></div><span class="text-xs px-2 py-1 rounded-full ${u.hadir==='Hadir'?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}">${u.hadir||''} • ${u.jumlah||1} orang</span><p class="text-sm text-gray-600 mt-1">${u.ucapan||''}</p><p class="text-[10px] text-gray-400">${u.tgl||''}</p></div>`).join(''):'<p class="text-gray-400 text-sm">Belum ada RSVP masuk bro</p>'}
-async function uploadToCatbox(file){
-  const form=new FormData();form.append('reqtype','fileupload');form.append('fileToUpload',file);
-  const res=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:form});
-  const url=(await res.text()).trim();if(!url.startsWith('http'))throw new Error(url||'Gagal upload');return url;
-}
-async function uploadFotoCatbox(input,targetId){
-  const f=input.files[0];if(!f)return;
-  try{const url=await uploadToCatbox(f);document.getElementById(targetId).value=url;alert('✅ Foto ke-upload ke Catbox bro!')}catch(e){alert('Gagal upload foto: '+e.message+'\nCoba lagi bro')}
-}
-async function uploadLaguCatbox(input){
-  const f=input.files[0];if(!f)return;const info=document.getElementById('namaLagu');info.innerText='⏳ Upload '+f.name+' ke Catbox...';
-  try{const url=await uploadToCatbox(f);document.getElementById('laguUrl').value=url;info.innerText='✅ Lagu ke-upload ke Catbox!';const a=document.getElementById('previewLagu');a.src=url;a.classList.remove('hidden')}catch(e){info.innerText='❌ Gagal, pake link aja bro';alert('Gagal: '+e.message)}
-}
+async function uploadToCatbox(file){const form=new FormData();form.append('reqtype','fileupload');form.append('fileToUpload',file);const res=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:form});const url=(await res.text()).trim();if(!url.startsWith('http'))throw new Error(url||'Gagal upload');return url}
+async function uploadFotoCatbox(input,targetId){const f=input.files[0];if(!f)return;try{const url=await uploadToCatbox(f);document.getElementById(targetId).value=url;alert('✅ Foto ke-upload ke Catbox bro!')}catch(e){alert('Gagal upload foto: '+e.message)}}
+async function uploadLaguCatbox(input){const f=input.files[0];if(!f)return;const info=document.getElementById('namaLagu');info.innerText='⏳ Upload '+f.name+' ke Catbox...';try{const url=await uploadToCatbox(f);document.getElementById('laguUrl').value=url;info.innerText='✅ Lagu ke-upload ke Catbox!';const a=document.getElementById('previewLagu');a.src=url;a.classList.remove('hidden')}catch(e){info.innerText='❌ Gagal, pake link aja bro';alert('Gagal: '+e.message)}}
 function previewLinkLagu(url){const a=document.getElementById('previewLagu');if(url&&url.startsWith('http')){a.src=url;a.classList.remove('hidden');document.getElementById('namaLagu').innerText='🔗 Link lagu terisi'}else{a.classList.add('hidden')}}
 async function uploadLaguTmplCatbox(input){const f=input.files[0];if(!f)return;document.getElementById('tmplLaguInfo').innerText='⏳ Upload lagu paket...';try{const url=await uploadToCatbox(f);document.getElementById('tmplLagu').value=url;document.getElementById('tmplLaguInfo').innerText='✅ Lagu paket ke-upload!'}catch(e){alert('Gagal: '+e.message)}}
 async function uploadCoverCatbox(input){const f=input.files[0];if(!f)return;try{const url=await uploadToCatbox(f);document.getElementById('tmplCover').value=url;const img=document.getElementById('previewCoverTmpl');img.src=url;img.classList.remove('hidden')}catch(e){alert('Gagal: '+e.message)}}
 window.uploadFotoCatbox=uploadFotoCatbox;window.uploadLaguCatbox=uploadLaguCatbox;window.previewLinkLagu=previewLinkLagu;window.uploadLaguTmplCatbox=uploadLaguTmplCatbox;window.uploadCoverCatbox=uploadCoverCatbox;window.previewTemplatePaket=previewTemplatePaket;
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -361,38 +157,8 @@ window.loginEmail=async()=>{try{await signInWithEmailAndPassword(auth,document.g
 window.loginGoogle=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){document.getElementById('msgLogin').innerText='❌ Gagal: '+e.message;document.getElementById('msgLogin').style.color='red'}};
 window.logout=()=>signOut(auth);
 const urlParams=new URLSearchParams(location.search);const guestParam=urlParams.get('id');
-if(guestParam){
-  document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.add('hidden');document.querySelector('.bottom-nav')?.classList.add('hidden');
-  document.getElementById('guestPage').classList.remove('hidden');guestId=guestParam;
-  window.__kirimUcapanFirebase=async({nama,ucapan,hadir})=>{
-    try{await addDoc(collection(db,"ucapan"),{nama,ucapan,hadir,jumlah:1,undanganId:guestId,ownerId:guestData.ownerId,ownerEmail:guestData.ownerEmail,createdAt:new Date()});}catch(e){console.log(e)}
-  };
-  (async()=>{
-    try{
-      const snap=await getDoc(doc(db,"undangan",guestParam));if(!snap.exists()){document.getElementById('guestFrame').srcdoc='<div style="padding:40px;text-align:center;font-family:sans-serif">Undangan tidak ditemukan bro</div>';return}
-      guestData=snap.data();
-      let tmplSnap=null;try{tmplSnap=await getDoc(doc(db,"templates",guestData.templateId))}catch(e){}
-      let html=tmplSnap&&tmplSnap.exists()?tmplSnap.data().htmlCode:'';
-      if(html){document.getElementById('guestFrame').srcdoc=gantiSemua(html,guestData)}
-      else{document.getElementById('guestFallback').classList.remove('hidden');document.getElementById('gNama').innerText=(guestData.nama||'')+' & '+(guestData.pasangan||'');document.getElementById('gTgl').innerText=formatTgl(guestData.tanggal)}
-    }catch(e){console.log(e)}
-  })();
-}
-onAuthStateChanged(auth,async(user)=>{
-  if(guestParam)return;
-  if(!user){document.getElementById('loginPage').classList.remove('hidden');document.getElementById('appPage').classList.add('hidden');return}
-  currentUser=user;isBoss=user.email===BOSS_EMAIL;
-  const refUser=doc(db,"users",user.uid);const snap=await getDoc(refUser);
-  if(!isBoss&&snap.exists()&&snap.data().aktif===false){alert('❌ Akun di nonaktifkan Boss');await signOut(auth);return}
-  if(!snap.exists())await setDoc(refUser,{email:user.email,role:isBoss?'boss':'pelanggan',aktif:true,paketId:'',createdAt:new Date()});
-  const data=snap.exists()?snap.data():{paketId:''};paketSayaId=data.paketId||'';localStorage.setItem('embra_paket_saya',paketSayaId);
-  document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');
-  document.getElementById('boxBoss').classList.toggle('hidden',!isBoss);document.getElementById('nav-boss').classList.toggle('hidden',!isBoss);document.getElementById('boxUpgrade').classList.toggle('hidden',isBoss);
-  document.getElementById('roleLabel').innerText=isBoss?'👑 BOSS':'PELANGGAN';document.getElementById('judulHome').innerText=isBoss?'Dashboard Boss 👑':'Undangan Saya';
-  await loadTemplates();await loadUndanganFirebase();
-  const t=templatesLocal.find(x=>x.id===paketSayaId);document.getElementById('paketSaya').innerText=t?`Paket: ${t.nama} • ${formatHarga(t.harga)}`:'Paket belum di assign Boss, chat Boss ya';
-  showPage('home');
-});
+if(guestParam){document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.add('hidden');document.querySelector('.bottom-nav')?.classList.add('hidden');document.getElementById('guestPage').classList.remove('hidden');guestId=guestParam;window.__kirimUcapanFirebase=async({nama,ucapan,hadir})=>{try{await addDoc(collection(db,"ucapan"),{nama,ucapan,hadir,jumlah:1,undanganId:guestId,ownerId:guestData.ownerId,ownerEmail:guestData.ownerEmail,createdAt:new Date()})}catch(e){console.log(e)}};(async()=>{try{const snap=await getDoc(doc(db,"undangan",guestParam));if(!snap.exists()){document.getElementById('guestFrame').srcdoc='<div style="padding:40px;text-align:center;font-family:sans-serif">Undangan tidak ditemukan bro</div>';return}guestData=snap.data();let tmplSnap=null;try{tmplSnap=await getDoc(doc(db,"templates",guestData.templateId))}catch(e){}let html=tmplSnap&&tmplSnap.exists()?tmplSnap.data().htmlCode:'';if(html){document.getElementById('guestFrame').srcdoc=gantiSemua(html,guestData)}else{document.getElementById('guestFallback').classList.remove('hidden');document.getElementById('gNama').innerText=(guestData.nama||'')+' & '+(guestData.pasangan||'');document.getElementById('gTgl').innerText=formatTgl(guestData.tanggal)}}catch(e){console.log(e)}})();}
+onAuthStateChanged(auth,async(user)=>{if(guestParam)return;if(!user){document.getElementById('loginPage').classList.remove('hidden');document.getElementById('appPage').classList.add('hidden');return}currentUser=user;isBoss=user.email===BOSS_EMAIL;const refUser=doc(db,"users",user.uid);const snap=await getDoc(refUser);if(!isBoss&&snap.exists()&&snap.data().aktif===false){alert('❌ Akun di nonaktifkan Boss');await signOut(auth);return}if(!snap.exists())await setDoc(refUser,{email:user.email,role:isBoss?'boss':'pelanggan',aktif:true,paketId:'',createdAt:new Date()});const data=snap.exists()?snap.data():{paketId:''};paketSayaId=data.paketId||'';localStorage.setItem('embra_paket_saya',paketSayaId);document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');document.getElementById('boxBoss').classList.toggle('hidden',!isBoss);document.getElementById('nav-boss').classList.toggle('hidden',!isBoss);document.getElementById('boxUpgrade').classList.toggle('hidden',isBoss);document.getElementById('roleLabel').innerText=isBoss?'👑 BOSS':'PELANGGAN';document.getElementById('judulHome').innerText=isBoss?'Dashboard Boss 👑':'Undangan Saya';await loadTemplates();await loadUndanganFirebase();const t=templatesLocal.find(x=>x.id===paketSayaId);document.getElementById('paketSaya').innerText=t?`Paket: ${t.nama} • ${formatHarga(t.harga)}`:'Paket belum di assign Boss, chat Boss ya';showPage('home')});
 async function loadTemplates(){try{const snap=await getDocs(collection(db,"templates"));templatesLocal=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}renderTemplateTerkunci()}
 async function loadUndanganFirebase(){try{const snap=isBoss?await getDocs(collection(db,"undangan")):await getDocs(query(collection(db,"undangan"),where("ownerId","==",currentUser.uid)));undanganLocal=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){undanganLocal=[]}renderList()}
 window.loadTamuFirebase=async()=>{if(!currentUser)return;try{const snap=await getDocs(query(collection(db,"tamu"),where("ownerId","==",currentUser.uid)));tamu=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){tamu=[]}renderTamu()};
@@ -403,26 +169,13 @@ window.loadUcapanFirebase=async()=>{if(!currentUser)return;try{const snap=isBoss
 window.hapusUcapanFirebase=async(id)=>{if(confirm('Hapus ucapan ini? Ilang ke semua tamu bro')){await deleteDoc(doc(db,"ucapan",id));await loadUcapanFirebase()}};
 window.tambahUcapanFirebase=async()=>{const n=document.getElementById('btNama').value.trim();const u=document.getElementById('btUcapan').value.trim();const h=document.getElementById('btHadir').value;const j=document.getElementById('btJumlah').value;if(!n||!u)return alert('Isi nama & ucapan bro');try{await addDoc(collection(db,"ucapan"),{nama:n,ucapan:u,hadir:h,jumlah:Number(j)||1,undanganId:undanganLocal[0]?.id||'',ownerId:currentUser.uid,ownerEmail:currentUser.email,createdAt:new Date()});document.getElementById('btNama').value='';document.getElementById('btUcapan').value='';alert('✅ RSVP masuk ke Firebase bro!');await loadUcapanFirebase()}catch(e){alert('Gagal: '+e.message)}};
 window.simpanTemplate=async()=>{const nama=document.getElementById('tmplNama').value.trim();const harga=document.getElementById('tmplHarga').value.trim();const cover=document.getElementById('tmplCover').value.trim();const lagu=document.getElementById('tmplLagu').value.trim();const htmlCode=document.getElementById('tmplHtml').value.trim();const msg=document.getElementById('msgTmpl');if(!nama||!cover){msg.innerText='⚠️ Nama & Cover wajib bro';msg.style.color='red';return}try{await addDoc(collection(db,"templates"),{nama,harga,cover,lagu,htmlCode,createdAt:new Date()});msg.innerText='✅ Paket '+nama+' tersimpan bro!';msg.style.color='green';await loadTemplates();renderBoss()}catch(e){msg.innerText='Gagal: '+e.message;msg.style.color='red'}};
-async function renderBoss(){
-  const us=await getDocs(collection(db,"users"));
-  document.getElementById('listUser').innerHTML=us.docs.filter(d=>d.data().role!=='boss').map(d=>{const u=d.data();const opts=templatesLocal.map(t=>`<option value="${t.id}" ${u.paketId===t.id?'selected':''}>${t.nama}</option>`).join('');return `<div class="border p-3 rounded-xl"><b>${u.email}</b><p class="text-xs text-gray-400">Paket: ${templatesLocal.find(t=>t.id===u.paketId)?.nama||'Belum ada'}</p><select onchange="gantiPaket('${d.id}',this.value)">${opts}</select><button onclick="toggleAktif('${d.id}',${u.aktif!==false})" class="${u.aktif===false?'bg-green-500 text-white':'bg-red-500 text-white'} px-3 py-1 rounded-lg text-xs">${u.aktif===false?'Aktifkan':'Nonaktifkan'}</button></div>`}).join('')||'<p class="text-gray-400">Belum ada pelanggan</p>';
-  const un=await getDocs(collection(db,"undangan"));
-  document.getElementById('listAll').innerHTML=un.docs.map(d=>{const u=d.data();return `<div class="border p-3 rounded-xl"><b>${u.nama} & ${u.pasangan}</b><p class="text-sm text-gray-400">${u.ownerEmail} • ${u.templateNama||''}</p><div class="flex gap-2 mt-2"><button onclick="bagikanLink('${d.id}')" class="btn-soft py-1 px-3 text-xs">↗ Copy Link</button><button onclick="previewUndanganById('${d.id}')" class="bg-[#141422] text-white py-1 px-3 rounded-lg text-xs font-bold">👁️ Preview</button></div></div>`}).join('')||'<p class="text-gray-400">Belum ada</p>';
-  document.getElementById('listTemplate').innerHTML=templatesLocal.length?templatesLocal.map(t=>`<div class="flex gap-2 items-center border p-2 rounded-xl"><img src="${t.cover}" class="w-12 h-12 object-cover rounded-xl"><div class="flex-1"><b class="text-sm">${t.nama}</b><p class="text-[#b48a4f] text-sm">${formatHarga(t.harga)}</p><p class="text-[10px] text-gray-400">${t.htmlCode?'✅ Ada HTML':'❌ Belum ada HTML'}</p></div><button onclick="previewTemplatePaket('${t.id}')" class="bg-[#141422] text-white px-3 py-2 rounded-lg text-xs font-bold">👁️ Preview</button><button onclick="hapusTemplate('${t.id}')" class="text-red-500 text-xs">Hapus</button></div>`).join(''):'<p class="text-gray-400">Belum ada paket</p>';
-  const sel=document.getElementById('newPaket');if(sel)sel.innerHTML=templatesLocal.length?templatesLocal.map(t=>`<option value="${t.id}">${t.nama} - ${formatHarga(t.harga)}</option>`).join(''):'<option value="">Belum ada paket</option>';
-}
+async function renderBoss(){const us=await getDocs(collection(db,"users"));document.getElementById('listUser').innerHTML=us.docs.filter(d=>d.data().role!=='boss').map(d=>{const u=d.data();const opts=templatesLocal.map(t=>`<option value="${t.id}" ${u.paketId===t.id?'selected':''}>${t.nama}</option>`).join('');return `<div class="border p-3 rounded-xl"><b>${u.email}</b><p class="text-xs text-gray-400">Paket: ${templatesLocal.find(t=>t.id===u.paketId)?.nama||'Belum ada'}</p><select onchange="gantiPaket('${d.id}',this.value)">${opts}</select><button onclick="toggleAktif('${d.id}',${u.aktif!==false})" class="${u.aktif===false?'bg-green-500 text-white':'bg-red-500 text-white'} px-3 py-1 rounded-lg text-xs">${u.aktif===false?'Aktifkan':'Nonaktifkan'}</button></div>`}).join('')||'<p class="text-gray-400">Belum ada pelanggan</p>';const un=await getDocs(collection(db,"undangan"));document.getElementById('listAll').innerHTML=un.docs.map(d=>{const u=d.data();return `<div class="border p-3 rounded-xl"><b>${u.nama} & ${u.pasangan}</b><p class="text-sm text-gray-400">${u.ownerEmail} • ${u.templateNama||''}</p><div class="flex gap-2 mt-2"><button onclick="bagikanLink('${d.id}')" class="btn-soft py-1 px-3 text-xs">↗ Copy Link</button><button onclick="previewUndanganById('${d.id}')" class="bg-[#141422] text-white py-1 px-3 rounded-lg text-xs font-bold">👁️ Preview</button></div></div>`}).join('')||'<p class="text-gray-400">Belum ada</p>';document.getElementById('listTemplate').innerHTML=templatesLocal.length?templatesLocal.map(t=>`<div class="flex gap-2 items-center border p-2 rounded-xl"><img src="${t.cover}" class="w-12 h-12 object-cover rounded-xl"><div class="flex-1"><b class="text-sm">${t.nama}</b><p class="text-[#b48a4f] text-sm">${formatHarga(t.harga)}</p><p class="text-[10px] text-gray-400">${t.htmlCode?'✅ Ada HTML':'❌ Belum ada HTML'}</p></div><button onclick="previewTemplatePaket('${t.id}')" class="bg-[#141422] text-white px-3 py-2 rounded-lg text-xs font-bold">👁️ Preview</button><button onclick="hapusTemplate('${t.id}')" class="text-red-500 text-xs">Hapus</button></div>`).join(''):'<p class="text-gray-400">Belum ada paket</p>';const sel=document.getElementById('newPaket');if(sel)sel.innerHTML=templatesLocal.length?templatesLocal.map(t=>`<option value="${t.id}">${t.nama} - ${formatHarga(t.harga)}</option>`).join(''):'<option value="">Belum ada paket</option>'}
 window.previewUndanganById=async(id)=>{const u=undanganLocal.find(x=>x.id===id);if(u)bukaPreview(u);else{const s=await getDoc(doc(db,"undangan",id));if(s.exists())bukaPreview({id:s.id,...s.data()})}};
 window.gantiPaket=async(uid,paketId)=>{await updateDoc(doc(db,"users",uid),{paketId});alert('✅ Paket di ganti bro!');renderBoss()};
 window.hapusTemplate=async(id)=>{if(confirm('Hapus paket?')){await deleteDoc(doc(db,"templates",id));await loadTemplates();renderBoss()}};
 window.toggleAktif=async(uid,aktif)=>{await updateDoc(doc(db,"users",uid),{aktif:!aktif});renderBoss()};
 window.buatPelanggan=async()=>{const em=document.getElementById('newEmail').value.trim();const pw=document.getElementById('newPass').value.trim();const paketId=document.getElementById('newPaket').value;if(!em||!pw)return alert('Isi email & sandi bro');if(!paketId)return alert('Buat paket dulu bro');try{const cred=await createUserWithEmailAndPassword(auth2,em,pw);await setDoc(doc(db,"users",cred.user.uid),{email:em,role:'pelanggan',aktif:true,paketId,createdAt:new Date()});alert('✅ Pelanggan '+em+' dibuat bro!');renderBoss()}catch(e){alert('Gagal: '+e.message)}};
-window.simpan=async()=>{
-  const get=id=>document.getElementById(id)?.value.trim()||'';
-  const data={judulCover:get('judulCover'),pembuka:get('pembuka'),coverInvite:get('coverInvite'),homeInvite:get('homeInvite'),nama:get('nama'),namaPanggilW:get('namaPanggilW'),ayahW:get('ayahW'),ibuW:get('ibuW'),pasangan:get('pasangan'),namaPanggilP:get('namaPanggilP'),ayahP:get('ayahP'),ibuP:get('ibuP'),tanggal:get('tanggal'),jamAkad:get('jamAkad'),tempatAkad:get('tempatAkad'),alamatAkad:get('alamatAkad'),mapsAkad:get('mapsAkad'),jamResepsi:get('jamResepsi'),tempatResepsi:get('tempatResepsi'),alamatResepsi:get('alamatResepsi'),mapsResepsi:get('mapsResepsi'),laguUrl:get('laguUrl'),penutupSimple:get('penutupSimple'),penutup:get('penutup'),ayat:get('ayat'),kataSimpel:get('kataSimpel'),judulBukuTamu:get('judulBukuTamu'),subBukuTamu:get('subBukuTamu'),bank1:get('bank1'),norek1:get('norek1'),atasNama1:get('atasNama1'),bank2:get('bank2'),norek2:get('norek2'),atasNama2:get('atasNama2'),fotoCover:get('fotoCover'),fotoHome:get('fotoHome'),fotoPria:get('fotoPria'),fotoWanita:get('fotoWanita'),fotoPenutup:get('fotoPenutup'),qris:get('qris')};
-  const tmpl=templatesLocal.find(x=>x.id===paketSayaId);const templateNama=tmpl?tmpl.nama:'Default';
-  const msg=document.getElementById('msg');if(!data.nama||!data.pasangan||!data.tanggal){msg.innerText='⚠️ Nama, Pasangan, Tanggal wajib bro';msg.style.color='red';return}
-  try{await addDoc(collection(db,"undangan"),{...data,templateId:paketSayaId,templateNama,ownerId:currentUser.uid,ownerEmail:currentUser.email,createdAt:new Date()});msg.innerText='✅ Tersimpan bro!';msg.style.color='green';await loadUndanganFirebase();showPage('home')}catch(e){msg.innerText='Gagal: '+e.message;msg.style.color='red'}
-};
+window.simpan=async()=>{const get=id=>document.getElementById(id)?.value.trim()||'';const data={judulCover:get('judulCover'),pembuka:get('pembuka'),coverInvite:get('coverInvite'),homeInvite:get('homeInvite'),nama:get('nama'),namaPanggilW:get('namaPanggilW'),ayahW:get('ayahW'),ibuW:get('ibuW'),pasangan:get('pasangan'),namaPanggilP:get('namaPanggilP'),ayahP:get('ayahP'),ibuP:get('ibuP'),tanggal:get('tanggal'),jamAkad:get('jamAkad'),tempatAkad:get('tempatAkad'),alamatAkad:get('alamatAkad'),mapsAkad:get('mapsAkad'),jamResepsi:get('jamResepsi'),tempatResepsi:get('tempatResepsi'),alamatResepsi:get('alamatResepsi'),mapsResepsi:get('mapsResepsi'),laguUrl:get('laguUrl'),penutupSimple:get('penutupSimple'),penutup:get('penutup'),ayat:get('ayat'),kataSimpel:get('kataSimpel'),judulBukuTamu:get('judulBukuTamu'),subBukuTamu:get('subBukuTamu'),bank1:get('bank1'),norek1:get('norek1'),atasNama1:get('atasNama1'),bank2:get('bank2'),norek2:get('norek2'),atasNama2:get('atasNama2'),fotoCover:get('fotoCover'),fotoHome:get('fotoHome'),fotoPria:get('fotoPria'),fotoWanita:get('fotoWanita'),fotoPenutup:get('fotoPenutup'),qris:get('qris')};const tmpl=templatesLocal.find(x=>x.id===paketSayaId);const templateNama=tmpl?tmpl.nama:'Default';const msg=document.getElementById('msg');if(!data.nama||!data.pasangan||!data.tanggal){msg.innerText='⚠️ Nama, Pasangan, Tanggal wajib bro';msg.style.color='red';return}try{await addDoc(collection(db,"undangan"),{...data,templateId:paketSayaId,templateNama,ownerId:currentUser.uid,ownerEmail:currentUser.email,createdAt:new Date()});msg.innerText='✅ Tersimpan bro!';msg.style.color='green';await loadUndanganFirebase();showPage('home')}catch(e){msg.innerText='Gagal: '+e.message;msg.style.color='red'}};
 </script>
 </body>
 </html>
