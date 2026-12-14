@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Embra Undangan</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&family=Great+Vibes&family=Amiri&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><style>
-body{font-family:Poppins;background:linear-gradient(180deg,#eaf4ff,#fff)} .serif{font-family:'Playfair Display',serif} .gold{background:linear-gradient(135deg,#2f6fb3,#7cc4ff);color:#fff;padding:14px;border-radius:16px;font-weight:700;width:100%;box-shadow:0 10px 20px rgba(47,111,179,.3)} .soft{background:#eaf4ff;color:#2f6fb3;padding:12px;border-radius:14px;font-weight:700;width:100%} input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1.5px solid #cfe8ff;border-radius:12px;background:#fff} label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#2f6fb3} .card{background:#fff;border:1.5px solid #cfe8ff;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(47,111,179,.12)} .up{border:2px dashed #7cc4ff;color:#2f6fb3;text-align:center;padding:14px;border-radius:14px;font-weight:700;cursor:pointer;margin:8px 0} .nav{position:fixed;bottom:12px;left:12px;right:12px;background:#fff;border:1.5px solid #cfe8ff;border-radius:20px;display:flex;padding:6px;z-index:50;box-shadow:0 12px 24px rgba(47,111,179,.2)} .nav button{flex:1;padding:12px 4px;border-radius:14px;font-size:12px;font-weight:700;color:#2f6fb3} .nav button.on{background:linear-gradient(135deg,#2f6fb3,#7cc4ff);color:#fff} .menuIkon{background:#fff;border:1.5px solid #cfe8ff;border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 8px 16px rgba(47,111,179,.1)} .menuIkon:active{transform:scale(.96)}
+body{font-family:Poppins;background:linear-gradient(180deg,#eaf4ff,#fff)} .serif{font-family:'Playfair Display',serif} .gold{background:linear-gradient(135deg,#2f6fb3,#7cc4ff);color:#fff;padding:14px;border-radius:16px;font-weight:700;width:100%;box-shadow:0 10px 20px rgba(47,111,179,.3)} .soft{background:#eaf4ff;color:#2f6fb3;padding:12px;border-radius:14px;font-weight:700;width:100%} input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1.5px solid #cfe8ff;border-radius:12px;background:#fff} label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#2f6fb3;margin-top:8px} .card{background:#fff;border:1.5px solid #cfe8ff;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(47,111,179,.12)} .up{border:2px dashed #7cc4ff;color:#2f6fb3;text-align:center;padding:14px;border-radius:14px;font-weight:700;cursor:pointer;margin:8px 0;display:block} .nav{position:fixed;bottom:12px;left:12px;right:12px;background:#fff;border:1.5px solid #cfe8ff;border-radius:20px;display:flex;padding:6px;z-index:50;box-shadow:0 12px 24px rgba(47,111,179,.2)} .nav button{flex:1;padding:12px 4px;border-radius:14px;font-size:12px;font-weight:700;color:#2f6fb3} .nav button.on{background:linear-gradient(135deg,#2f6fb3,#7cc4ff);color:#fff} .menuIkon{background:#fff;border:1.5px solid #cfe8ff;border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 8px 16px rgba(47,111,179,.1)} .menuIkon:active{transform:scale(.96)}
 </style></head><body class="pb-28">
 <div id="login" class="min-h-screen flex items-center justify-center p-4"><div class="card w-full max-w-sm text-center"><h1 class="serif text-3xl text-[#1e3a5f]">Embra Undangan</h1><p class="text-sm text-gray-400 mb-4">Login Dashboard Kamu</p><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Sandi"><button class="gold" onclick="loginE()">Masuk</button><button class="soft mt-2" onclick="loginG()">Masuk Pakai Google</button><p class="text-sm mt-3"><a href="#" onclick="lupaSandi();return false" class="text-[#2f6fb3] font-bold underline">Lupa Sandi?</a></p><p id="msg" class="text-sm mt-2"></p></div></div>
 <div id="app" class="hidden">
@@ -65,13 +65,34 @@ window.goB=p=>{
  ['home','paket','desain','user','pustaka'].forEach(x=>{const a=$('b-'+x),b=$('nb-'+x);if(a)a.classList.toggle('hidden',x!==p);if(b)b.classList.toggle('on',x===p)});
 };
 window.simpanPaket=async()=>{
- const d={nama:$('pkNama').value,harga:Number($('pkHarga').value),kuota:Number($('pkKuota').value),tamu:Number($('pkTamu').value),durasi:Number($('pkDurasi').value),fitur:$('pkFitur').value,desain:$('pkDesain').value,laguUrl:$('pkLaguUrl').value||$('pkLaguSel').value};
- if(!d.nama||!d.harga)return alert('Isi nama & harga');
- await push(ref(db,'paket'),d);alert('Paket tersimpan');loadPaket();
+ try{
+  const d={nama:$('pkNama').value,harga:Number($('pkHarga').value),kuota:Number($('pkKuota').value),tamu:Number($('pkTamu').value),durasi:Number($('pkDurasi').value),fitur:$('pkFitur').value,desain:$('pkDesain').value,laguUrl:$('pkLaguUrl').value||$('pkLaguSel').value};
+  if(!d.nama||!d.harga)return alert('Isi nama & harga');
+  await push(ref(db,'paket'),d);alert('Paket tersimpan');loadPaket();
+ }catch(e){alert('Gagal: '+e.message)}
 };
 async function loadPaket(){const s=await get(ref(db,'paket'));const d=s.val()||{};$('listPaket').innerHTML=Object.values(d).map(v=>`<div class="card"><b>${v.nama}</b><p class="text-xs">Rp${Number(v.harga).toLocaleString('id-ID')} • Kuota ${v.kuota||'-'} • ${v.durasi||'-'} hari</p></div>`).join('')||'<p class="text-xs text-gray-400">Belum ada paket</p>'}
-window.simpanDesain=async()=>{const n=$('dsNama').value.trim(),h=$('dsHtml').value.trim();if(!n||!h)return alert('Isi nama & HTML');await push(ref(db,'desain'),{nama:n,html:h});alert('Desain tersimpan');$('dsNama').value='';$('dsHtml').value='';loadDesain()};
-async function loadDesain(){const s=await get(ref(db,'desain'));const d=s.val()||{};$('listDesain').innerHTML=Object.values(d).map(v=>`<div class="card"><b>${v.nama}</b></div>`).join('')||'<p class="text-xs text-gray-400">Belum ada desain</p>';$('pkDesain').innerHTML='<option value="">-- Pilih Desain --</option>'+Object.values(d).map(v=>`<option>${v.nama}</option>`).join('')}
+window.simpanDesain=async()=>{
+ try{
+  const n=$('dsNama').value.trim(),h=$('dsHtml').value.trim();
+  if(!n||!h)return alert('Isi nama & HTML full');
+  if(!h.startsWith('<!DOCTYPE'))return alert('HTML belum full, harus mulai dari DOCTYPE');
+  await push(ref(db,'desain'),{nama:n,html:h});
+  alert('Desain tersimpan: '+n);
+  $('dsNama').value='';$('dsHtml').value='';loadDesain();
+ }catch(e){alert('Gagal simpan desain: '+e.message)}
+};
+async function loadDesain(){
+ const s=await get(ref(db,'desain'));const d=s.val()||{};
+ const entries=Object.entries(d);
+ $('listDesain').innerHTML=entries.map(([id,v])=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><b>${v.nama}</b><button class="soft" style="width:auto;padding:8px 14px" onclick="viewDesain('${id}')">View</button></div>`).join('')||'<p class="text-xs text-gray-400">Belum ada desain</p>';
+ $('pkDesain').innerHTML='<option value="">-- Pilih Desain --</option>'+entries.map(([id,v])=>`<option>${v.nama}</option>`).join('');
+ window._desainCache=d;
+}
+window.viewDesain=id=>{
+ const d=(window._desainCache||{})[id];if(!d)return alert('Desain kosong');
+ const w=window.open('','_blank');w.document.write(d.html);w.document.close();
+};
 window.simpanUser=async()=>{alert('User disimpan via Firebase Authentication')};
 window.simpanEdit=async()=>{$('msgEdit').textContent='Tersimpan';alert('Undangan tersimpan')};
 window.beliPaketWA=()=>{window.open('https://wa.me/6281234567890?text='+encodeURIComponent('Halo, saya mau beli paket undangan'),'_blank')};
