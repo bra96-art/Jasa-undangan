@@ -131,5 +131,38 @@ window.setDefaultFoto=async(key,id)=>{try{const s=await get(ref(db,'boss/pustaka
 window.hapusFotoBoss=async id=>{if(confirm('Hapus salinan Boss? Foto Pelanggan tetep aman.')){await remove(ref(db,'boss/pustakaFoto/'+id));loadFotoBoss()}};
 loadPaket();loadDesain();loadPustaka();loadUser();
 </script>
+ <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script>
+if(!firebase.apps.length){
+  firebase.initializeApp({apiKey:"AIzaSyCwd5kCXPhm9JTNbpAuUYCxoADDzRfXZxM",authDomain:"jasa-undangan.firebaseapp.com",databaseURL:"https://jasa-undangan-default-rtdb.firebaseio.com",projectId:"jasa-undangan",storageBucket:"jasa-undangan.firebasestorage.app",messagingSenderId:"506125177260",appId:"1:506125177260:web:662b31895113ff6cd62a09"});
+}
+var db2=firebase.database();
+window.simpanPaket=async function(){
+  var n=document.getElementById('pkNama').value.trim();
+  var h=document.getElementById('pkHarga').value;
+  if(!n||!h) return alert('Isi nama & harga dulu bro');
+  try{
+    await db2.ref('paket').push({nama:n,harga:Number(h),kuota:Number(document.getElementById('pkKuota').value||0),tamu:Number(document.getElementById('pkTamu').value||0),durasi:Number(document.getElementById('pkDurasi').value||0),fitur:document.getElementById('pkFitur').value,desain:document.getElementById('pkDesain').value,font:document.getElementById('pkFont').value,laguUrl:document.getElementById('pkLaguUrl').value||document.getElementById('pkLaguSel').value});
+    alert('Paket tersimpan: '+n); location.reload();
+  }catch(e){alert('Gagal: '+e.message)}
+};
+window.simpanDesain=async function(){
+  var n=document.getElementById('dsNama').value.trim();
+  var h=document.getElementById('dsHtml').value.trim();
+  if(!n) return alert('Isi nama desain dulu bro');
+  if(!h) return alert('Paste HTML dulu bro');
+  try{
+    await db2.ref('desain').push({nama:n,html:h,font:document.getElementById('dsFont').value,pembuka:document.getElementById('dsPembuka').value,sambutan:document.getElementById('dsSambutan').value,ayatArab:document.getElementById('dsAyatArab').value,ayatTerjemah:document.getElementById('dsAyatTer').value,ayatArab2:document.getElementById('dsAyatArab2').value,ayatTerjemah2:document.getElementById('dsAyatTer2').value,penutupArab:document.getElementById('dsPenutupArab').value,penutupTer:document.getElementById('dsPenutupTer').value,coverInvite:document.getElementById('dsCoverInvite').value});
+    alert('Desain tersimpan: '+n); location.reload();
+  }catch(e){alert('Gagal simpan: '+e.message)}
+};
+window.reviewDesain=function(){
+  var h=document.getElementById('dsHtml').value||'Belum paste HTML';
+  var f=document.getElementById('prevDs');
+  if(f){f.srcdoc=h; f.scrollIntoView({behavior:'smooth'});}
+  else alert('Preview tidak ada');
+};
+</script>
 </body>
  </html>
