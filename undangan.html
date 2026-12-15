@@ -1,33 +1,123 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan</title><script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&family=Great+Vibes&family=Dancing+Script&family=Montserrat&family=Amiri&family=Scheherazade+New&family=Cinzel&family=Cormorant+Garamond&family=Alex+Brush&display=swap" rel="stylesheet"><style>body{font-family:Poppins;background:#f7f2e7}.serif{font-family:'Playfair Display'}.card{background:#fffdf7;border:1.5px solid #ddd2b8;border-radius:20px;padding:18px;box-shadow:0 10px 25px rgba(95,115,85,.15)}input,textarea,select{width:100%;padding:12px;border-radius:14px;background:#fffdf7;border:1.5px solid #ddd2b8;margin:5px 0 10px}.gold{background:linear-gradient(135deg,#6b7f5e,#8a9a7b);color:#fff;padding:13px;border-radius:14px;font-weight:600;width:100%}</style></head><body>
-<div id="loading" class="p-10 text-center">Memuat undangan...</div>
-<div id="expired" class="hidden min-h-screen flex items-center justify-center p-4"><div class="card text-center max-w-sm w-full"><div class="text-5xl mb-2">💌</div><h1 class="serif text-2xl">Undangan Sudah Berakhir</h1><p class="text-sm text-gray-500 mt-2">Masa aktif undangan ini sudah habis. Hubungi mempelai ya.</p><p class="text-xs text-gray-400 mt-2">Terima kasih sudah hadir di hari bahagia kami.</p></div></div>
-<iframe id="frame" class="w-full hidden" style="height:100dvh;border:0" sandbox="allow-scripts allow-same-origin allow-popups allow-modals"></iframe>
-<div id="fallback" class="hidden max-w-md mx-auto p-4 pb-10"><div class="card text-center"><img id="fFoto" class="w-full h-56 object-cover rounded-xl mb-3" style="border:6px solid #8a9a7b"><h1 id="fJudul" class="serif text-2xl"></h1><h2 id="fNama" class="serif text-xl" style="color:#5f7355"></h2><p id="fTgl" class="font-bold" style="color:#6b7f5e"></p><p id="fTempat" class="text-sm text-gray-500"></p></div><div id="ampBox" class="mt-3"></div><div class="card mt-3"><h3 class="serif text-xl text-center">Buku Tamu / RSVP</h3><p class="text-xs text-center text-gray-400">Tulis ucapan & doa buat mempelai</p><input id="rNama" placeholder="Nama Kamu"><select id="rHadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select><input id="rJumlah" type="number" value="1"><textarea id="rUcapan" rows="2" placeholder="Ucapan..."></textarea><button class="gold" onclick="kirimRSVP()">Kirim Ucapan</button><p id="msgR" class="text-center text-sm mt-2"></p></div></div>
-<script>
-const ANIME_COVER='https://picsum.photos/seed/animecover/600/800';const ANIME_HOME='https://picsum.photos/seed/animehome/600/800';const ANIME_PRIA='https://picsum.photos/seed/animepria/600/800';const ANIME_WANITA='https://picsum.photos/seed/animewanita/600/800';const ANIME_PENUTUP='https://picsum.photos/seed/animepenutup/600/800';
-function logoBank(b){b=(b||'').toUpperCase();if(b.includes('DANA'))return'https://upload.wikimedia.org/wikipedia/commons/9/92/DANA_logo.svg';if(b.includes('BCA'))return'https://upload.wikimedia.org/wikipedia/commons/8/8f/Bank_Central_Asia_logo.svg';if(b.includes('BJB'))return'https://upload.wikimedia.org/wikipedia/commons/5/5f/Bank_BJB_logo.svg';if(b.includes('BRI'))return'https://upload.wikimedia.org/wikipedia/commons/2/2e/Bank_Rakyat_Indonesia_logo.svg';if(b.includes('MANDIRI'))return'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Mandiri_logo.svg';if(b.includes('BNI'))return'https://upload.wikimedia.org/wikipedia/commons/6/6e/Bank_Negara_Indonesia_logo.svg';if(b.includes('OVO'))return'https://upload.wikimedia.org/wikipedia/commons/e/e9/OVO_logo.svg';if(b.includes('GOPAY'))return'https://upload.wikimedia.org/wikipedia/commons/8/8c/GoPay_logo.svg';return''}
-function kartuAmp(bank,norek,atas){if(window.__guestData&&(window.__guestData.showAmplop===false||window.__guestData.showAmplop==='false'))return'';if(!bank&&!norek)return'';const l=logoBank(bank);return `<div style="background:linear-gradient(135deg,#6b7f5e,#8a9a7b);color:#fff;border-radius:16px;padding:16px;margin:8px 0"><div style="display:flex;justify-content:space-between;align-items:center">${l?`<img src="${l}" style="height:26px;background:#fff;padding:4px 8px;border-radius:8px;object-fit:contain">`:`<b style="background:#fff;color:#5f7355;padding:4px 8px;border-radius:8px">${bank}</b>`}<span style="font-size:10px;letter-spacing:.15em">AMPL0P DIGITAL</span></div><div style="font-size:18px;font-weight:700;margin-top:12px">${norek||''}</div><div style="font-size:12px;opacity:.9">a.n. ${atas||''}</div><button onclick="navigator.clipboard.writeText('${norek||''}');alert('Nomor tercopy')" style="background:#fff;color:#5f7355;padding:8px 14px;border-radius:999px;font-weight:700;font-size:12px;margin-top:10px">Salin Nomor</button></div>`}
-function fmtTgl(v){return v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
-function suntikRSVP(html){try{const j=`<scr`+`ipt>document.addEventListener('submit',function(e){try{const f=e.target;const inp=[...f.querySelectorAll('input,textarea,select')].map(i=>i.value).join(' | ');if(inp.length>3)parent.postMessage({type:'RSVP_TEMPLATE',data:inp},'*');}catch(err){}});</scr`+`ipt>`;return html.includes('</body>')?html.replace('</body>',j+'</body>'):html+j;}catch(e){return html}}
-function ganti(html,u){const p1=u.namaPanggilP||(u.pasangan||'').split(' ')[0]||'';const p2=u.namaPanggilW||(u.nama||'').split(' ')[0]||'';const salamBuka=u.salamMode==='arab'?'السلام عليكم ورحمة الله وبركاته':'Assalamualaikum Wr. Wb.';const salamTutup=u.salamMode==='arab'?'والسلام عليكم ورحمة الله وبركاته':'Wassalamualaikum Wr. Wb.';const hideAmp=(u.showAmplop===false||u.showAmplop==='false');const m={'{{namaCover}}':u.judulCover||((u.pasangan||'')+' & '+(u.nama||'')).trim(),'{{judulCover}}':u.judulCover||'','{{nama}}':u.nama||'','{{pasangan}}':u.pasangan||'','{{namaPria}}':u.pasangan||'','{{namaWanita}}':u.nama||'','{{namaPriaPendek}}':p1,'{{namaWanitaPendek}}':p2,'{{foto}}':u.fotoCover||ANIME_COVER,'{{fotoCover}}':u.fotoCover||ANIME_COVER,'{{fotoHome}}':u.fotoHome||u.fotoCover||ANIME_HOME,'{{fotoPria}}':u.fotoPria||ANIME_PRIA,'{{fotoWanita}}':u.fotoWanita||ANIME_WANITA,'{{fotoPenutup}}':u.fotoPenutup||ANIME_PENUTUP,'{{tanggal}}':fmtTgl(u.tanggal||''),'{{tglAkad}}':fmtTgl(u.tanggal||''),'{{tglResepsi}}':fmtTgl(u.tanggal||''),'{{jamAkad}}':u.jamAkad||'','{{jamResepsi}}':u.jamResepsi||u.jamAkad||'','{{tempatAkad}}':u.tempatAkad||'','{{tempatResepsi}}':u.tempatResepsi||'','{{alamatAkad}}':u.alamatAkad||'','{{alamatResepsi}}':u.alamatResepsi||u.alamatAkad||'','{{mapsAkad}}':u.mapsAkad||'#','{{mapsResepsi}}':u.mapsResepsi||'#','{{lagu}}':u.laguUrl||'','{{pembuka}}':u.pembuka||salamBuka,'{{sambutan}}':u.pembuka||salamBuka,'{{penutup}}':u.penutup||salamTutup,'{{ayat}}':u.ayatTerjemah||u.ayat||'','{{ayatArab}}':u.ayatArab||'','{{ayatTerjemah}}':u.ayatTerjemah||u.ayat||'','{{salamPembuka}}':salamBuka,'{{salamPenutup}}':salamTutup,'{{bank1}}':u.bank1||'','{{norek1}}':u.norek1||'','{{atasNama1}}':u.atasNama1||'','{{bank2}}':u.bank2||'','{{norek2}}':u.norek2||'','{{atasNama2}}':u.atasNama2||'','{{logoBank1}}':logoBank(u.bank1),'{{logoBank2}}':logoBank(u.bank2),'{{kartuAmplop1}}':hideAmp?'':kartuAmp(u.bank1,u.norek1,u.atasNama1),'{{kartuAmplop2}}':hideAmp?'':kartuAmp(u.bank2,u.norek2,u.atasNama2)};let o=html;Object.entries(m).forEach(([k,v])=>o=o.split(k).join(v||''));return suntikRSVP(o)}
-window.__guestData=null;
-window.addEventListener('message',async(e)=>{if(e.data&&e.data.type==='RSVP_TEMPLATE'){try{const p=e.data.data.split('|').map(s=>s.trim());if(window.__simpanRSVP)await window.__simpanRSVP(p[0]||'Tamu',p[1]||p.join(' '),p[2]||'Hadir',Number(p[3])||1)}catch(err){}}});
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      </script>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <script type="module">
-import{initializeApp,getApps}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";import{getFirestore,doc,getDoc,collection,addDoc}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";import{getDatabase,ref,get}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-const cfg={apiKey:"AIzaSyCwd5kCXPhm9JTNbpAuUYCxoADDzRfXZxM",authDomain:"jasa-undangan.firebaseapp.com",databaseURL:"https://jasa-undangan-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"jasa-undangan",storageBucket:"jasa-undangan.firebasestorage.app",messagingSenderId:"506125177260",appId:"1:506125177260:web:662b31895113ff6cd62a09"};const app=getApps().find(a=>a.name==="[DEFAULT]")||initializeApp(cfg);const db=getFirestore(app);const rtdb=getDatabase(app);
-const params=new URLSearchParams(location.search);const id=params.get('id');const to=params.get('to')||'';
-window.__simpanRSVP=async(nama,ucapan,hadir,jumlah)=>{await addDoc(collection(db,"ucapan"),{nama,ucapan,hadir:hadir||'Hadir',jumlah:Number(jumlah)||1,undanganId:id,ownerId:window.__guestData?.ownerId||'',ownerEmail:window.__guestData?.ownerEmail||'',createdAt:new Date()});alert('Makasih, ucapan lu masuk ke Buku Tamu pelanggan!')};
-(async()=>{const load=document.getElementById('loading');if(!id){load.innerHTML='Link undangan tidak lengkap bro. Buka dari link WA ya';return}try{
-let u=null;try{const snap=await getDoc(doc(db,"undangan",id));if(snap.exists())u=snap.data();}catch(e){}
-if(!u){const s2=await get(ref(rtdb,'undangan/'+id));u=s2.val();}
-if(!u){load.innerHTML='Undangan tidak ditemukan / sudah dihapus Boss';return}
-window.__guestData=u;
-if(u.expiredAt&&new Date()>new Date(u.expiredAt)){load.classList.add('hidden');document.getElementById('expired').classList.remove('hidden');return}
-let pre=null;try{const sp=await get(ref(rtdb,'boss/defaultPrepaid'));pre=sp.val();}catch(e){}
-if(pre&&(!u.bank1&&!u.norek1)&&pre.showAmplop!==false){u.bank1=pre.bank;u.norek1=pre.norek;u.atasNama1=pre.atasNama;if(!u.pembuka&&pre.arab)u.pembuka=pre.arab;}
-let html='';if(u.templateId){const t=await getDoc(doc(db,"templates",u.templateId));if(t.exists())html=t.data().htmlCode||''}
-if(!html&&u.desainId){try{const sd=await get(ref(rtdb,'desain/'+u.desainId));const dv=sd.val();if(dv)html=dv.html||''}catch(e){}}
-if(html){const f=document.getElementById('frame');f.srcdoc=ganti(html,u);f.classList.remove('hidden');load.classList.add('hidden')}else{document.getElementById('fFoto').src=u.fotoCover||ANIME_COVER;document.getElementById('fJudul').innerText=u.judulCover||'The Wedding Of';document.getElementById('fNama').innerText=((u.nama||'')+' & '+(u.pasangan||'')).trim();document.getElementById('fTgl').innerText=fmtTgl(u.tanggal);document.getElementById('fTempat').innerText=u.tempatAkad||'';const showAmp=!(u.showAmplop===false||u.showAmplop==='false');document.getElementById('ampBox').innerHTML=showAmp?('<div class="card"><h3 class="serif text-xl text-center">Amplop Digital</h3>'+kartuAmp(u.bank1,u.norek1,u.atasNama1)+kartuAmp(u.bank2,u.norek2,u.atasNama2)+'</div>'):'';if(to)document.getElementById('rNama').value=to;document.getElementById('fallback').classList.remove('hidden');load.classList.add('hidden')}}catch(e){load.innerHTML='Gagal memuat: '+e.message}})();
-window.kirimRSVP=async()=>{const n=document.getElementById('rNama')?.value.trim()||to;const uc=document.getElementById('rUcapan')?.value.trim();const h=document.getElementById('rHadir')?.value||'Hadir';const j=document.getElementById('rJumlah')?.value||1;const msg=document.getElementById('msgR');if(!n||!uc){msg.innerText='Isi nama & ucapan dulu bro';msg.style.color='red';return}try{await window.__simpanRSVP(n,uc,h,j);msg.innerText='Makasih, ucapan lu masuk ke Buku Tamu pelanggan!';msg.style.color='green';document.getElementById('rUcapan').value=''}catch(e){msg.innerText='Gagal: '+e.message;msg.style.color='red'}};
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&family=Great+Vibes&family=Amiri&family=Dancing+Script:wght@600&family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><style>
+body{font-family:Poppins;background:#f7f2e7;color:#3d3428}.serif{font-family:'Playfair Display',serif}.gold{background:linear-gradient(135deg,#6b7f5e,#8a9a7b);color:#fff;padding:14px;border-radius:16px;font-weight:700;width:100%;cursor:pointer}.soft{background:#e9e4d3;color:#5f7355;padding:12px;border-radius:14px;font-weight:700;width:100%;cursor:pointer}input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1.5px solid #d8cfb8;border-radius:12px;background:#fffdf7}label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#6b7f5e}.card{background:#fffdf7;border:1.5px solid #ddd2b8;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(95,115,85,.12)}.kartuBank{border-radius:16px;padding:16px;color:#fff;margin:10px 0}
+#coverScreen{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#5f7355,#8a9a7b);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
+#musicBtn{position:fixed;bottom:20px;right:20px;z-index:90;width:54px;height:54px;border-radius:50%;background:#5f7355;color:#fff;font-size:22px;box-shadow:0 10px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:pointer}
+</style></head><body>
+<div id="coverScreen">
+<img id="coverFoto" src="https://via.placeholder.com/300x400?text=FOTO+COVER" style="width:200px;height:260px;object-fit:cover;border-radius:20px;border:3px solid #fff;margin-bottom:16px">
+<p class="text-xs tracking-widest opacity-80">UNDANGAN PERNIKAHAN</p>
+<h1 id="coverNama" class="serif text-3xl mt-2">Mempelai</h1>
+<p id="coverTgl" class="mt-2 opacity-90"></p>
+<p class="text-sm opacity-80 mt-3">Kepada Yth.<br><b id="coverTamu">Tamu</b></p>
+<button type="button" class="gold mt-5" style="max-width:280px;background:#fff;color:#5f7355" onclick="bukaUndangan()">💌 Buka Undangan</button>
+<p class="text-xs opacity-70 mt-3" id="coverInvite">Mohon maaf apabila terdapat kesalahan penulisan nama & gelar</p>
+</div>
+
+<div id="konten" class="hidden max-w-md mx-auto pb-24">
+<div id="hero" class="text-center p-6" style="background:linear-gradient(180deg,#e9e4d3,#fffdf7)">
+<p class="text-xs tracking-widest" style="color:#6b7f5e">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+<p id="arabPembuka" class="mt-4" style="font-family:Amiri;font-size:22px;line-height:1.8"></p>
+<p id="sambutan" class="text-sm mt-3 leading-relaxed"></p>
+<img id="fotoHome" style="width:100%;height:300px;object-fit:cover;border-radius:20px;margin-top:16px">
+<p id="ayatArab" class="mt-5" style="font-family:Amiri;font-size:20px;line-height:1.9"></p>
+<p id="ayatTer" class="text-sm mt-2 italic"></p>
+<p id="ayatArab2" class="mt-4" style="font-family:Amiri;font-size:20px;line-height:1.9"></p>
+<p id="ayatTer2" class="text-sm mt-2 italic"></p>
+</div>
+
+<div class="p-4">
+<div class="card text-center"><b class="serif text-xl">Mempelai</b><div class="grid grid-cols-2 gap-3 mt-4">
+<div><img id="fotoPria" style="width:100%;height:180px;object-fit:cover;border-radius:16px"><b id="namaPria" class="block mt-2"></b><small id="ortuPria"></small></div>
+<div><img id="fotoWanita" style="width:100%;height:180px;object-fit:cover;border-radius:16px"><b id="namaWanita" class="block mt-2"></b><small id="ortuWanita"></small></div>
+</div></div>
+
+<div class="card mt-4 text-center"><b>⏰ Countdown</b><div class="flex justify-center gap-2 mt-3">
+<div class="card" style="padding:10px;min-width:64px"><b id="cdHari">0</b><br><small>Hari</small></div>
+<div class="card" style="padding:10px;min-width:64px"><b id="cdJam">0</b><br><small>Jam</small></div>
+<div class="card" style="padding:10px;min-width:64px"><b id="cdMenit">0</b><br><small>Menit</small></div>
+<div class="card" style="padding:10px;min-width:64px"><b id="cdDetik">0</b><br><small>Detik</small></div>
+</div><p id="tglAcara" class="text-sm mt-3 font-bold"></p><button type="button" class="gold mt-2" onclick="saveDate()">📅 Save The Date</button></div>
+
+<div class="card mt-4"><b>📍 Lokasi Acara</b><p id="lokasi" class="text-sm mt-2"></p><div id="mapBox" class="mt-2 rounded-2xl overflow-hidden"></div><a id="btnMaps" href="#" target="_blank" class="gold block text-center mt-2" style="text-decoration:none">Buka di Google Maps</a></div>
+
+<div class="card mt-4"><b>🖼️ Galeri</b><div id="galeri" class="grid grid-cols-3 gap-2 mt-3"></div></div>
+
+<div id="boxAmplop" class="card mt-4"><b>💌 Amplop Digital</b><p class="text-xs text-gray-500">Kehadiran Anda adalah hadiah terindah. Jika berkenan memberi tanda kasih:</p><div id="listRek"></div></div>
+
+<div class="card mt-4"><b>📖 Buku Tamu / RSVP</b><label>NAMA</label><input id="rsvpNama" placeholder="Nama kamu"><label>STATUS</label><select id="rsvpStatus"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select><label>UCAPAN</label><textarea id="rsvpUcapan" rows="3" placeholder="Tulis ucapan..."></textarea><button type="button" class="gold" onclick="kirimRSVP()">Kirim Ucapan</button><div id="listRSVP" class="mt-3 space-y-2"></div></div>
+
+<div class="card mt-4 text-center"><img id="fotoPenutup" style="width:100%;height:220px;object-fit:cover;border-radius:16px"><p id="penutupArab" class="mt-4" style="font-family:Amiri;font-size:20px;line-height:1.9"></p><p id="penutupTer" class="text-sm mt-2 italic"></p><p class="text-sm mt-4">Kami yang berbahagia,<br><b id="namaPenutup" class="serif text-lg"></b></p><p class="text-xs mt-2 opacity-70">Wassalamualaikum Warahmatullahi Wabarakatuh</p></div>
+</div>
+</div>
+
+<button type="button" id="musicBtn" onclick="toggleMusik()">♫</button>
+<audio id="audio" loop></audio>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getDatabase,ref,get,push,set} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const firebaseConfig={apiKey:"AIzaSyCwd5kCXPhm9JTNbpAuUYCxoADDzRfXZxM",authDomain:"jasa-undangan.firebaseapp.com",databaseURL:"https://jasa-undangan-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"jasa-undangan",storageBucket:"jasa-undangan.firebasestorage.app",messagingSenderId:"506125177260",appId:"1:506125177260:web:662b31895113ff6cd62a09"};
+const app=initializeApp(firebaseConfig),db=getDatabase(app);
+const params=new URLSearchParams(location.search);
+const id=params.get('id')||'';
+const tamu=params.get('to')||'Tamu Undangan';
+document.getElementById('coverTamu').textContent=tamu;
+let dataUnd=null,desain=null,playing=false,timer=null;
+const $=i=>document.getElementById(i);
+function warnaBank(b){const m={DANA:'#108ee9',BCA:'#1e4fa3',BJB:'#0b6e4f',BRI:'#00529c',MANDIRI:'#003d79',BNI:'#f7931e',OVO:'#4c3494',GOPAY:'#00aad4'};return m[(b||'').toUpperCase()]||'#5f7355'}
+function salin(txt){navigator.clipboard.writeText(txt);alert('Nomor disalin: '+txt)}
+window.bukaUndangan=()=>{let c=$('coverScreen');c.style.opacity='0';setTimeout(()=>{c.style.display='none';$('konten').classList.remove('hidden');let a=$('audio');if(a.src){a.play().then(()=>playing=true).catch(()=>{})}},600)};
+window.toggleMusik=()=>{let a=$('audio');if(playing){a.pause();playing=false;$('musicBtn').textContent='🔇'}else{a.play();playing=true;$('musicBtn').textContent='♫'}};
+window.saveDate=()=>{if(!dataUnd)return;let t=dataUnd.tanggal||'';let ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:'+t.replace(/[-:]/g,'')+'\nSUMMARY:Pernikahan '+((dataUnd.nama||'')+' & '+(dataUnd.pasangan||''))+'\nLOCATION:'+(dataUnd.lokasi||'')+'\nEND:VEVENT\nEND:VCALENDAR';let a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='save-the-date.ics';a.click()};
+window.kirimRSVP=async()=>{let n=$('rsvpNama').value.trim();if(!n)return alert('Isi nama dulu');await push(ref(db,'rsvp/'+id),{nama:n,status:$('rsvpStatus').value,ucapan:$('rsvpUcapan').value,tgl:new Date().toISOString()});$('rsvpUcapan').value='';loadRSVP();alert('Terima kasih atas ucapannya')};
+async function loadRSVP(){try{let s=await get(ref(db,'rsvp/'+id));let d=s.val()||{};$('listRSVP').innerHTML=Object.entries(d).reverse().map(([k,v])=>`<div class="card" style="padding:12px"><b>${v.nama}</b> <small style="background:#e9e4d3;padding:2px 8px;border-radius:999px">${v.status}</small><p class="text-sm mt-1">${v.ucapan||''}</p></div>`).join('')||'<p class="text-sm text-gray-500">Belum ada ucapan</p>'}catch(e){}}
+function hitung(){if(!dataUnd||!dataUnd.tanggal)return;let target=new Date(dataUnd.tanggal).getTime();let now=Date.now();let diff=Math.max(0,target-now);let h=Math.floor(diff/86400000),j=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,d=Math.floor(diff/1000)%60;$('cdHari').textContent=h;$('cdJam').textContent=j;$('cdMenit').textContent=m;$('cdDetik').textContent=d}
+async function load(){try{
+if(!id){$('coverNama').textContent='Link belum benar';return}
+let parts=id.split('/');let uid=parts[0],undId=parts[1]||'';
+let snap=undId?await get(ref(db,'undangan/'+uid+'/'+undId)):await get(ref(db,'undangan/'+id));
+let d=snap.val();
+if(!d){let s2=await get(ref(db,'undangan/'+id));d=s2.val()}
+if(!d){$('coverNama').textContent='Undangan tidak ditemukan';return}
+dataUnd=d;
+let ds=null;if(d.desainId){let s=await get(ref(db,'desain/'+d.desainId));ds=s.val()}
+desain=ds||{};
+let defFoto=(await get(ref(db,'boss/defaultFoto'))).val()||{};
+let defPre=(await get(ref(db,'boss/defaultPrepaid'))).val()||{};
+$('coverFoto').src=d.fotoCover||defFoto.cover||'https://via.placeholder.com/300x400?text=FOTO';
+$('coverNama').textContent=(d.pasangan||'')+' & '+(d.nama||'');
+$('coverTgl').textContent=d.tanggal?new Date(d.tanggal).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+$('coverInvite').textContent=desain.coverInvite||'Mohon maaf apabila terdapat kesalahan penulisan nama & gelar';
+$('arabPembuka').textContent=desain.pembuka||defPre.arab||'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+$('sambutan').textContent=desain.sambutan||'Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan kami.';
+$('fotoHome').src=d.fotoHome||defFoto.home||'https://via.placeholder.com/400x300?text=FOTO+HOME';
+$('ayatArab').textContent=desain.ayatArab||'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا';
+$('ayatTer').textContent=desain.ayatTerjemah||'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu...';
+$('ayatArab2').textContent=desain.ayatArab2||'لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';
+$('ayatTer2').textContent=desain.ayatTerjemah2||'Agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.';
+$('fotoPria').src=d.fotoPria||defFoto.pria||'https://via.placeholder.com/200x200?text=PRIA';
+$('fotoWanita').src=d.fotoWanita||defFoto.wanita||'https://via.placeholder.com/200x200?text=WANITA';
+$('namaPria').textContent=d.pasangan||'Mempelai Pria';
+$('namaWanita').textContent=d.nama||'Mempelai Wanita';
+$('ortuPria').textContent=d.ortuPria||'Putra dari Bapak & Ibu';
+$('ortuWanita').textContent=d.ortuWanita||'Putri dari Bapak & Ibu';
+$('tglAcara').textContent=d.tanggal?new Date(d.tanggal).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+$('lokasi').textContent=d.lokasi||'';
+$('btnMaps').href=d.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.lokasi||''));
+if(d.mapsEmbed||d.lokasi){$('mapBox').innerHTML='<iframe src="'+(d.mapsEmbed||('https://maps.google.com/maps?q='+encodeURIComponent(d.lokasi)+'&output=embed'))+'" width="100%" height="220" style="border:0"></iframe>'}
+let gal=d.galeri||[];if(typeof gal==='string')gal=[gal];
+$('galeri').innerHTML=gal.filter(Boolean).map(u=>'<img src="'+u+'" style="width:100%;height:90px;object-fit:cover;border-radius:10px">').join('')||'<p class="text-sm">Belum ada galeri</p>';
+let amplops=d.amplops||[];if(!amplops.length&&defPre.bank){amplops=[defPre]}
+let showAmp=d.showAmplop!==false&&defPre.showAmplop!==false;
+$('boxAmplop').style.display=showAmp?'block':'none';
+$('listRek').innerHTML=amplops.map(a=>'<div class="kartuBank" style="background:linear-gradient(135deg,'+warnaBank(a.bank)+','+warnaBank(a.bank)+')"><b>'+(a.bank||'')+'</b><div style="font-size:18px;font-weight:700">'+(a.norek||'')+'</div><small>a.n. '+(a.atasNama||'')+'</small><br><button type="button" class="soft" style="width:auto;padding:6px 12px;margin-top:8px" onclick="salin(\''+(a.norek||'')+'\')">Salin Nomor</button></div>').join('')||'<p class="text-sm">Belum ada nomor</p>';
+$('fotoPenutup').src=d.fotoPenutup||defFoto.penutup||d.fotoHome||'https://via.placeholder.com/400x300?text=PENUTUP';
+$('penutupArab').textContent=desain.penutupArab||'بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ';
+$('penutupTer').textContent=desain.penutupTer||'Semoga Allah memberkahimu dan mengumpulkan kalian berdua dalam kebaikan.';
+$('namaPenutup').textContent=((d.nama||'')+' & '+(d.pasangan||''));
+if(d.laguUrl)$('audio').src=d.laguUrl;
+$('rsvpNama').value=tamu;
+loadRSVP();hitung();clearInterval(timer);timer=setInterval(hitung,1000);
+}catch(e){console.log(e);$('coverNama').textContent='Gagal memuat: '+e.message}}
+load();
 </script></body></html>
