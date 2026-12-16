@@ -14,7 +14,7 @@
       <div class="text-center mb-6">
         <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-3"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
         <h1 class="text-2xl font-bold text-white">Dashboard Owner</h1>
-        <p class="text-xs text-slate-400 mt-1">Kelola tema, bikin user pembeli, atur animasi, galeri, amplop & RSVP</p>
+        <p class="text-xs text-slate-400 mt-1">Bikin Paket, Bikin Pembeli, Atur Animasi & Desain</p>
       </div>
       <form id="owner-login-form" class="space-y-4">
         <div><label class="block text-xs font-semibold text-slate-400 mb-1">Email Owner</label><input type="email" id="owner-email" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500"></div>
@@ -28,7 +28,7 @@
   <div id="owner-dashboard-view" class="hidden min-h-screen pb-16">
     <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div><span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Owner Control Panel - Revisi 10 Final</span><h1 class="font-bold text-base md:text-lg text-white">Manajemen Undangan Digital</h1></div>
+        <div><span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Owner Control Panel - Revisi Final Paket</span><h1 class="font-bold text-base md:text-lg text-white">Manajemen Undangan Digital</h1></div>
         <div class="flex items-center gap-2">
           <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Halaman Depan</a>
           <button type="button" id="btn-owner-logout" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Keluar</span></button>
@@ -37,71 +37,92 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4 mt-6 space-y-8">
-
       <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-xs text-slate-400">Total Undangan Klien</p><p id="stat-total-inv" class="text-2xl font-bold text-white mt-1">0</p></div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-xs text-slate-400">Undangan Aktif</p><p id="stat-active-inv" class="text-2xl font-bold text-emerald-400 mt-1">0</p></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-xs text-slate-400">Total Tema Katalog</p><p id="stat-total-tpl" class="text-2xl font-bold text-amber-400 mt-1">0</p></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-xs text-slate-400">Total Paket Katalog</p><p id="stat-total-tpl" class="text-2xl font-bold text-amber-400 mt-1">0</p></div>
       </section>
 
-      <!-- REVISI 10: OWNER BIKIN PEMBELI - UPLOAD FOTO + MP3 LANGSUNG KE CLOUDINARY -->
+      <!-- 3. BIKIN PAKET DULU -->
+      <section class="bg-slate-900 border border-amber-500/30 rounded-3xl p-6 space-y-6">
+        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i><span>3. Bikin Paket Jualan - Isi Full Desain Disini</span></h2><p class="text-xs text-slate-400 mt-0.5">Bikin dulu disini, baru muncul di No.1. Desain + Animasi dikunci Owner. Galeri / Amplop / RSVP default disini, tapi pembeli boleh ubah sendiri nanti.</p></div>
+        <form id="template-form" class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+          <input type="hidden" id="tpl-id">
+          <input type="text" id="tpl-name" required placeholder="Nama Paket (misal: Paket Hemat Nikah)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+          <input type="text" id="tpl-price" required placeholder="Harga (misal: Rp 49.000)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Desain / Tema - Dikunci, Pembeli Gak Bisa Ganti, Harus Upgrade Paket</label>
+          <select id="tpl-key" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+            <option value="triple-biru-pink-emas">Triple Biru Pink Emas - Abstrak</option><option value="triple-ungu-pink-silver">Triple Ungu Pink Silver - Abstrak</option><option value="triple-tosca-krem-gold">Triple Tosca Krem Gold - Abstrak</option><option value="triple-maroon-krem-emas">Triple Maroon Krem Emas - Abstrak</option><option value="triple-sage-emas">Triple Hijau Sage Kuning Emas - Abstrak</option>
+            <option value="jawa-kraton">Jawa Kraton Kalem</option><option value="classic">Timeless Classic Ivory</option><option value="minimalis">Minimalis Modern</option><option value="botanical">Botanical Sage Kalem</option><option value="celestial-ivory">Celestial Ivory</option>
+          </select></div>
+          <input type="text" id="tpl-preview-slug" placeholder="Slug Demo (opsional, misal: demo-kraton)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+          <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-400 mb-1">Animasi Default Paket - Dikunci Owner, Bisa Di Mix</label><div class="flex flex-wrap gap-2">
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="hujan"> Hujan</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="daun"> Daun Jatuh</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="debu-emas"> Debu Emas</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="bunga"> Bunga Jatuh</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="kupu"> Kupu-kupu</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="hati"> Hati</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="bintang"> Bintang</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="kunang"> Kunang-kunang</label>
+            <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="tpl-anim-check" value="mawar"> Kelopak Mawar</label>
+          </div></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Gaya Galeri Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-gallery" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="kotak-kecil">Kotak Kecil</option><option value="bulet-kecil">Bulet Kecil</option><option value="bulat-kotak-besar">Bulat + Kotak Besar</option><option value="kotak-besar">Kotak Besar</option><option value="kotak-kecil-bulet">Kotak Kecil + Bulet</option></select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Bingkai Foto Cover Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-frame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="bulat">Bulat</option><option value="kotak">Kotak</option><option value="love">Love</option><option value="lonjong">Lonjong</option></select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Amplop Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-amplop" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="off">OFF - Gak Ada Amplop</option><option value="transfer">Transfer Saja</option><option value="kado">Kado Saja</option><option value="transfer-kado">Transfer + Kado</option></select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">RSVP Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-rsvp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="on">ON - Tampil</option><option value="off">OFF - Sembunyi</option></select></div>
+          <div class="md:col-span-2 space-y-2">
+            <input type="file" id="tpl-thumb-file" accept="image/*" class="hidden">
+            <button type="button" id="btn-upload-thumb" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">📸 Pilih Foto Thumbnail Paket - Upload ke Cloudinary</button>
+            <p id="thumb-upload-status" class="text-[11px] text-slate-400">Belum ada foto.</p>
+            <img id="thumb-preview" class="hidden w-full h-32 object-cover rounded-xl border border-slate-700" alt="Preview thumbnail">
+            <input type="url" id="tpl-thumb" required readonly placeholder="Link Cloudinary otomatis keisi di sini" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-300">
+          </div>
+          <div class="md:col-span-2 flex gap-2"><button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Simpan Paket</button><button type="button" id="btn-reset-tpl" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs">Reset</button></div>
+        </form>
+        <div id="template-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- 1. BIKIN PEMBELI -->
       <section class="bg-slate-900 border border-amber-500/30 rounded-3xl p-6 space-y-4">
-        <div>
-          <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i><span>1. Bikin Akun Pembeli - Pas Klik Paket</span></h2>
-          <p class="text-xs text-slate-400 mt-0.5">Owner isi manual di sini. Foto & Lagu langsung upload ke Cloudinary, link otomatis masuk Firebase. Pembeli gak bisa daftar sendiri.</p>
-        </div>
+        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i><span>1. Bikin Akun Pembeli - Pilih Paket Yang Udah Dibikin</span></h2><p class="text-xs text-slate-400 mt-0.5">Kalau pilihan paket masih kosong, bikin dulu di No.3. Setting paket otomatis ke-copy ke undangan pembeli.</p></div>
         <form id="create-buyer-form" class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
           <input type="text" id="buyer-slug" required placeholder="Slug undangan (misal: pulan-cocom)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
           <input type="text" id="buyer-groom" required placeholder="Nama Panggilan Pria (Pulan)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
           <input type="text" id="buyer-bride" required placeholder="Nama Panggilan Wanita (Cocom)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
           <input type="email" id="buyer-email" required placeholder="Email Pembeli (untuk login)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
           <input type="text" id="buyer-pass" required placeholder="Sandi Pembeli (Owner bikin)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-          <select id="buyer-theme" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-            <option value="triple-biru-pink-emas">1. Triple Biru Pink Emas - Abstrak</option>
-            <option value="triple-ungu-pink-silver">2. Triple Ungu Pink Silver - Abstrak</option>
-            <option value="triple-tosca-krem-gold">3. Triple Tosca Krem Gold - Abstrak</option>
-            <option value="triple-maroon-krem-emas">4. Triple Maroon Krem Emas - Abstrak</option>
-            <option value="triple-sage-emas">5. Triple Hijau Sage Kuning Emas - Abstrak</option>
-            <option value="jawa-kraton">6. Jawa Kraton Kalem</option>
-            <option value="classic">7. Timeless Classic Ivory</option>
-            <option value="minimalis">8. Minimalis Modern</option>
-            <option value="botanical">9. Botanical Sage Kalem</option>
-            <option value="celestial-ivory">10. Celestial Ivory</option>
-          </select>
-
-          <!-- UPLOAD FOTO COVER -->
+          <select id="buyer-paket" required class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"><option value="">-- Bikin Paket Dulu di No.3 --</option></select>
+          <p id="buyer-paket-info" class="md:col-span-2 text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl">Belum ada paket. Scroll ke bawah ke No.3, bikin paket dulu ya bro.</p>
           <div class="md:col-span-2 space-y-2 bg-slate-900 p-3 rounded-xl border border-slate-700">
             <p class="text-xs font-semibold text-slate-300">📸 Foto Cover Awal</p>
             <input type="file" id="buyer-photo-file" accept="image/*" class="hidden">
             <button type="button" id="btn-upload-buyer-photo" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">📸 Pilih Foto Cover - Upload ke Cloudinary</button>
-            <p id="buyer-photo-status" class="text-[11px] text-slate-400">Belum ada foto. Klik tombol di atas, pilih dari galeri HP.</p>
+            <p id="buyer-photo-status" class="text-[11px] text-slate-400">Belum ada foto.</p>
             <img id="buyer-photo-preview" class="hidden w-full h-32 object-cover rounded-xl border border-slate-700" alt="Preview cover">
             <input type="text" id="buyer-photo" readonly placeholder="Link Cloudinary otomatis keisi di sini" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-300">
           </div>
-
-          <!-- UPLOAD LAGU MP3 -->
           <div class="md:col-span-2 space-y-2 bg-slate-900 p-3 rounded-xl border border-slate-700">
             <p class="text-xs font-semibold text-slate-300">🎵 Lagu / MP3 Awal</p>
             <input type="file" id="buyer-music-file" accept="audio/*,.mp3,.m4a,.wav" class="hidden">
             <button type="button" id="btn-upload-buyer-music" class="w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs">🎵 Pilih Lagu MP3 - Upload ke Cloudinary</button>
-            <p id="buyer-music-status" class="text-[11px] text-slate-400">Belum ada lagu. Klik tombol di atas, pilih MP3 dari HP.</p>
+            <p id="buyer-music-status" class="text-[11px] text-slate-400">Belum ada lagu.</p>
             <audio id="buyer-music-preview" controls class="hidden w-full"></audio>
             <input type="text" id="buyer-music" readonly placeholder="Link Cloudinary otomatis keisi di sini" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-300">
           </div>
-
           <p class="md:col-span-2 text-[11px] text-slate-500">Setelah simpan, kasih Email + Sandi ini ke pembeli. Link undangan: undangan.html?u=slug-diatas</p>
           <button type="submit" id="btn-create-buyer" class="md:col-span-2 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Bikin Akun Pembeli + Undangan</button>
         </form>
         <p id="buyer-create-status" class="hidden text-xs p-3 rounded-xl"></p>
       </section>
 
-      <!-- REVISI 7: OWNER ATUR ANIMASI + GALERI -->
+      <!-- 2. ATUR TIAP UNDANGAN -->
       <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-        <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i><span>2. Atur Tiap Undangan - Animasi, Galeri, Amplop, RSVP (Hanya Owner)</span></h2>
-        <p class="text-xs text-slate-400">Pilih undangan di bawah, lalu atur di sini. Pembeli TIDAK bisa ganti ini. Pas pilih slug, setting lama langsung keisi otomatis.</p>
+        <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i><span>2. Atur Tiap Undangan - Override Khusus (Hanya Owner)</span></h2>
+        <p class="text-xs text-slate-400">Buat ngubah 1 undangan doang kalau ada request khusus. Animasi cuma Owner yang bisa ubah disini. Galeri / Amplop / RSVP / Bingkai juga bisa diubah Owner disini, tapi pembeli juga bisa ubah sendiri di dashboard nya.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Undangan</label><select id="config-slug" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="">-- Pilih Slug --</option></select></div>
-          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Animasi - Bisa Di Mix (pilih banyak)</label><div class="flex flex-wrap gap-2">
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Animasi - Dikunci Owner (bisa mix)</label><div class="flex flex-wrap gap-2">
             <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="anim-check" value="hujan"> Hujan</label>
             <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="anim-check" value="daun"> Daun Jatuh</label>
             <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="anim-check" value="debu-emas"> Debu Emas</label>
@@ -112,48 +133,18 @@
             <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="anim-check" value="kunang"> Kunang-kunang</label>
             <label class="text-xs bg-slate-800 px-3 py-2 rounded-lg"><input type="checkbox" class="anim-check" value="mawar"> Kelopak Mawar</label>
           </div></div>
-          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Gaya Galeri (Hal 6)</label><select id="config-gallery" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
-            <option value="kotak-kecil">Kotak Kecil</option><option value="bulet-kecil">Bulet Kecil</option><option value="bulat-kotak-besar">Bulat + Kotak Besar</option><option value="kotak-besar">Kotak Besar</option><option value="kotak-kecil-bulet">Kotak Kecil + Bulet</option>
-          </select></div>
-          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Bingkai Foto Cover (Hal 1)</label><select id="config-frame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
-            <option value="bulat">Bulat</option><option value="kotak">Kotak</option><option value="love">Love</option><option value="lonjong">Lonjong</option>
-          </select></div>
-          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Amplop Digital - 4 Mode (Revisi 5)</label><select id="config-amplop" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
-            <option value="off">OFF - Gak Ada Amplop</option><option value="transfer">Transfer Saja</option><option value="kado">Kado Saja</option><option value="transfer-kado">Transfer + Kado</option>
-          </select></div>
-          <div><label class="block text-xs font-semibold text-slate-400 mb-1">RSVP (Revisi 6)</label><select id="config-rsvp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
-            <option value="on">ON - Tampil, Kalem</option><option value="off">OFF - Sembunyi</option>
-          </select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Gaya Galeri (Pembeli juga bisa ubah)</label><select id="config-gallery" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="kotak-kecil">Kotak Kecil</option><option value="bulet-kecil">Bulet Kecil</option><option value="bulat-kotak-besar">Bulat + Kotak Besar</option><option value="kotak-besar">Kotak Besar</option><option value="kotak-kecil-bulet">Kotak Kecil + Bulet</option></select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Bingkai Foto Cover (Pembeli juga bisa ubah)</label><select id="config-frame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="bulat">Bulat</option><option value="kotak">Kotak</option><option value="love">Love</option><option value="lonjong">Lonjong</option></select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">Amplop Digital (Pembeli juga bisa ubah)</label><select id="config-amplop" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="off">OFF - Gak Ada Amplop</option><option value="transfer">Transfer Saja</option><option value="kado">Kado Saja</option><option value="transfer-kado">Transfer + Kado</option></select></div>
+          <div><label class="block text-xs font-semibold text-slate-400 mb-1">RSVP (Pembeli juga bisa ubah)</label><select id="config-rsvp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="on">ON - Tampil</option><option value="off">OFF - Sembunyi</option></select></div>
         </div>
-        <button type="button" id="btn-save-config" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Simpan Setting Animasi + Galeri + Amplop + RSVP</button>
+        <button type="button" id="btn-save-config" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Simpan Setting Per-Undangan</button>
         <p id="config-status" class="hidden text-xs p-3 rounded-xl"></p>
-      </section>
-      <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-6">
-        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i><span>Tambah / Edit Tema di Katalog</span></h2><p class="text-xs text-slate-400 mt-0.5">Perubahan tema langsung tampil di index.html. Tema bawaan 10 dikunci, yang custom bisa dihapus.</p></div>
-        <form id="template-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
-          <input type="hidden" id="tpl-id">
-          <input type="text" id="tpl-name" required placeholder="Nama Tema (misal: Kraton Agung)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-          <select id="tpl-key" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-            <option value="triple-biru-pink-emas">Triple Biru Pink Emas</option><option value="triple-ungu-pink-silver">Triple Ungu Pink Silver</option><option value="triple-tosca-krem-gold">Triple Tosca Krem Gold</option><option value="triple-maroon-krem-emas">Triple Maroon Krem Emas</option><option value="triple-sage-emas">Triple Sage Emas</option>
-            <option value="jawa-kraton">Jawa Kraton</option><option value="classic">Timeless Classic</option><option value="minimalis">Minimalis Modern</option><option value="botanical">Botanical Sage</option><option value="celestial-ivory">Celestial Ivory</option>
-          </select>
-          <input type="text" id="tpl-price" required placeholder="Harga (misal: Rp 149.000)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-          <div class="md:col-span-2 space-y-2">
-            <input type="file" id="tpl-thumb-file" accept="image/*" class="hidden">
-            <button type="button" id="btn-upload-thumb" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">📸 Pilih Foto Thumbnail - Upload ke Cloudinary</button>
-            <p id="thumb-upload-status" class="text-[11px] text-slate-400">Belum ada foto. Klik tombol di atas, pilih dari galeri HP.</p>
-            <img id="thumb-preview" class="hidden w-full h-32 object-cover rounded-xl border border-slate-700" alt="Preview thumbnail">
-            <input type="url" id="tpl-thumb" required readonly placeholder="Link Cloudinary otomatis keisi di sini" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-300">
-          </div>
-          <input type="text" id="tpl-preview-slug" placeholder="Slug Demo (opsional, misal: demo-kraton)" class="md:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-          <div class="flex gap-2"><button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Simpan Tema</button><button type="button" id="btn-reset-tpl" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs">Reset</button></div>
-        </form>
-        <div id="template-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
       <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-400"></i><span>Daftar Undangan Pembeli (Aktivasi, Masa Aktif & Hapus)</span></h2><p class="text-xs text-slate-400 mt-0.5">Ubah status jadi Aktif setelah pembayaran. Kalau kosong saat diaktifkan, otomatis 90 hari. Tombol Hapus untuk hapus contoh yang salah edit. Klik slug untuk buka preview pake mode Owner.</p></div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-3 px-3">Slug / Link</th><th class="py-3 px-3">Mempelai & Email</th><th class="py-3 px-3">Tema</th><th class="py-3 px-3">Status</th><th class="py-3 px-3">Berlaku Sampai</th><th class="py-3 px-3 text-right">Aksi</th></tr></thead><tbody id="inv-table-body" class="divide-y divide-slate-800/70"></tbody></table></div>
+        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-400"></i><span>Daftar Undangan Pembeli</span></h2><p class="text-xs text-slate-400 mt-0.5">Ubah status jadi Aktif setelah pembayaran. Kalau kosong saat diaktifkan, otomatis 90 hari.</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-3 px-3">Slug / Link</th><th class="py-3 px-3">Mempelai & Email</th><th class="py-3 px-3">Paket / Tema</th><th class="py-3 px-3">Status</th><th class="py-3 px-3">Berlaku Sampai</th><th class="py-3 px-3 text-right">Aksi</th></tr></thead><tbody id="inv-table-body" class="divide-y divide-slate-800/70"></tbody></table></div>
       </section>
     </main>
   </div>
@@ -180,13 +171,11 @@
     const errEl = document.getElementById("owner-auth-error");
     const templatesStore = new Map();
     let unsubTemplates = null; let unsubInvitations = null;
-
     function isSafeUrl(u){ try{ const p=new URL(String(u||"")); return p.protocol==="https:"||p.protocol==="http:";}catch{ return false; } }
     function sanitizeSlug(raw){ return String(raw||"").trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,""); }
     function escapeHtml(s=""){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function escapeAttr(s=""){ return escapeHtml(s); }
-
-    // Helper upload Cloudinary - dipake buat foto & lagu
+    function getBaseUrl(){ return window.location.href.split("owner.html")[0]; }
     async function uploadToCloudinary(file, kind){
       const fd = new FormData();
       fd.append("file", file);
@@ -197,28 +186,27 @@
       if(!data.secure_url) throw new Error(data.error?.message || "Upload gagal - cek upload_preset Unsigned di Cloudinary");
       return data.secure_url;
     }
-
     document.getElementById("owner-login-form").addEventListener("submit", async (e)=>{ e.preventDefault(); errEl.classList.add("hidden"); const btn=document.getElementById("btn-owner-login"); const email=document.getElementById("owner-email").value.trim(); const pass=document.getElementById("owner-password").value; if(email.toLowerCase()!==String(OWNER_EMAIL||"").toLowerCase()){ errEl.textContent="Akun ini tidak terdaftar sebagai Owner."; errEl.classList.remove("hidden"); return; } btn.disabled=true; try{ await signInWithEmailAndPassword(auth,email,pass);}catch(err){ errEl.textContent="Login gagal: "+err.message; errEl.classList.remove("hidden"); } finally{ btn.disabled=false; } });
     document.getElementById("btn-owner-logout").addEventListener("click", ()=>signOut(auth));
     function cleanupListeners(){ if(unsubTemplates){unsubTemplates();unsubTemplates=null;} if(unsubInvitations){unsubInvitations();unsubInvitations=null;} }
     onAuthStateChanged(auth,(user)=>{ if(!user||user.email.toLowerCase()!==String(OWNER_EMAIL||"").toLowerCase()){ cleanupListeners(); loginView.classList.remove("hidden"); dashView.classList.add("hidden"); return; } loginView.classList.add("hidden"); dashView.classList.remove("hidden"); loadTemplates(); loadInvitations(); });
-
-    // UPLOAD THUMBNAIL TEMA
     const thumbFileInput=document.getElementById("tpl-thumb-file"); const thumbUrlInput=document.getElementById("tpl-thumb"); const thumbStatus=document.getElementById("thumb-upload-status"); const thumbPreview=document.getElementById("thumb-preview"); const btnUploadThumb=document.getElementById("btn-upload-thumb");
     btnUploadThumb.addEventListener("click",()=>thumbFileInput.click());
-    thumbFileInput.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; btnUploadThumb.disabled=true; btnUploadThumb.textContent="⏳ Uploading..."; thumbStatus.textContent="Uploading ke Cloudinary..."; try{ const url=await uploadToCloudinary(file,"image"); thumbUrlInput.value=url; thumbPreview.src=url; thumbPreview.classList.remove("hidden"); thumbStatus.textContent="✅ Berhasil! Tinggal klik Simpan Tema."; }catch(err){ thumbStatus.textContent="❌ Gagal: "+err.message; } finally{ btnUploadThumb.disabled=false; btnUploadThumb.textContent="📸 Pilih Foto Thumbnail - Upload ke Cloudinary"; } });
-
-    // REVISI 10: UPLOAD FOTO COVER PEMBELI
+    thumbFileInput.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; btnUploadThumb.disabled=true; btnUploadThumb.textContent="⏳ Uploading..."; thumbStatus.textContent="Uploading ke Cloudinary..."; try{ const url=await uploadToCloudinary(file,"image"); thumbUrlInput.value=url; thumbPreview.src=url; thumbPreview.classList.remove("hidden"); thumbStatus.textContent="✅ Berhasil! Tinggal klik Simpan Paket."; }catch(err){ thumbStatus.textContent="❌ Gagal: "+err.message; } finally{ btnUploadThumb.disabled=false; btnUploadThumb.textContent="📸 Pilih Foto Thumbnail Paket - Upload ke Cloudinary"; e.target.value=""; } });
     const buyerPhotoFile=document.getElementById("buyer-photo-file"); const buyerPhotoUrl=document.getElementById("buyer-photo"); const buyerPhotoStatus=document.getElementById("buyer-photo-status"); const buyerPhotoPreview=document.getElementById("buyer-photo-preview"); const btnBuyerPhoto=document.getElementById("btn-upload-buyer-photo");
     btnBuyerPhoto.addEventListener("click",()=>buyerPhotoFile.click());
-    buyerPhotoFile.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; btnBuyerPhoto.disabled=true; btnBuyerPhoto.textContent="⏳ Uploading Foto..."; buyerPhotoStatus.textContent="Uploading foto ke Cloudinary..."; try{ const url=await uploadToCloudinary(file,"image"); buyerPhotoUrl.value=url; buyerPhotoPreview.src=url; buyerPhotoPreview.classList.remove("hidden"); buyerPhotoStatus.textContent="✅ Foto berhasil! Link otomatis keisi."; }catch(err){ buyerPhotoStatus.textContent="❌ Gagal: "+err.message; } finally{ btnBuyerPhoto.disabled=false; btnBuyerPhoto.textContent="📸 Pilih Foto Cover - Upload ke Cloudinary"; } });
-
-    // REVISI 10: UPLOAD LAGU MP3 PEMBELI - LANGSUNG KE CLOUDINARY, LINK OTOMATIS KE FIREBASE
+    buyerPhotoFile.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; btnBuyerPhoto.disabled=true; btnBuyerPhoto.textContent="⏳ Uploading Foto..."; buyerPhotoStatus.textContent="Uploading foto ke Cloudinary..."; try{ const url=await uploadToCloudinary(file,"image"); buyerPhotoUrl.value=url; buyerPhotoPreview.src=url; buyerPhotoPreview.classList.remove("hidden"); buyerPhotoStatus.textContent="✅ Foto berhasil! Link otomatis keisi."; }catch(err){ buyerPhotoStatus.textContent="❌ Gagal: "+err.message; } finally{ btnBuyerPhoto.disabled=false; btnBuyerPhoto.textContent="📸 Pilih Foto Cover - Upload ke Cloudinary"; e.target.value=""; } });
     const buyerMusicFile=document.getElementById("buyer-music-file"); const buyerMusicUrl=document.getElementById("buyer-music"); const buyerMusicStatus=document.getElementById("buyer-music-status"); const buyerMusicPreview=document.getElementById("buyer-music-preview"); const btnBuyerMusic=document.getElementById("btn-upload-buyer-music");
     btnBuyerMusic.addEventListener("click",()=>buyerMusicFile.click());
-    buyerMusicFile.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; if(file.size > 10*1024*1024){ buyerMusicStatus.textContent="❌ File kegedean, max 10MB bro. Kompres dulu MP3 nya."; return; } btnBuyerMusic.disabled=true; btnBuyerMusic.textContent="⏳ Uploading Lagu..."; buyerMusicStatus.textContent="Uploading MP3 ke Cloudinary..."; try{ const url=await uploadToCloudinary(file,"audio"); buyerMusicUrl.value=url; buyerMusicPreview.src=url; buyerMusicPreview.classList.remove("hidden"); buyerMusicStatus.textContent="✅ Lagu berhasil! Link otomatis keisi, tinggal Bikin Akun."; }catch(err){ buyerMusicStatus.textContent="❌ Gagal: "+err.message; } finally{ btnBuyerMusic.disabled=false; btnBuyerMusic.textContent="🎵 Pilih Lagu MP3 - Upload ke Cloudinary"; } });
-
-    // BIKIN PEMBELI - REVISI 10: Anti gagal total, users & buyerAccounts jadi warning aja
+    buyerMusicFile.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; if(file.size > 10*1024*1024){ buyerMusicStatus.textContent="❌ File kegedean, max 10MB bro. Kompres dulu MP3 nya."; e.target.value=""; return; } btnBuyerMusic.disabled=true; btnBuyerMusic.textContent="⏳ Uploading Lagu..."; buyerMusicStatus.textContent="Uploading MP3 ke Cloudinary..."; try{ const url=await uploadToCloudinary(file,"audio"); buyerMusicUrl.value=url; buyerMusicPreview.src=url; buyerMusicPreview.classList.remove("hidden"); buyerMusicStatus.textContent="✅ Lagu berhasil! Link otomatis keisi, tinggal Bikin Akun."; }catch(err){ buyerMusicStatus.textContent="❌ Gagal: "+err.message; } finally{ btnBuyerMusic.disabled=false; btnBuyerMusic.textContent="🎵 Pilih Lagu MP3 - Upload ke Cloudinary"; e.target.value=""; } });
+    document.getElementById("buyer-paket").addEventListener("change", ()=>{
+      const id = document.getElementById("buyer-paket").value;
+      const info = document.getElementById("buyer-paket-info");
+      if(!id){ info.textContent="Belum ada paket. Scroll ke bawah ke No.3, bikin paket dulu ya bro."; return; }
+      const p = templatesStore.get(id);
+      if(!p) return;
+      info.innerHTML = `Dipilih: <b>${escapeHtml(p.name||"")}</b> - ${escapeHtml(p.price||"")} | Desain: ${escapeHtml(p.themeKey||"")} | Animasi: ${(p.animations||[]).join(", ")||"none"} | Galeri: ${escapeHtml(p.galleryStyle||"")} | Amplop: ${escapeHtml(p.amplopMode||"")} | RSVP: ${p.rsvpEnabled===false?"OFF":"ON"}`;
+    });
     document.getElementById("create-buyer-form").addEventListener("submit", async (e)=>{
       e.preventDefault();
       const statusEl=document.getElementById("buyer-create-status");
@@ -227,13 +215,20 @@
       const bride=document.getElementById("buyer-bride").value.trim();
       const email=document.getElementById("buyer-email").value.trim();
       const pass=document.getElementById("buyer-pass").value;
-      const theme=document.getElementById("buyer-theme").value;
+      const paketId=document.getElementById("buyer-paket").value;
       const photo=document.getElementById("buyer-photo").value.trim();
       const music=document.getElementById("buyer-music").value.trim();
       if(!slug||!email||!pass){ statusEl.textContent="Isi slug, email & sandi dulu bro."; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); return; }
+      if(!paketId){ statusEl.textContent="Pilih paket dulu bro, bikin paket di No.3 kalau masih kosong."; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); return; }
+      const paket = templatesStore.get(paketId);
+      if(!paket){ statusEl.textContent="Paket gak ketemu, refresh dulu bro."; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); return; }
       const btnCreate=document.getElementById("btn-create-buyer");
       btnCreate.disabled=true; btnCreate.textContent="⏳ Lagi Bikin Akun...";
+      let warnMsg = "";
       try{
+        // FIX BUG 1: Cek slug duplikat dulu, jangan timpa
+        const existing = await getDoc(doc(db,"invitations",slug));
+        if(existing.exists()){ statusEl.textContent=`❌ Slug "${slug}" udah dipake sama ${existing.data().groomNick||""} & ${existing.data().brideNick||""}. Ganti slug lain bro, misal ${slug}-2`; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); return; }
         let buyerUid = "";
         try {
           const secAuth = getSecondaryAuth();
@@ -242,43 +237,43 @@
           await signOut(secAuth);
         } catch (authErr) {
           if (authErr.code === "auth/email-already-in-use") {
-            statusEl.innerHTML = `⚠️ Email <b>${escapeHtml(email)}</b> udah pernah dibikin. Undangan tetep gua bikin, Pembeli login pake sandi lama nya.`;
-            statusEl.className = "text-xs p-3 rounded-xl bg-amber-500/20 text-amber-100"; statusEl.classList.remove("hidden");
+            warnMsg = `⚠️ Email <b>${escapeHtml(email)}</b> udah pernah dibikin. Undangan tetep gua bikin, Pembeli login pake sandi lama nya.<br>`;
           } else { throw authErr; }
         }
-        // 1. WAJIB: Simpan undangan - ini yang paling penting, musicUrl dari Cloudinary
         await setDoc(doc(db,"invitations",slug),{
           groomNick:groom, brideNick:bride, groomFull:groom, brideFull:bride,
           ownerEmail:email, ownerUid: buyerUid || "",
-          theme, coverPhoto:photo||"",
+          theme: paket.themeKey || "jawa-kraton",
+          paketId: paketId, paketName: paket.name||"", paketPrice: paket.price||"",
+          coverPhoto:photo||"",
           musicUrl: music||"", musicName: music ? "Lagu dari Owner" : "",
           quote: "", quoteTranslation: "",
           closingText: "", closingSalam: "Kami yang berbahagia,",
           kadoAddress: "", showCoverPhoto: true,
           status:"pending", expiresAt:"",
-          animations:[], galleryStyle:"kotak-kecil", frameStyle:"bulat", amplopMode:"off", rsvpEnabled:true,
+          animations: Array.isArray(paket.animations) ? paket.animations : [],
+          galleryStyle: paket.galleryStyle || "kotak-kecil",
+          frameStyle: paket.frameStyle || "bulat",
+          amplopMode: paket.amplopMode || "off",
+          rsvpEnabled: paket.rsvpEnabled !== false,
           createdByOwner:true, createdAt:new Date().toISOString()
-        }, {merge:true});
-        // 2. OPSIONAL: mapping users - kalau Rules belum ke-publish, jangan gagal total
+        });
         if (buyerUid) {
           try{ await setDoc(doc(db,"users",buyerUid),{ email, slug }, {merge:true}); }
           catch(err){ console.warn("users gagal, tapi undangan tetep kebikin:", err.message); }
         }
-        // 3. OPSIONAL: buyerAccounts - sama, warning aja
-        try{ await setDoc(doc(db,"buyerAccounts",slug),{ email, slug, theme, uid: buyerUid || "", createdAt:new Date().toISOString() }); }
+        try{ await setDoc(doc(db,"buyerAccounts",slug),{ email, slug, theme: paket.themeKey||"", paketId, uid: buyerUid || "", createdAt:new Date().toISOString() }); }
         catch(err){ console.warn("buyerAccounts gagal:", err.message); }
-
-        statusEl.innerHTML += `<br>✅ Berhasil! Akun Pembeli dibuat.<br>Email: <b>${escapeHtml(email)}</b> | Sandi: <b>${escapeHtml(pass)}</b> | Link: undangan.html?u=${escapeHtml(slug)}<br>Pembeli bisa langsung login di pembeli.html pake Email + Sandi ini.`;
+        statusEl.innerHTML = warnMsg + `✅ Berhasil! Akun Pembeli dibuat.<br>Paket: <b>${escapeHtml(paket.name||"")}</b> - ${escapeHtml(paket.price||"")}<br>Email: <b>${escapeHtml(email)}</b> | Sandi: <b>${escapeHtml(pass)}</b> | Link: undangan.html?u=${escapeHtml(slug)}<br>Pembeli bisa langsung login di pembeli.html pake Email + Sandi ini.`;
         statusEl.className="text-xs p-3 rounded-xl bg-emerald-500/20 text-emerald-100"; statusEl.classList.remove("hidden");
         e.target.reset();
+        document.getElementById("buyer-paket-info").textContent="Belum ada paket. Scroll ke bawah ke No.3, bikin paket dulu ya bro.";
         buyerPhotoPreview.classList.add("hidden"); buyerPhotoPreview.src="";
         buyerMusicPreview.classList.add("hidden"); buyerMusicPreview.src="";
         buyerPhotoStatus.textContent="Belum ada foto."; buyerMusicStatus.textContent="Belum ada lagu.";
       }catch(err){ statusEl.textContent="Gagal: "+err.message; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); }
       finally{ btnCreate.disabled=false; btnCreate.textContent="Bikin Akun Pembeli + Undangan"; }
     });
-
-    // PAS PILIH SLUG, CONFIG LANGSUNG KEISI
     document.getElementById("config-slug").addEventListener("change", async ()=>{
       const slug = document.getElementById("config-slug").value;
       const statusEl = document.getElementById("config-status");
@@ -297,8 +292,6 @@
         statusEl.className = "text-xs p-3 rounded-xl bg-slate-800 text-slate-200"; statusEl.classList.remove("hidden");
       } catch (err) { console.warn(err.message); }
     });
-
-    // SIMPAN CONFIG ANIMASI DLL
     document.getElementById("btn-save-config").addEventListener("click", async ()=>{
       const slug=document.getElementById("config-slug").value;
       const statusEl=document.getElementById("config-status");
@@ -314,35 +307,37 @@
         statusEl.className="text-xs p-3 rounded-xl bg-emerald-500/20 text-emerald-100"; statusEl.classList.remove("hidden");
       }catch(err){ statusEl.textContent="Gagal simpan: "+err.message; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); }
     });
-
-    // TEMPLATE FORM
     const tplForm=document.getElementById("template-form");
-    document.getElementById("btn-reset-tpl").addEventListener("click",()=>{ tplForm.reset(); document.getElementById("tpl-id").value=""; thumbPreview.classList.add("hidden"); thumbPreview.src=""; thumbStatus.textContent="Belum ada foto."; });
-    tplForm.addEventListener("submit", async (e)=>{ e.preventDefault(); const rawId=document.getElementById("tpl-id").value||"tpl-"+Date.now(); const name=document.getElementById("tpl-name").value.trim(); const themeKey=document.getElementById("tpl-key").value; const price=document.getElementById("tpl-price").value.trim(); const thumbnail=document.getElementById("tpl-thumb").value.trim(); const previewSlug=sanitizeSlug(document.getElementById("tpl-preview-slug").value); if(!isSafeUrl(thumbnail)){ alert("Upload dulu foto nya bro."); return; } await setDoc(doc(db,"templates",rawId),{name,themeKey,price,thumbnail,previewSlug,updatedAt:new Date().toISOString()}); tplForm.reset(); document.getElementById("tpl-id").value=""; thumbPreview.classList.add("hidden"); });
-
+    document.getElementById("btn-reset-tpl").addEventListener("click",()=>{ tplForm.reset(); document.getElementById("tpl-id").value=""; document.querySelectorAll(".tpl-anim-check").forEach(c=>c.checked=false); thumbPreview.classList.add("hidden"); thumbPreview.src=""; thumbStatus.textContent="Belum ada foto."; });
+    tplForm.addEventListener("submit", async (e)=>{ e.preventDefault(); const rawId=document.getElementById("tpl-id").value||"tpl-"+Date.now(); const name=document.getElementById("tpl-name").value.trim(); const themeKey=document.getElementById("tpl-key").value; const price=document.getElementById("tpl-price").value.trim(); const thumbnail=document.getElementById("tpl-thumb").value.trim(); const previewSlug=sanitizeSlug(document.getElementById("tpl-preview-slug").value); const animations=[...document.querySelectorAll(".tpl-anim-check:checked")].map(c=>c.value); const galleryStyle=document.getElementById("tpl-gallery").value; const frameStyle=document.getElementById("tpl-frame").value; const amplopMode=document.getElementById("tpl-amplop").value; const rsvpEnabled=document.getElementById("tpl-rsvp").value==="on"; if(!isSafeUrl(thumbnail)){ alert("Upload dulu foto nya bro."); return; } await setDoc(doc(db,"templates",rawId),{name,themeKey,price,thumbnail,previewSlug,animations,galleryStyle,frameStyle,amplopMode,rsvpEnabled,updatedAt:new Date().toISOString()}); tplForm.reset(); document.getElementById("tpl-id").value=""; document.querySelectorAll(".tpl-anim-check").forEach(c=>c.checked=false); thumbPreview.classList.add("hidden"); });
     function loadTemplates(){
       if(unsubTemplates) unsubTemplates();
       unsubTemplates=onSnapshot(collection(db,"templates"),(snap)=>{
         templatesStore.clear(); document.getElementById("stat-total-tpl").textContent=snap.size;
         const listEl=document.getElementById("template-list");
-        if(snap.empty){ listEl.innerHTML=`<p class="text-xs text-slate-400 col-span-full">Belum ada tema custom. 10 tema bawaan tampil di index. Tambahkan tema contoh di sini, bisa dihapus kalau salah edit.</p>`; return; }
-        const cards=[]; snap.docs.forEach(d=>{ const t=d.data(); templatesStore.set(d.id,{id:d.id,...t}); const safeThumb=isSafeUrl(t.thumbnail)?t.thumbnail:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"; cards.push(`<div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col"><img src="${escapeAttr(safeThumb)}" class="h-36 w-full object-cover"><div class="p-4 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm text-white">${escapeHtml(t.name)}</h3><span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${escapeHtml(t.themeKey)}</span></div><p class="text-xs text-emerald-400 font-semibold mt-1">${escapeHtml(t.price)}</p></div><div class="flex gap-2 mt-4 pt-3 border-t border-slate-800"><button type="button" data-id="${escapeAttr(d.id)}" class="btn-edit-tpl flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Edit</button><button type="button" data-del="${escapeAttr(d.id)}" class="btn-del-tpl py-1.5 px-3 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">Hapus</button></div></div></div>`); });
+        const paketSel=document.getElementById("buyer-paket"); const prevPaket=paketSel.value;
+        if(snap.empty){ paketSel.innerHTML=`<option value="">-- Bikin Paket Dulu di No.3 --</option>`; document.getElementById("buyer-paket-info").textContent="Belum ada paket. Scroll ke bawah ke No.3, bikin paket dulu ya bro."; listEl.innerHTML=`<p class="text-xs text-slate-400 col-span-full">Belum ada paket. Bikin paket pertama lu di form atas. Nanti paket ini yang muncul di No.1 dan di Halaman Depan.</p>`; return; }
+        paketSel.innerHTML=`<option value="">-- Pilih Paket --</option>`+snap.docs.map(d=>{ const t=d.data(); return `<option value="${escapeAttr(d.id)}">${escapeHtml(t.name||"")} - ${escapeHtml(t.price||"")} (${escapeHtml(t.themeKey||"")})</option>`; }).join(""); if(prevPaket) paketSel.value=prevPaket;
+        const cards=[]; snap.docs.forEach(d=>{ const t=d.data(); templatesStore.set(d.id,{id:d.id,...t}); const safeThumb=isSafeUrl(t.thumbnail)?t.thumbnail:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"; cards.push(`<div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col"><img src="${escapeAttr(safeThumb)}" class="h-36 w-full object-cover"><div class="p-4 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm text-white">${escapeHtml(t.name)}</h3><span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${escapeHtml(t.themeKey)}</span></div><p class="text-xs text-emerald-400 font-semibold mt-1">${escapeHtml(t.price)}</p><p class="text-[11px] text-slate-400 mt-1">Animasi: ${escapeHtml((t.animations||[]).join(", ")||"none")} | Galeri: ${escapeHtml(t.galleryStyle||"")} | Amplop: ${escapeHtml(t.amplopMode||"")} | RSVP: ${t.rsvpEnabled===false?"OFF":"ON"}</p></div><div class="flex gap-2 mt-4 pt-3 border-t border-slate-800"><button type="button" data-id="${escapeAttr(d.id)}" class="btn-edit-tpl flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Edit</button><button type="button" data-del="${escapeAttr(d.id)}" class="btn-del-tpl py-1.5 px-3 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">Hapus</button></div></div></div>`); });
         listEl.innerHTML=cards.join("");
-        listEl.querySelectorAll(".btn-edit-tpl").forEach(btn=>{ btn.addEventListener("click",()=>{ const item=templatesStore.get(btn.dataset.id); if(!item) return; document.getElementById("tpl-id").value=item.id; document.getElementById("tpl-name").value=item.name||""; document.getElementById("tpl-key").value=item.themeKey||"jawa-kraton"; document.getElementById("tpl-price").value=item.price||""; document.getElementById("tpl-thumb").value=item.thumbnail||""; document.getElementById("tpl-preview-slug").value=item.previewSlug||""; if(item.thumbnail){ thumbPreview.src=item.thumbnail; thumbPreview.classList.remove("hidden"); } }); });
-        listEl.querySelectorAll(".btn-del-tpl").forEach(btn=>{ btn.addEventListener("click", async ()=>{ if(confirm("Yakin mau hapus tema ini?")){ await deleteDoc(doc(db,"templates",btn.dataset.del)); } }); });
+        listEl.querySelectorAll(".btn-edit-tpl").forEach(btn=>{ btn.addEventListener("click",()=>{ const item=templatesStore.get(btn.dataset.id); if(!item) return; document.getElementById("tpl-id").value=item.id; document.getElementById("tpl-name").value=item.name||""; document.getElementById("tpl-key").value=item.themeKey||"jawa-kraton"; document.getElementById("tpl-price").value=item.price||""; document.getElementById("tpl-thumb").value=item.thumbnail||""; document.getElementById("tpl-preview-slug").value=item.previewSlug||""; document.getElementById("tpl-gallery").value=item.galleryStyle||"kotak-kecil"; document.getElementById("tpl-frame").value=item.frameStyle||"bulat"; document.getElementById("tpl-amplop").value=item.amplopMode||"off"; document.getElementById("tpl-rsvp").value=item.rsvpEnabled===false?"off":"on"; const anims=Array.isArray(item.animations)?item.animations:[]; document.querySelectorAll(".tpl-anim-check").forEach(c=>{ c.checked=anims.includes(c.value); }); if(item.thumbnail){ thumbPreview.src=item.thumbnail; thumbPreview.classList.remove("hidden"); } window.scrollTo({top:0,behavior:"smooth"}); }); });
+        listEl.querySelectorAll(".btn-del-tpl").forEach(btn=>{ btn.addEventListener("click", async ()=>{ if(confirm("Yakin mau hapus paket ini? Undangan yang udah pake paket ini gak ikut kehapus, aman.")){ await deleteDoc(doc(db,"templates",btn.dataset.del)); } }); });
       });
     }
-
     function loadInvitations(){
       if(unsubInvitations) unsubInvitations();
       unsubInvitations=onSnapshot(collection(db,"invitations"),(snap)=>{
-        document.getElementById("stat-total-inv").textContent=snap.size; let activeCount=0; const tbody=document.getElementById("inv-table-body"); const baseUrl=window.location.href.replace(/owner\.html.*$/,"");
+        document.getElementById("stat-total-inv").textContent=snap.size; let activeCount=0; const tbody=document.getElementById("inv-table-body"); const baseUrl=getBaseUrl();
         const sel=document.getElementById("config-slug"); const prevVal = sel.value; sel.innerHTML=`<option value="">-- Pilih Slug --</option>`+snap.docs.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.id)} - ${escapeHtml(d.groomNick||"")} & ${escapeHtml(d.brideNick||"")}</option>`).join(""); if (prevVal) sel.value = prevVal;
         if(snap.empty){ document.getElementById("stat-active-inv").textContent="0"; tbody.innerHTML=`<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data undangan pembeli.</td></tr>`; return; }
-        tbody.innerHTML=snap.docs.map(docSnap=>{ const d=docSnap.data(); const slug=docSnap.id; if(d.status==="active") activeCount++; const couple=`${d.groomNick||"-"} & ${d.brideNick||"-"}`; const expVal=d.expiresAt?String(d.expiresAt).slice(0,10):""; return `<tr><td class="py-3 px-3 font-mono text-amber-300"><a href="${baseUrl}undangan.html?u=${encodeURIComponent(slug)}&from=owner" target="_blank" rel="noopener noreferrer" class="underline">${escapeHtml(slug)}</a></td><td class="py-3 px-3"><div class="font-semibold text-white">${escapeHtml(couple)}</div><div class="text-[11px] text-slate-400">${escapeHtml(d.ownerEmail||"")}</div></td><td class="py-3 px-3">${escapeHtml(d.theme||"jawa-kraton")}</td><td class="py-3 px-3"><select data-slug="${escapeAttr(slug)}" class="sel-status bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"><option value="pending" ${d.status!=="active"?"selected":""}>Pending</option><option value="active" ${d.status==="active"?"selected":""}>Active</option></select></td><td class="py-3 px-3"><input type="date" data-slug="${escapeAttr(slug)}" value="${escapeAttr(expVal)}" class="inp-exp bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"></td><td class="py-3 px-3 text-right flex gap-1 justify-end"><button type="button" data-slug="${escapeAttr(slug)}" class="btn-save-row px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Simpan</button><button type="button" data-delinv="${escapeAttr(slug)}" class="btn-del-inv px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-semibold">Hapus</button></td></tr>`; }).join("");
+        tbody.innerHTML=snap.docs.map(docSnap=>{ const d=docSnap.data(); const slug=docSnap.id; if(d.status==="active") activeCount++; const couple=`${d.groomNick||"-"} & ${d.brideNick||"-"}`; const expVal=d.expiresAt?String(d.expiresAt).slice(0,10):""; const paketLabel=d.paketName?`${d.paketName} - ${d.paketPrice||""}`:(d.theme||"jawa-kraton"); return `<tr><td class="py-3 px-3 font-mono text-amber-300"><a href="${baseUrl}undangan.html?u=${encodeURIComponent(slug)}&from=owner" target="_blank" rel="noopener noreferrer" class="underline">${escapeHtml(slug)}</a></td><td class="py-3 px-3"><div class="font-semibold text-white">${escapeHtml(couple)}</div><div class="text-[11px] text-slate-400">${escapeHtml(d.ownerEmail||"")}</div></td><td class="py-3 px-3">${escapeHtml(paketLabel)}<div class="text-[10px] text-slate-500">${escapeHtml(d.theme||"")}</div></td><td class="py-3 px-3"><select data-slug="${escapeAttr(slug)}" class="sel-status bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"><option value="pending" ${d.status!=="active"?"selected":""}>Pending</option><option value="active" ${d.status==="active"?"selected":""}>Active</option></select></td><td class="py-3 px-3"><input type="date" data-slug="${escapeAttr(slug)}" value="${escapeAttr(expVal)}" class="inp-exp bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"></td><td class="py-3 px-3 text-right"><div class="flex gap-1 justify-end flex-wrap"><button type="button" data-wa="${escapeAttr(slug)}" class="btn-wa px-3 py-1.5 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-200 font-semibold">📲 Kirim WA</button><button type="button" data-masuk="${escapeAttr(slug)}" class="btn-masuk px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 font-semibold">👀 Masuk Dashboard Pembeli</button><button type="button" data-copybuyer="${escapeAttr(slug)}" class="btn-copy-buyer px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold">Salin Link Pembeli</button><button type="button" data-copyinv="${escapeAttr(slug)}" class="btn-copy-inv px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-semibold">Salin Link Undangan</button><button type="button" data-slug="${escapeAttr(slug)}" class="btn-save-row px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Simpan</button><button type="button" data-delinv="${escapeAttr(slug)}" class="btn-del-inv px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-semibold">Hapus</button></div></td></tr>`; }).join("");
         document.getElementById("stat-active-inv").textContent=String(activeCount);
         tbody.querySelectorAll(".btn-save-row").forEach(btn=>{ btn.addEventListener("click", async ()=>{ const slug=btn.dataset.slug; const status=tbody.querySelector(`.sel-status[data-slug="${CSS.escape(slug)}"]`).value; const expInput=tbody.querySelector(`.inp-exp[data-slug="${CSS.escape(slug)}"]`); let expDate=expInput.value; if(status==="active"&&!expDate){ const d90=new Date(Date.now()+90*24*60*60*1000); expDate=d90.toISOString().slice(0,10); expInput.value=expDate; } const expiresAt=expDate?`${expDate}T23:59:59`:""; await updateDoc(doc(db,"invitations",slug),{status,expiresAt}); btn.textContent="Tersimpan!"; setTimeout(()=>btn.textContent="Simpan",1500); }); });
         tbody.querySelectorAll(".btn-del-inv").forEach(btn=>{ btn.addEventListener("click", async ()=>{ const slug=btn.dataset.delinv; if(confirm(`Yakin mau hapus undangan "${slug}"? Data gak bisa balik.`)){ await deleteDoc(doc(db,"invitations",slug)); } }); });
+        tbody.querySelectorAll(".btn-copy-buyer").forEach(btn=>{ btn.addEventListener("click", async ()=>{ const slug=btn.dataset.copybuyer; const d = snap.docs.find(x=>x.id===slug)?.data() || {}; const link = `${baseUrl}pembeli.html`; const text = `Halo ${d.groomNick||""} & ${d.brideNick||""}, ini dashboard kakak buat isi undangan:\n${link}\nEmail: ${d.ownerEmail||""}\nPaket: ${d.paketName||""} - ${d.paketPrice||""}\nLink undangan tamu: ${baseUrl}undangan.html?u=${slug}\n(Sandi nya yang udah gua kasih tadi ya kak)`; try{ await navigator.clipboard.writeText(text); btn.textContent="Tersalin!"; }catch{ prompt("Copy manual ya bro:", text); } setTimeout(()=>btn.textContent="Salin Link Pembeli",2000); }); });
+        tbody.querySelectorAll(".btn-copy-inv").forEach(btn=>{ btn.addEventListener("click", async ()=>{ const slug=btn.dataset.copyinv; const link = `${baseUrl}undangan.html?u=${slug}`; try{ await navigator.clipboard.writeText(link); btn.textContent="Tersalin!"; }catch{ prompt("Copy manual:", link); } setTimeout(()=>btn.textContent="Salin Link Undangan",2000); }); });
+        tbody.querySelectorAll(".btn-wa").forEach(btn=>{ btn.addEventListener("click", ()=>{ const slug=btn.dataset.wa; const d = snap.docs.find(x=>x.id===slug)?.data() || {}; const noWa = prompt("Masukin No WA Pembeli (contoh: 628123456789, tanpa + / spasi):"); if(!noWa) return; const sandi = prompt(`Masukin SANDI yang lu bikin buat ${d.groomNick||""} & ${d.brideNick||""} (Email: ${d.ownerEmail||""}):`); if(!sandi) return; const pesan = `Halo Mas/Mba ${d.groomNick||""} & ${d.brideNick||""} 🙏\nUndangan kakak udah jadi nih!\n\nIni link buat masuk dashboard kakak buat isi undangan:\n${baseUrl}pembeli.html\nEmail: ${d.ownerEmail||""}\nSandi: ${sandi}\n\nKalau udah diisi, ini link undangan buat dibagikan ke tamu:\n${baseUrl}undangan.html?u=${slug}\n\nPaket: ${d.paketName||""} - ${d.paketPrice||""}\nMakasih ya kak!`; const cleanNo = String(noWa).replace(/[^0-9]/g,""); if(cleanNo.startsWith("0")){ window.open(`https://wa.me/62${cleanNo.slice(1)}?text=${encodeURIComponent(pesan)}`, "_blank"); } else { window.open(`https://wa.me/${cleanNo}?text=${encodeURIComponent(pesan)}`, "_blank"); } }); });
+        tbody.querySelectorAll(".btn-masuk").forEach(btn=>{ btn.addEventListener("click", ()=>{ const slug=btn.dataset.masuk; const d = snap.docs.find(x=>x.id===slug)?.data() || {}; alert(`Mau masuk ke dashboard ${d.groomNick||""} & ${d.brideNick||""}?\n\nLogin pake:\nEmail: ${d.ownerEmail||""}\nSandi: sandi yang lu bikin pas awal (kalau pembeli belum ganti sandi)\n\nKalau pembeli udah ganti sandi, lu udah gak bisa masuk lagi ya bro, itu privasi dia.`); window.open(`${baseUrl}pembeli.html`, "_blank"); }); });
       });
     }
   </script>
