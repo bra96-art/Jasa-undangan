@@ -9,7 +9,7 @@ export const firebaseConfig = {
 };
 
 export const cloudinaryConfig = {
-  cloudName: "c-059d766935",
+  cloudName: "sk64pi3h",
   uploadPreset: "m3mjgwcq"
 };
 
