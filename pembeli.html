@@ -73,13 +73,11 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Slug / ID Unik Link Undangan (Dikunci Owner)</label>
-              <!-- BENERIN 2: slug readonly, biar gak keubah -->
               <input type="text" id="inv-slug" required readonly pattern="[a-z0-9-]+" placeholder="contoh: pulan-cocom" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-stone-100 text-slate-500">
               <span class="text-[11px] text-slate-400">Dibikin Owner, gak bisa diubah pembeli.</span>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Pilihan Tema Utama (Dikunci Owner)</label>
-              <!-- BENERIN 1: tema disabled -->
               <select id="inv-theme" disabled class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-stone-100 text-slate-500">
                 <option value="triple-biru-pink-emas">1. Triple Biru Pink Emas - Abstrak</option>
                 <option value="triple-ungu-pink-silver">2. Triple Ungu Pink Silver - Abstrak</option>
@@ -100,6 +98,12 @@
             <div class="md:col-span-3">
               <label class="block text-xs font-semibold text-slate-600 mb-1">Ayat / Kutipan Pembuka</label>
               <textarea id="inv-quote" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+            </div>
+            <!-- BARU: Terjemah Ayat - nyambung ke Undangan Hal 2 -->
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Terjemah / Arti Ayat (Hal 2)</label>
+              <textarea id="inv-quote-translation" rows="2" placeholder="Contoh: Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+              <span class="text-[11px] text-slate-400">Muncul di bawah Ayat di Hal 2 Undangan.</span>
             </div>
           </div>
         </section>
@@ -140,7 +144,7 @@
 
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="book-heart" class="w-4 h-4 text-amber-600"></i><span>Cerita Cinta (Love Story Timeline)</span></h2><p class="text-xs text-slate-500">Opsional: tambahkan momen perjalanan cinta hingga hari pernikahan.</p></div>
+            <div><h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="book-heart" class="w-4 h-4 text-amber-600"></i><span>Cerita Cinta (Love Story Timeline)</span></h2><p class="text-xs text-slate-500">Opsional: tambahkan momen perjalanan cinta hingga hari pernikahan. 1 foto per 1 cerita.</p></div>
             <button type="button" id="btn-add-story" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">+ Tambah Momen</button>
           </div>
           <div id="story-list" class="space-y-3"></div>
@@ -158,8 +162,7 @@
             <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Link Google Maps</label><input type="url" id="maps-url" placeholder="https://maps.google.com/..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></div>
           </div>
         </section>
-
-        <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-6">
+                <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-6">
           <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="image" class="w-4 h-4 text-amber-600"></i><span>Foto Sampul, Galeri & Musik MP3 (Cloudinary)</span></h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
@@ -168,6 +171,14 @@
               <input type="file" id="file-cover-photo" accept="image/*" class="hidden">
               <button type="button" data-upload-target="coverPhoto" data-preview="preview-cover-photo" data-file-input="file-cover-photo" class="btn-cloud-upload px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Upload Foto Sampul</button>
               <input type="hidden" id="url-cover-photo">
+              <!-- BARU: ON/OFF Foto Hal 10 -->
+              <div class="mt-3 flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600">Tampilkan Foto di Hal 10 (Cover Penutup)?</label>
+                <select id="show-cover-photo" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs bg-white">
+                  <option value="on">ON - Tampil</option>
+                  <option value="off">OFF - Sembunyi</option>
+                </select>
+              </div>
             </div>
             <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col justify-between">
               <div><p class="text-xs font-semibold text-slate-700 mb-2">Lagu Latar (MP3 / Audio)</p><p id="music-status-text" class="text-xs text-slate-500 mb-3 break-all">Belum ada lagu diunggah. (Maks 15 MB)</p><audio id="preview-audio" controls class="w-full h-9 mb-3 hidden"></audio></div>
@@ -182,7 +193,7 @@
 
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
           <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4 text-amber-600"></i><span>Amplop Digital (Rekening / E-Wallet)</span></h2>
-          <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">Mode Amplop (Transfer / Kado / Transfer+Kado / OFF) dikunci Owner. Pembeli cuma isi rekening di bawah ini.</p>
+          <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">Mode Amplop (Transfer / Kado / Transfer+Kado / OFF) dikunci Owner. Pembeli cuma isi rekening & alamat kado di bawah ini.</p>
           <p id="amplop-mode-label" class="text-xs font-semibold text-slate-700"></p>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Gaya Tampilan Amplop Digital (Info saja, mode dari Owner)</label>
@@ -196,6 +207,25 @@
             <input type="text" id="bank-name" placeholder="Nama Bank / E-Wallet" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
             <input type="text" id="bank-number" placeholder="Nomor Rekening / No. HP" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
             <input type="text" id="bank-holder" placeholder="Atas Nama Penerima" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <!-- BARU: Alamat Kirim Kado - wajib kalau mode Kado -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Kirim Kado (Hal 7 - kalau mode Kado / Transfer+Kado)</label>
+            <textarea id="kado-address" rows="2" placeholder="Contoh: Jl. Melati No. 12, Ciawi, Bogor, Jawa Barat 16720 - a.n. Pulan & Cocom" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+            <span class="text-[11px] text-slate-400">Kalau mode Owner Kado saja tapi ini kosong, Amplop di Undangan bakal sembunyi.</span>
+          </div>
+        </section>
+
+        <!-- BARU: Penutup Hal 9 - bisa di edit Pembeli -->
+        <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-amber-600"></i><span>Penutup (Hal 9)</span></h2>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Teks Penutup</label>
+            <textarea id="closing-text" rows="3" placeholder="Merupakan suatu kehormatan..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Salam Penutup</label>
+            <input type="text" id="closing-salam" placeholder="Contoh: Kami yang berbahagia," class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
           </div>
         </section>
 
@@ -220,7 +250,6 @@
     import { firebaseConfig, cloudinaryConfig } from "./assets/js/config.js";
     lucide.createIcons();
 
-    // SUBTHEME MAP - TAMBAH UNTUK 5 TRIPLE BARU, SISANYA SAMA KAYAK ASLI
     const SUBTHEME_MAP = {
       "triple-biru-pink-emas": [{ value: "triple-biru-pink-emas-a", label: "Triple Biru Pink Emas - V1" }, { value: "triple-biru-pink-emas-b", label: "Triple Biru Pink Emas - V2" }],
       "triple-ungu-pink-silver": [{ value: "triple-ungu-pink-silver-a", label: "Triple Ungu Pink Silver - V1" }],
@@ -247,7 +276,6 @@
     let storyItems = [];
     let currentSlug = "";
     let unsubscribeRsvp = null;
-    // BENERIN 3+4: simpan setting Owner biar gak ke timpa pas Simpan
     let ownerLocked = { theme: "", animations: [], galleryStyle: "", frameStyle: "", amplopMode: "", rsvpEnabled: true };
     const authView = document.getElementById("auth-view");
     const dashboardView = document.getElementById("dashboard-view");
@@ -270,11 +298,10 @@
       if (!slug) slug = "undangan-" + user.uid.slice(0, 6).toLowerCase();
       currentSlug = slug; slugInput.value = slug;
       const invRef = doc(db, "invitations", slug); const invSnap = await getDoc(invRef);
-      if (invSnap.exists()) { const d = invSnap.data(); fillForm(d); updateStatusUI(d); } else { storyItems = [{ year: "", title: "", desc: "" }]; renderStoryEditor(); updateStatusUI({ status: "pending" }); }
+      if (invSnap.exists()) { const d = invSnap.data(); fillForm(d); updateStatusUI(d); } else { storyItems = [{ year: "", title: "", desc: "", photo: "" }]; renderStoryEditor(); updateStatusUI({ status: "pending" }); }
       updateGuestLinkGenerator(); listenRsvp(slug);
     }
     function fillForm(d) {
-      // Tema dari Owner, pembeli gak bisa ganti - kalau data lama gak ada di list baru, tetep tampilkan
       const themeVal = d.theme || "jawa-kraton";
       ownerLocked.theme = themeVal; ownerLocked.animations = d.animations || []; ownerLocked.galleryStyle = d.galleryStyle || "kotak-kecil"; ownerLocked.frameStyle = d.frameStyle || "bulat"; ownerLocked.amplopMode = d.amplopMode || "off"; ownerLocked.rsvpEnabled = d.rsvpEnabled !== false;
       if ([...themeSelect.options].some(o => o.value === themeVal)) themeSelect.value = themeVal;
@@ -283,6 +310,7 @@
       document.getElementById("rsvp-mode-label").textContent = "RSVP dari Owner: " + (ownerLocked.rsvpEnabled ? "ON" : "OFF");
       populateSubthemes(themeVal, d.subTheme || "");
       document.getElementById("inv-quote").value = d.quote || "";
+      document.getElementById("inv-quote-translation").value = d.quoteTranslation || "";
       document.getElementById("groom-nick").value = d.groomNick || ""; document.getElementById("groom-full").value = d.groomFull || ""; document.getElementById("groom-parents").value = d.groomParents || "";
       document.getElementById("bride-nick").value = d.brideNick || ""; document.getElementById("bride-full").value = d.brideFull || ""; document.getElementById("bride-parents").value = d.brideParents || "";
       document.getElementById("event-date-text").value = d.eventDateText || ""; document.getElementById("countdown-iso").value = d.countdownIso || "";
@@ -291,15 +319,41 @@
       document.getElementById("maps-url").value = d.mapsUrl || "";
       document.getElementById("gift-style").value = d.giftStyle || "card";
       document.getElementById("bank-name").value = d.bankName || ""; document.getElementById("bank-number").value = d.bankNumber || ""; document.getElementById("bank-holder").value = d.bankHolder || "";
+      document.getElementById("kado-address").value = d.kadoAddress || "";
+      document.getElementById("show-cover-photo").value = d.showCoverPhoto === false ? "off" : "on";
+      document.getElementById("closing-text").value = d.closingText || ""; document.getElementById("closing-salam").value = d.closingSalam || "";
       if (isSafeMediaUrl(d.groomPhoto)) { document.getElementById("url-groom-photo").value = d.groomPhoto; document.getElementById("preview-groom-photo").src = d.groomPhoto; }
       if (isSafeMediaUrl(d.bridePhoto)) { document.getElementById("url-bride-photo").value = d.bridePhoto; document.getElementById("preview-bride-photo").src = d.bridePhoto; }
       if (isSafeMediaUrl(d.coverPhoto)) { document.getElementById("url-cover-photo").value = d.coverPhoto; document.getElementById("preview-cover-photo").src = d.coverPhoto; }
       if (isSafeMediaUrl(d.musicUrl)) { document.getElementById("url-music").value = d.musicUrl; document.getElementById("name-music").value = d.musicName || "Lagu Undangan"; document.getElementById("music-status-text").textContent = d.musicName ? `Lagu aktif: ${d.musicName}` : "Lagu MP3 aktif tersimpan."; const audioPrev = document.getElementById("preview-audio"); audioPrev.src = d.musicUrl; audioPrev.classList.remove("hidden"); }
       galleryUrls = Array.isArray(d.gallery) ? d.gallery.filter(isSafeMediaUrl) : []; renderGalleryPreview();
-      storyItems = Array.isArray(d.loveStory) ? d.loveStory.map(s => ({ year: s.year || "", title: s.title || "", desc: s.desc || "" })) : []; renderStoryEditor();
+      storyItems = Array.isArray(d.loveStory) ? d.loveStory.map(s => ({ year: s.year || "", title: s.title || "", desc: s.desc || "", photo: s.photo || "" })) : []; renderStoryEditor();
     }
-    function renderStoryEditor() { const wrap = document.getElementById("story-list"); if (!storyItems.length) { wrap.innerHTML = `<p class="text-xs text-stone-400">Belum ada momen cerita cinta. Klik "+ Tambah Momen" bila ingin menampilkannya.</p>`; return; } wrap.innerHTML = storyItems.map((item, idx) => `<div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2.5"><div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><input type="text" data-idx="${idx}" data-field="year" value="${escapeAttr(item.year)}" placeholder="Tahun / Waktu (misal: 2022)" class="story-inp px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs"><input type="text" data-idx="${idx}" data-field="title" value="${escapeAttr(item.title)}" placeholder="Judul Momen (misal: Awal Bertemu)" class="story-inp sm:col-span-2 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs"></div><textarea data-idx="${idx}" data-field="desc" rows="2" placeholder="Cerita singkat momen ini..." class="story-inp w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs">${escapeHtml(item.desc)}</textarea><div class="flex justify-end"><button type="button" data-idx="${idx}" class="btn-del-story text-[11px] font-semibold text-rose-600 hover:underline">Hapus Momen</button></div></div>`).join(""); wrap.querySelectorAll(".story-inp").forEach(el => { el.addEventListener("input", () => { const i = Number(el.dataset.idx); const f = el.dataset.field; if (storyItems[i]) storyItems[i][f] = el.value; }); }); wrap.querySelectorAll(".btn-del-story").forEach(btn => { btn.addEventListener("click", () => { storyItems.splice(Number(btn.dataset.idx), 1); renderStoryEditor(); }); }); }
-    document.getElementById("btn-add-story").addEventListener("click", () => { storyItems.push({ year: "", title: "", desc: "" }); renderStoryEditor(); });
+    function renderStoryEditor() {
+      const wrap = document.getElementById("story-list");
+      if (!storyItems.length) { wrap.innerHTML = `<p class="text-xs text-stone-400">Belum ada momen cerita cinta. Klik "+ Tambah Momen" bila ingin menampilkannya.</p>`; return; }
+      wrap.innerHTML = storyItems.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" data-idx="${idx}" data-field="year" value="${escapeAttr(item.year)}" placeholder="Tahun / Waktu (misal: 2022)" class="story-inp px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs">
+            <input type="text" data-idx="${idx}" data-field="title" value="${escapeAttr(item.title)}" placeholder="Judul Momen (misal: Awal Bertemu)" class="story-inp sm:col-span-2 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs">
+          </div>
+          <textarea data-idx="${idx}" data-field="desc" rows="2" placeholder="Cerita singkat momen ini..." class="story-inp w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs">${escapeHtml(item.desc)}</textarea>
+          <div class="flex items-center gap-2">
+            <input type="text" data-idx="${idx}" data-field="photo" value="${escapeAttr(item.photo || "")}" placeholder="Link Foto Momen ini (opsional, upload di bawah / paste link Cloudinary)" class="story-inp flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs">
+            <input type="file" accept="image/*" data-story-file="${idx}" class="hidden story-file-inp">
+            <button type="button" data-story-upload="${idx}" class="px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs font-semibold">Upload Foto</button>
+          </div>
+          ${item.photo ? `<img src="${escapeAttr(item.photo)}" class="w-full h-28 object-cover rounded-xl border">` : ""}
+          <div class="flex justify-end"><button type="button" data-idx="${idx}" class="btn-del-story text-[11px] font-semibold text-rose-600 hover:underline">Hapus Momen</button></div>
+        </div>
+      `).join("");
+      wrap.querySelectorAll(".story-inp").forEach(el => { el.addEventListener("input", () => { const i = Number(el.dataset.idx); const f = el.dataset.field; if (storyItems[i]) storyItems[i][f] = el.value; }); });
+      wrap.querySelectorAll(".btn-del-story").forEach(btn => { btn.addEventListener("click", () => { storyItems.splice(Number(btn.dataset.idx), 1); renderStoryEditor(); }); });
+      wrap.querySelectorAll("[data-story-upload]").forEach(btn => { btn.addEventListener("click", () => { wrap.querySelector(`[data-story-file="${btn.dataset.storyUpload}"]`).click(); }); });
+      wrap.querySelectorAll(".story-file-inp").forEach(inp => { inp.addEventListener("change", async () => { const file = inp.files[0]; if (!file) return; const idx = Number(inp.dataset.storyFile); const err = validateFile(file, "image"); if (err) { alert(err); return; } try { const url = await uploadToCloudinary(file, "image"); storyItems[idx].photo = url; renderStoryEditor(); } catch (e) { alert("Upload gagal: " + e.message); } }); });
+    }
+    document.getElementById("btn-add-story").addEventListener("click", () => { storyItems.push({ year: "", title: "", desc: "", photo: "" }); renderStoryEditor(); });
     function updateStatusUI(d) { const badge = document.getElementById("status-badge"); const banner = document.getElementById("info-banner"); const previewLink = document.getElementById("btn-preview-link"); const slugNow = getActiveSlug(); const baseUrl = window.location.href.replace(/pembeli\.html.*$/, ""); previewLink.href = `${baseUrl}undangan.html?u=${encodeURIComponent(slugNow)}`; if (d.status === "active") { badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"; badge.textContent = "Aktif"; banner.classList.add("hidden"); } else { badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800"; badge.textContent = "Menunggu Aktivasi"; banner.textContent = "Undangan Anda sudah bisa diedit, namun tamu baru bisa membukanya setelah status diaktifkan oleh Owner."; banner.classList.remove("hidden"); } }
     async function uploadToCloudinary(file, resourceType = "auto") { const folderSlug = getActiveSlug() || "umum"; const formData = new FormData(); formData.append("file", file); formData.append("upload_preset", cloudinaryConfig.uploadPreset); formData.append("folder", `undangan/${folderSlug}`); const endpoint = `https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/${resourceType}/upload`; const res = await fetch(endpoint, { method: "POST", body: formData }); const data = await res.json(); if (!res.ok) throw new Error(data.error?.message || "Gagal upload ke Cloudinary"); return data.secure_url; }
     async function registerMusicToLibrary(url, title) { if (!isSafeMediaUrl(url)) return; try { await addDoc(collection(db, "music_library"), { title: title || "Lagu Pembeli", url, source: "buyer", uploadedBy: currentUser?.email || "pembeli", slug: getActiveSlug(), createdAt: new Date().toISOString() }); } catch (e) { console.warn("Pustaka musik belum bisa dicatat:", e.message); } }
@@ -311,13 +365,13 @@
       e.preventDefault(); const btn = document.getElementById("btn-save-invitation"); const feedback = document.getElementById("save-feedback"); feedback.textContent = "";
       const slug = sanitizeSlug(slugInput.value); if (!slug) { alert("Slug tidak valid."); return; }
       btn.disabled = true; btn.textContent = "Menyimpan..."; currentSlug = slug; slugInput.value = slug;
-      const cleanedStory = storyItems.map(s => ({ year: s.year.trim(), title: s.title.trim(), desc: s.desc.trim() })).filter(s => s.title || s.desc);
+      const cleanedStory = storyItems.map(s => ({ year: (s.year||"").trim(), title: (s.title||"").trim(), desc: (s.desc||"").trim(), photo: (s.photo||"").trim() })).filter(s => s.title || s.desc);
       const payload = {
         ownerUid: currentUser.uid, ownerEmail: currentUser.email,
-        // BENERIN: tema pakai yang dikunci Owner, bukan dari select yang disabled
         theme: ownerLocked.theme || themeSelect.value,
         subTheme: subthemeSelect.value,
         quote: document.getElementById("inv-quote").value.trim(),
+        quoteTranslation: document.getElementById("inv-quote-translation").value.trim(),
         groomNick: document.getElementById("groom-nick").value.trim(), groomFull: document.getElementById("groom-full").value.trim(), groomParents: document.getElementById("groom-parents").value.trim(), groomPhoto: document.getElementById("url-groom-photo").value,
         brideNick: document.getElementById("bride-nick").value.trim(), brideFull: document.getElementById("bride-full").value.trim(), brideParents: document.getElementById("bride-parents").value.trim(), bridePhoto: document.getElementById("url-bride-photo").value,
         loveStory: cleanedStory,
@@ -325,16 +379,18 @@
         akadTime: document.getElementById("akad-time").value.trim(), akadLocation: document.getElementById("akad-location").value.trim(),
         resepsiTime: document.getElementById("resepsi-time").value.trim(), resepsiLocation: document.getElementById("resepsi-location").value.trim(),
         mapsUrl: isSafeMediaUrl(document.getElementById("maps-url").value.trim()) ? document.getElementById("maps-url").value.trim() : "",
-        coverPhoto: document.getElementById("url-cover-photo").value, musicUrl: document.getElementById("url-music").value, musicName: document.getElementById("name-music").value, gallery: galleryUrls,
+        coverPhoto: document.getElementById("url-cover-photo").value, showCoverPhoto: document.getElementById("show-cover-photo").value !== "off",
+        musicUrl: document.getElementById("url-music").value, musicName: document.getElementById("name-music").value, gallery: galleryUrls,
         giftStyle: document.getElementById("gift-style").value,
         bankName: document.getElementById("bank-name").value.trim(), bankNumber: document.getElementById("bank-number").value.trim(), bankHolder: document.getElementById("bank-holder").value.trim(),
-        // BENERIN: jaga setting Owner biar gak kehapus
+        kadoAddress: document.getElementById("kado-address").value.trim(),
+        closingText: document.getElementById("closing-text").value.trim(), closingSalam: document.getElementById("closing-salam").value.trim(),
         animations: ownerLocked.animations, galleryStyle: ownerLocked.galleryStyle, frameStyle: ownerLocked.frameStyle, amplopMode: ownerLocked.amplopMode, rsvpEnabled: ownerLocked.rsvpEnabled,
         updatedAt: new Date().toISOString()
       };
       try {
         const existingSnap = await getDoc(doc(db, "invitations", slug));
-        if (existingSnap.exists()) { payload.status = existingSnap.data().status || "pending"; payload.expiresAt = existingSnap.data().expiresAt || ""; // kalau data lama belum ada setting Owner, pertahankan yang lama
+        if (existingSnap.exists()) { payload.status = existingSnap.data().status || "pending"; payload.expiresAt = existingSnap.data().expiresAt || "";
           if (!payload.animations?.length && existingSnap.data().animations) payload.animations = existingSnap.data().animations;
           if (!payload.amplopMode && existingSnap.data().amplopMode) payload.amplopMode = existingSnap.data().amplopMode;
         } else { payload.status = "pending"; payload.expiresAt = ""; }
