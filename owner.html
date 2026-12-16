@@ -48,7 +48,7 @@
       <section class="bg-slate-900 border border-amber-500/30 rounded-3xl p-6 space-y-4">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i><span>1. Bikin Akun Pembeli - Pas Klik Paket</span></h2>
-          <p class="text-xs text-slate-400 mt-0.5">Owner isi manual di sini. Pembeli gak bisa daftar sendiri, gak bisa ganti tema / animasi. Owner yang kunci.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Owner isi manual di sini. Pembeli gak bisa daftar sendiri, gak bisa ganti tema / animasi. Owner yang kunci. Akun Auth Pembeli langsung kebikin, Owner gak ke-logout.</p>
         </div>
         <form id="create-buyer-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
           <input type="text" id="buyer-slug" required placeholder="Slug undangan (misal: pulan-cocom)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
@@ -79,7 +79,7 @@
       <!-- REVISI 7: OWNER ATUR ANIMASI + GALERI -->
       <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
         <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i><span>2. Atur Tiap Undangan - Animasi, Galeri, Amplop, RSVP (Hanya Owner)</span></h2>
-        <p class="text-xs text-slate-400">Pilih undangan di bawah, lalu atur di sini. Pembeli TIDAK bisa ganti ini.</p>
+        <p class="text-xs text-slate-400">Pilih undangan di bawah, lalu atur di sini. Pembeli TIDAK bisa ganti ini. Pas pilih slug, setting lama langsung keisi otomatis.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Undangan</label><select id="config-slug" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="">-- Pilih Slug --</option></select></div>
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Animasi - Bisa Di Mix (pilih banyak)</label><div class="flex flex-wrap gap-2">
@@ -109,8 +109,7 @@
         <button type="button" id="btn-save-config" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Simpan Setting Animasi + Galeri + Amplop + RSVP</button>
         <p id="config-status" class="hidden text-xs p-3 rounded-xl"></p>
       </section>
-
-      <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-6">
+            <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-6">
         <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i><span>Tambah / Edit Tema di Katalog</span></h2><p class="text-xs text-slate-400 mt-0.5">Perubahan tema langsung tampil di index.html. Tema bawaan 10 dikunci, yang custom bisa dihapus.</p></div>
         <form id="template-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
           <input type="hidden" id="tpl-id">
@@ -134,7 +133,7 @@
       </section>
 
       <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-400"></i><span>Daftar Undangan Pembeli (Aktivasi, Masa Aktif & Hapus)</span></h2><p class="text-xs text-slate-400 mt-0.5">Ubah status jadi Aktif setelah pembayaran. Kalau kosong saat diaktifkan, otomatis 90 hari. Tombol Hapus untuk hapus contoh yang salah edit (Revisi 9).</p></div>
+        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-400"></i><span>Daftar Undangan Pembeli (Aktivasi, Masa Aktif & Hapus)</span></h2><p class="text-xs text-slate-400 mt-0.5">Ubah status jadi Aktif setelah pembayaran. Kalau kosong saat diaktifkan, otomatis 90 hari. Tombol Hapus untuk hapus contoh yang salah edit (Revisi 9). Klik slug untuk buka preview pake mode Owner.</p></div>
         <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-3 px-3">Slug / Link</th><th class="py-3 px-3">Mempelai & Email</th><th class="py-3 px-3">Tema</th><th class="py-3 px-3">Status</th><th class="py-3 px-3">Berlaku Sampai</th><th class="py-3 px-3 text-right">Aksi</th></tr></thead><tbody id="inv-table-body" class="divide-y divide-slate-800/70"></tbody></table></div>
       </section>
     </main>
@@ -149,6 +148,15 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    // BENERIN: App kedua khusus bikin akun Pembeli, biar Owner gak ke-logout
+    let secondaryApp = null;
+    function getSecondaryAuth() {
+      if (!secondaryApp) {
+        try { secondaryApp = initializeApp(firebaseConfig, "secondary-create-buyer"); }
+        catch (e) { secondaryApp = app; }
+      }
+      return getAuth(secondaryApp);
+    }
     const loginView = document.getElementById("owner-login-view");
     const dashView = document.getElementById("owner-dashboard-view");
     const errEl = document.getElementById("owner-auth-error");
@@ -171,7 +179,7 @@
     btnUploadThumb.addEventListener("click",()=>thumbFileInput.click());
     thumbFileInput.addEventListener("change", async (e)=>{ const file=e.target.files[0]; if(!file) return; btnUploadThumb.disabled=true; btnUploadThumb.textContent="⏳ Uploading..."; thumbStatus.textContent="Uploading ke Cloudinary..."; try{ const fd=new FormData(); fd.append("file",file); fd.append("upload_preset",cloudinaryConfig.uploadPreset); const res=await fetch(`https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/image/upload`,{method:"POST",body:fd}); const data=await res.json(); if(!data.secure_url) throw new Error(data.error?.message||"Upload gagal"); thumbUrlInput.value=data.secure_url; thumbPreview.src=data.secure_url; thumbPreview.classList.remove("hidden"); thumbStatus.textContent="✅ Berhasil! Tinggal klik Simpan Tema."; }catch(err){ thumbStatus.textContent="❌ Gagal: "+err.message; } finally{ btnUploadThumb.disabled=false; btnUploadThumb.textContent="📸 Pilih Foto Thumbnail - Upload ke Cloudinary"; } });
 
-    // REVISI 3 + 9: BIKIN PEMBELI + HAPUS CONTOH
+    // BENERIN 1: BIKIN PEMBELI - Auth beneran + musicUrl + field lengkap
     document.getElementById("create-buyer-form").addEventListener("submit", async (e)=>{
       e.preventDefault();
       const statusEl=document.getElementById("buyer-create-status");
@@ -185,14 +193,62 @@
       const music=document.getElementById("buyer-music").value.trim();
       if(!slug||!email||!pass){ statusEl.textContent="Isi slug, email & sandi dulu bro."; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); return; }
       try{
-        // Simpan undangan - tema dikunci Owner, pembeli gak bisa ganti
-        await setDoc(doc(db,"invitations",slug),{ groomNick:groom, brideNick:bride, ownerEmail:email, theme, coverPhoto:photo||"", music:music||"", status:"pending", expiresAt:"", animations:[], galleryStyle:"kotak-kecil", frameStyle:"bulat", amplopMode:"off", rsvpEnabled:true, createdByOwner:true, createdAt:new Date().toISOString() }, {merge:true});
-        // Catat akun pembeli untuk login di pembeli.html - Owner yang bikin
-        await setDoc(doc(db,"buyerAccounts",slug),{ email, slug, theme, createdAt:new Date().toISOString() });
-        statusEl.innerHTML=`✅ Berhasil! Akun pembeli dibuat.<br>Email: <b>${escapeHtml(email)}</b> | Sandi: <b>${escapeHtml(pass)}</b> | Link: undangan.html?u=${escapeHtml(slug)}<br><span class="text-amber-200">Catatan: Pembeli login pakai Email+Sandi ini di pembeli.html. Sandi asli harus dicatat Owner, karena Firebase Auth butuh dibuat manual / via Admin.</span>`;
+        // 1. Bikin Auth Pembeli beneran pake App kedua - Owner tetep login
+        let buyerUid = "";
+        try {
+          const secAuth = getSecondaryAuth();
+          const cred = await createUserWithEmailAndPassword(secAuth, email, pass);
+          buyerUid = cred.user.uid;
+          await signOut(secAuth);
+        } catch (authErr) {
+          // Kalau email udah ada, jangan gagal total - tetap lanjut bikin undangan, kasih tau Owner
+          if (authErr.code === "auth/email-already-in-use") {
+            statusEl.innerHTML = `⚠️ Email <b>${escapeHtml(email)}</b> udah pernah dibikin sebelumnya. Undangan tetep gua bikin, Pembeli login pake sandi lama nya.`;
+            statusEl.className = "text-xs p-3 rounded-xl bg-amber-500/20 text-amber-100"; statusEl.classList.remove("hidden");
+          } else { throw authErr; }
+        }
+        // 2. Simpan undangan - BENERIN: musicUrl bukan music, + field default biar Pembeli langsung bisa edit
+        await setDoc(doc(db,"invitations",slug),{
+          groomNick:groom, brideNick:bride, groomFull:groom, brideFull:bride,
+          ownerEmail:email, ownerUid: buyerUid || "",
+          theme, coverPhoto:photo||"",
+          musicUrl: music||"", musicName: music ? "Lagu Awal dari Owner" : "",
+          quote: "", quoteTranslation: "",
+          closingText: "", closingSalam: "Kami yang berbahagia,",
+          kadoAddress: "", showCoverPhoto: true,
+          status:"pending", expiresAt:"",
+          animations:[], galleryStyle:"kotak-kecil", frameStyle:"bulat", amplopMode:"off", rsvpEnabled:true,
+          createdByOwner:true, createdAt:new Date().toISOString()
+        }, {merge:true});
+        // 3. Catat mapping user -> slug biar Pembeli langsung ke-load undangan nya
+        if (buyerUid) {
+          await setDoc(doc(db,"users",buyerUid),{ email, slug }, {merge:true});
+        }
+        await setDoc(doc(db,"buyerAccounts",slug),{ email, slug, theme, uid: buyerUid || "", createdAt:new Date().toISOString() });
+        statusEl.innerHTML += `<br>✅ Berhasil! Akun Pembeli dibuat.<br>Email: <b>${escapeHtml(email)}</b> | Sandi: <b>${escapeHtml(pass)}</b> | Link: undangan.html?u=${escapeHtml(slug)}<br>Pembeli bisa langsung login di pembeli.html pake Email + Sandi ini.`;
         statusEl.className="text-xs p-3 rounded-xl bg-emerald-500/20 text-emerald-100"; statusEl.classList.remove("hidden");
         e.target.reset();
       }catch(err){ statusEl.textContent="Gagal: "+err.message; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); }
+    });
+
+    // BENERIN 3: PAS PILIH SLUG, CONFIG LANGSUNG KEISI
+    document.getElementById("config-slug").addEventListener("change", async ()=>{
+      const slug = document.getElementById("config-slug").value;
+      const statusEl = document.getElementById("config-status");
+      if (!slug) return;
+      try {
+        const snap = await getDoc(doc(db,"invitations",slug));
+        if (!snap.exists()) return;
+        const d = snap.data();
+        const anims = Array.isArray(d.animations) ? d.animations : [];
+        document.querySelectorAll(".anim-check").forEach(c => { c.checked = anims.includes(c.value); });
+        document.getElementById("config-gallery").value = d.galleryStyle || "kotak-kecil";
+        document.getElementById("config-frame").value = d.frameStyle || "bulat";
+        document.getElementById("config-amplop").value = d.amplopMode || "off";
+        document.getElementById("config-rsvp").value = d.rsvpEnabled === false ? "off" : "on";
+        statusEl.textContent = "Setting lama untuk " + slug + " udah ke-load. Tinggal ubah lalu Simpan.";
+        statusEl.className = "text-xs p-3 rounded-xl bg-slate-800 text-slate-200"; statusEl.classList.remove("hidden");
+      } catch (err) { console.warn(err.message); }
     });
 
     // SIMPAN CONFIG ANIMASI DLL
@@ -232,15 +288,15 @@
       if(unsubInvitations) unsubInvitations();
       unsubInvitations=onSnapshot(collection(db,"invitations"),(snap)=>{
         document.getElementById("stat-total-inv").textContent=snap.size; let activeCount=0; const tbody=document.getElementById("inv-table-body"); const baseUrl=window.location.href.replace(/owner\.html.*$/,"");
-        const sel=document.getElementById("config-slug"); sel.innerHTML=`<option value="">-- Pilih Slug --</option>`+snap.docs.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.id)} - ${escapeHtml(d.groomNick||"")} & ${escapeHtml(d.brideNick||"")}</option>`).join("");
+        const sel=document.getElementById("config-slug"); const prevVal = sel.value; sel.innerHTML=`<option value="">-- Pilih Slug --</option>`+snap.docs.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.id)} - ${escapeHtml(d.groomNick||"")} & ${escapeHtml(d.brideNick||"")}</option>`).join(""); if (prevVal) sel.value = prevVal;
         if(snap.empty){ document.getElementById("stat-active-inv").textContent="0"; tbody.innerHTML=`<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data undangan pembeli.</td></tr>`; return; }
-        tbody.innerHTML=snap.docs.map(docSnap=>{ const d=docSnap.data(); const slug=docSnap.id; if(d.status==="active") activeCount++; const couple=`${d.groomNick||"-"} & ${d.brideNick||"-"}`; const expVal=d.expiresAt?String(d.expiresAt).slice(0,10):""; return `<tr><td class="py-3 px-3 font-mono text-amber-300"><a href="${baseUrl}undangan.html?u=${encodeURIComponent(slug)}" target="_blank" rel="noopener noreferrer" class="underline">${escapeHtml(slug)}</a></td><td class="py-3 px-3"><div class="font-semibold text-white">${escapeHtml(couple)}</div><div class="text-[11px] text-slate-400">${escapeHtml(d.ownerEmail||"")}</div></td><td class="py-3 px-3">${escapeHtml(d.theme||"jawa-kraton")}</td><td class="py-3 px-3"><select data-slug="${escapeAttr(slug)}" class="sel-status bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"><option value="pending" ${d.status!=="active"?"selected":""}>Pending</option><option value="active" ${d.status==="active"?"selected":""}>Active</option></select></td><td class="py-3 px-3"><input type="date" data-slug="${escapeAttr(slug)}" value="${escapeAttr(expVal)}" class="inp-exp bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"></td><td class="py-3 px-3 text-right flex gap-1 justify-end"><button type="button" data-slug="${escapeAttr(slug)}" class="btn-save-row px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Simpan</button><button type="button" data-delinv="${escapeAttr(slug)}" class="btn-del-inv px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-semibold">Hapus</button></td></tr>`; }).join("");
+        // BENERIN 4: link preview pake ?from=owner biar tombol Back muncul
+        tbody.innerHTML=snap.docs.map(docSnap=>{ const d=docSnap.data(); const slug=docSnap.id; if(d.status==="active") activeCount++; const couple=`${d.groomNick||"-"} & ${d.brideNick||"-"}`; const expVal=d.expiresAt?String(d.expiresAt).slice(0,10):""; return `<tr><td class="py-3 px-3 font-mono text-amber-300"><a href="${baseUrl}undangan.html?u=${encodeURIComponent(slug)}&from=owner" target="_blank" rel="noopener noreferrer" class="underline">${escapeHtml(slug)}</a></td><td class="py-3 px-3"><div class="font-semibold text-white">${escapeHtml(couple)}</div><div class="text-[11px] text-slate-400">${escapeHtml(d.ownerEmail||"")}</div></td><td class="py-3 px-3">${escapeHtml(d.theme||"jawa-kraton")}</td><td class="py-3 px-3"><select data-slug="${escapeAttr(slug)}" class="sel-status bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"><option value="pending" ${d.status!=="active"?"selected":""}>Pending</option><option value="active" ${d.status==="active"?"selected":""}>Active</option></select></td><td class="py-3 px-3"><input type="date" data-slug="${escapeAttr(slug)}" value="${escapeAttr(expVal)}" class="inp-exp bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs"></td><td class="py-3 px-3 text-right flex gap-1 justify-end"><button type="button" data-slug="${escapeAttr(slug)}" class="btn-save-row px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Simpan</button><button type="button" data-delinv="${escapeAttr(slug)}" class="btn-del-inv px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-semibold">Hapus</button></td></tr>`; }).join("");
         document.getElementById("stat-active-inv").textContent=String(activeCount);
         tbody.querySelectorAll(".btn-save-row").forEach(btn=>{ btn.addEventListener("click", async ()=>{ const slug=btn.dataset.slug; const status=tbody.querySelector(`.sel-status[data-slug="${CSS.escape(slug)}"]`).value; const expInput=tbody.querySelector(`.inp-exp[data-slug="${CSS.escape(slug)}"]`); let expDate=expInput.value; if(status==="active"&&!expDate){ const d90=new Date(Date.now()+90*24*60*60*1000); expDate=d90.toISOString().slice(0,10); expInput.value=expDate; } const expiresAt=expDate?`${expDate}T23:59:59`:""; await updateDoc(doc(db,"invitations",slug),{status,expiresAt}); btn.textContent="Tersimpan!"; setTimeout(()=>btn.textContent="Simpan",1500); }); });
-        // REVISI 9: HAPUS UNDANGAN CONTOH
         tbody.querySelectorAll(".btn-del-inv").forEach(btn=>{ btn.addEventListener("click", async ()=>{ const slug=btn.dataset.delinv; if(confirm(`Yakin mau hapus undangan "${slug}"? Ini untuk hapus contoh yang salah edit. Data gak bisa balik.`)){ await deleteDoc(doc(db,"invitations",slug)); } }); });
       });
     }
   </script>
 </body>
-</html>
+  </html>
