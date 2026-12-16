@@ -21,7 +21,7 @@
       font-family: var(--font-heading, 'Cormorant Garamond', serif);
     }
 
-    /* 1. JAWA KRATON */
+    /* 1. JAWA KRATON - ASLI, GAK GUA UBAH */
     body.theme-jawa-kraton {
       --bg-primary: #160f0b;
       --bg-secondary: #241811;
@@ -46,7 +46,7 @@
       --accent: #eab308;
     }
 
-    /* 2. TIMELESS CLASSIC */
+    /* 2. TIMELESS CLASSIC - ASLI, GAK GUA UBAH */
     body.theme-classic {
       --bg-primary: #f7f3eb;
       --bg-secondary: #fffdf9;
@@ -67,7 +67,7 @@
       --accent: #6e4f32;
     }
 
-    /* 3. ADAT BALI */
+    /* 3. ADAT BALI - ASLI, GAK GUA UBAH */
     body.theme-bali {
       --bg-primary: #f6f2ea;
       --bg-secondary: #fffcf6;
@@ -88,7 +88,7 @@
       --accent: #b45309;
     }
 
-    /* 4–10 Tema Tambahan */
+    /* 4-10 Tema Tambahan - ASLI, GAK GUA UBAH */
     body.theme-minimalis {
       --bg-primary: #faf8f5;
       --bg-secondary: #ffffff;
@@ -158,6 +158,89 @@
       --accent-text: #ffffff;
       --border-color: #dce2f2;
       --font-heading: 'Cormorant Garamond', serif;
+    }
+
+    /* ============================================ */
+    /* BARU - REVISI 7: 5 TEMA TRIPLE ABSTRAK */
+    /* Ini TAMBAHAN, yang lama di atas gak gua hapus */
+    /* ============================================ */
+
+    /* TRIPLE 1: Biru + Pink + Emas */
+    body.theme-triple-biru-pink-emas {
+      --bg-primary: #fdf2f8;
+      --bg-secondary: #ffffff;
+      --text-primary: #1e3a8a;
+      --text-muted: #be185d;
+      --accent: #f59e0b;
+      --accent-text: #ffffff;
+      --border-color: rgba(59, 130, 246, 0.35);
+      --font-heading: 'Cormorant Garamond', serif;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(236, 72, 153, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.18), transparent 50%);
+    }
+
+    /* TRIPLE 2: Ungu + Pink + Silver */
+    body.theme-triple-ungu-pink-silver {
+      --bg-primary: #faf5ff;
+      --bg-secondary: #ffffff;
+      --text-primary: #4c1d95;
+      --text-muted: #a21caf;
+      --accent: #c0c0c0;
+      --accent-text: #4c1d95;
+      --border-color: rgba(124, 58, 237, 0.30);
+      --font-heading: 'Cormorant Garamond', serif;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.20), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(229, 231, 235, 0.6), transparent 50%);
+    }
+
+    /* TRIPLE 3: Tosca + Krem + Gold */
+    body.theme-triple-tosca-krem-gold {
+      --bg-primary: #fefce8;
+      --bg-secondary: #fffdf5;
+      --text-primary: #134e4a;
+      --text-muted: #0f766e;
+      --accent: #d4af37;
+      --accent-text: #ffffff;
+      --border-color: rgba(13, 148, 136, 0.30);
+      --font-heading: 'Cormorant Garamond', serif;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(13, 148, 136, 0.18), transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(254, 243, 199, 0.8), transparent 50%);
+    }
+
+    /* TRIPLE 4: Maroon + Krem + Emas */
+    body.theme-triple-maroon-krem-emas {
+      --bg-primary: #fffbeb;
+      --bg-secondary: #ffffff;
+      --text-primary: #881337;
+      --text-muted: #9f1239;
+      --accent: #c9a227;
+      --accent-text: #ffffff;
+      --border-color: rgba(136, 19, 55, 0.28);
+      --font-heading: 'Cormorant Garamond', serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(136, 19, 55, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(254, 243, 199, 0.7), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(201, 162, 39, 0.18), transparent 50%);
+    }
+
+    /* TRIPLE 5: Hijau Sage + Kuning + Emas */
+    body.theme-triple-sage-emas {
+      --bg-primary: #f0fdf4;
+      --bg-secondary: #ffffff;
+      --text-primary: #065f46;
+      --text-muted: #047857;
+      --accent: #f59e0b;
+      --accent-text: #ffffff;
+      --border-color: rgba(6, 95, 70, 0.28);
+      --font-heading: 'Cormorant Garamond', serif;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(6, 95, 70, 0.18), transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(253, 230, 138, 0.6), transparent 50%);
     }
 
     .surface-card {
@@ -235,9 +318,45 @@
     body.theme-classic .theme-motion {
       animation: classicPulseSoft 6s ease-in-out infinite;
     }
+
+    /* BARU - REVISI 7: ANIMASI MIX DARI OWNER */
+    /* Animasi ini dibaca dari d.animations di JS, bukan dari tema */
+    #animasi-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .anim-item {
+      position: absolute;
+      top: -30px;
+      animation-name: animJatuh;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes animJatuh {
+      0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.8; }
+    }
+
+    /* BINGKAI FOTO - REVISI 7: dari Owner */
+    .frame-bulat { border-radius: 9999px; }
+    .frame-kotak { border-radius: 1rem; }
+    .frame-love { border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+    .frame-lonjong { border-radius: 9999px / 60% 60% 40% 40%; }
+
+    /* GALERI - REVISI 7: gaya dari Owner */
+    .gallery-kotak-kecil img { border-radius: 0.75rem; }
+    .gallery-bulet-kecil img { border-radius: 9999px; }
+    .gallery-kotak-besar img { border-radius: 1.5rem; }
   </style>
 </head>
 <body class="theme-jawa-kraton sub-prada-emas min-h-screen">
+
+  <!-- LAYER ANIMASI - REVISI 7: dari Owner, bisa di mix -->
+  <div id="animasi-layer"></div>
 
   <div id="state-screen" class="min-h-screen flex items-center justify-center p-6 text-center">
     <div class="max-w-md w-full surface-card rounded-3xl p-8 shadow-sm">
@@ -249,6 +368,7 @@
     </div>
   </div>
 
+  <!-- COVER DEPAN - SEBELUM KLIK BUKA -->
   <div id="cover-screen" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center text-center p-6 bg-cover bg-center">
     <div class="absolute inset-0 bg-black/65 backdrop-blur-[2px]"></div>
     <div class="relative z-10 max-w-lg w-full text-white space-y-5 theme-motion">
@@ -276,13 +396,69 @@
     </button>
     <audio id="bg-music" loop></audio>
 
-    <section class="max-w-3xl mx-auto px-4 pt-14 pb-10 text-center reveal">
+    <!-- ============================================ -->
+    <!-- HAL 1 - REVISI 8: SETELAH KLIK BUKA -->
+    <!-- Foto (bingkai) -> Nama Panggilan -> Countdown live -->
+    <!-- ============================================ -->
+    <section id="hal1-cover-setelah-buka" class="max-w-3xl mx-auto px-4 pt-14 pb-10 text-center reveal">
       <div class="bali-poleng-bar"></div>
-      <p id="inv-salutation" class="motif-badge inline-block text-xs uppercase tracking-[0.2em] text-muted-theme mb-3">Bismillahirrahmanirrahim</p>
-      <p id="inv-quote" class="font-serif-elegant italic text-xl sm:text-2xl leading-relaxed text-muted-theme mt-2"></p>
+      <p class="text-xs uppercase tracking-[0.2em] text-muted-theme mb-4">The Wedding Of</p>
+
+      <!-- FOTO + BINGKAI - bisa Bulat / Kotak / Love / Lonjong, diatur Owner -->
+      <div class="mb-5">
+        <img
+          id="hal1-foto"
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
+          alt="Foto Mempelai"
+          class="frame-bulat w-56 h-56 sm:w-64 sm:h-64 object-cover mx-auto border-4 shadow-xl"
+          style="border-color: var(--accent);"
+        />
+      </div>
+
+      <!-- NAMA PANGGILAN - misal Pulan & Cocom -->
+      <h1 id="hal1-nama-panggilan" class="font-serif-elegant text-4xl sm:text-5xl font-bold leading-tight">
+        Pulan & Cocom
+      </h1>
+      <p id="hal1-tanggal" class="text-xs text-muted-theme tracking-wider mt-2"></p>
+
+      <!-- COUNTDOWN LIVE - di bawah nama panggilan, detik jalan terus -->
+      <div class="mt-6">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-muted-theme mb-3">Menuju Hari Bahagia</p>
+        <div id="countdown-grid-hal1" class="grid grid-cols-4 gap-3 max-w-md mx-auto">
+          <div class="rounded-2xl p-3 border border-[var(--border-color)] surface-card">
+            <p id="cd-days" class="text-2xl font-bold">00</p>
+            <span class="text-[11px] text-muted-theme">Hari</span>
+          </div>
+          <div class="rounded-2xl p-3 border border-[var(--border-color)] surface-card">
+            <p id="cd-hours" class="text-2xl font-bold">00</p>
+            <span class="text-[11px] text-muted-theme">Jam</span>
+          </div>
+          <div class="rounded-2xl p-3 border border-[var(--border-color)] surface-card">
+            <p id="cd-mins" class="text-2xl font-bold">00</p>
+            <span class="text-[11px] text-muted-theme">Menit</span>
+          </div>
+          <div class="rounded-2xl p-3 border border-[var(--border-color)] surface-card">
+            <p id="cd-secs" class="text-2xl font-bold">00</p>
+            <span class="text-[11px] text-muted-theme">Detik</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="max-w-4xl mx-auto px-4 py-10 reveal">
+    <!-- ============================================ -->
+    <!-- HAL 2 - AYAT SUCI / KATA BIJAK -->
+    <!-- Default Ayat Qur'an + terjemah, bisa di edit Pembeli + Owner -->
+    <!-- ============================================ -->
+    <section id="hal2-ayat" class="max-w-3xl mx-auto px-4 pt-6 pb-10 text-center reveal">
+      <p id="inv-salutation" class="motif-badge inline-block text-xs uppercase tracking-[0.2em] text-muted-theme mb-3">Bismillahirrahmanirrahim</p>
+      <p id="inv-quote" class="font-serif-elegant italic text-xl sm:text-2xl leading-relaxed text-muted-theme mt-2"></p>
+      <p id="hal2-terjemah" class="text-xs text-muted-theme leading-relaxed mt-3 max-w-xl mx-auto"></p>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HAL 3 - SALAM + FOTO + NAMA PENGANTIN + NAMA ORTU -->
+    <!-- ============================================ -->
+    <section id="hal3-mempelai" class="max-w-4xl mx-auto px-4 py-10 reveal">
       <div class="text-center mb-10 theme-motion">
         <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Mempelai Berbahagia</p>
         <h2 class="font-serif-elegant text-3xl sm:text-4xl font-bold mt-1">Pasangan Mempelai</h2>
@@ -292,61 +468,44 @@
         <div class="surface-card rounded-3xl p-7 text-center">
           <img id="groom-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Mempelai Pria" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 border-2 border-amber-400/60 theme-motion">
           <h3 id="groom-full" class="font-serif-elegant text-2xl font-bold">Mempelai Pria</h3>
+          <p id="groom-nick-label" class="text-sm text-muted-theme mt-1"></p>
           <p id="groom-parents" class="text-xs text-muted-theme mt-2"></p>
         </div>
 
         <div class="surface-card rounded-3xl p-7 text-center">
           <img id="bride-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80" alt="Mempelai Wanita" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 border-2 border-amber-400/60 theme-motion">
           <h3 id="bride-full" class="font-serif-elegant text-2xl font-bold">Mempelai Wanita</h3>
+          <p id="bride-nick-label" class="text-sm text-muted-theme mt-1"></p>
           <p id="bride-parents" class="text-xs text-muted-theme mt-2"></p>
         </div>
       </div>
     </section>
 
-    <section id="story-section" class="hidden max-w-3xl mx-auto px-4 py-10 reveal">
-      <div class="text-center mb-8">
-        <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Perjalanan Kami</p>
-        <h2 class="font-serif-elegant text-3xl sm:text-4xl font-bold mt-1">Cerita Cinta</h2>
-      </div>
-      <div id="story-timeline" class="space-y-4"></div>
-    </section>
-
-    <section class="max-w-4xl mx-auto px-4 py-10 reveal">
+    <!-- ============================================ -->
+    <!-- HAL 4 - EVENT: 2 ALAMAT (Akad & Resepsi beda tempat/hari) -->
+    <!-- Bisa ON/OFF, kalau alamat 2 kosong gak muncul -->
+    <!-- ============================================ -->
+    <section id="hal4-event" class="max-w-4xl mx-auto px-4 py-10 reveal">
       <div class="surface-card rounded-3xl p-8 text-center space-y-8">
         <div>
           <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Save The Date</p>
           <h2 id="event-date-text" class="font-serif-elegant text-3xl sm:text-4xl font-bold mt-1"></h2>
         </div>
 
-        <div id="countdown-grid" class="grid grid-cols-4 gap-3 max-w-md mx-auto">
-          <div class="rounded-2xl p-3 border border-[var(--border-color)]">
-            <p id="cd-days" class="text-2xl font-bold">00</p>
-            <span class="text-[11px] text-muted-theme">Hari</span>
-          </div>
-          <div class="rounded-2xl p-3 border border-[var(--border-color)]">
-            <p id="cd-hours" class="text-2xl font-bold">00</p>
-            <span class="text-[11px] text-muted-theme">Jam</span>
-          </div>
-          <div class="rounded-2xl p-3 border border-[var(--border-color)]">
-            <p id="cd-mins" class="text-2xl font-bold">00</p>
-            <span class="text-[11px] text-muted-theme">Menit</span>
-          </div>
-          <div class="rounded-2xl p-3 border border-[var(--border-color)]">
-            <p id="cd-secs" class="text-2xl font-bold">00</p>
-            <span class="text-[11px] text-muted-theme">Detik</span>
-          </div>
-        </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left pt-4 border-t border-[var(--border-color)]">
-          <div class="p-5 rounded-2xl border border-[var(--border-color)]">
+          <!-- ALAMAT 1: AKAD -->
+          <div id="event-akad-box" class="p-5 rounded-2xl border border-[var(--border-color)]">
             <h3 class="font-serif-elegant text-2xl font-bold mb-1">Akad Nikah</h3>
             <p id="akad-time" class="text-xs font-semibold mb-2"></p>
             <p id="akad-location" class="text-xs text-muted-theme"></p>
+            <p id="akad-date-2" class="text-xs text-muted-theme mt-1"></p>
           </div>
-          <div class="p-5 rounded-2xl border border-[var(--border-color)]">
+          <!-- ALAMAT 2: RESEPSI - kalau kosong, di JS di hidden -->
+          <div id="event-resepsi-box" class="p-5 rounded-2xl border border-[var(--border-color)]">
             <h3 class="font-serif-elegant text-2xl font-bold mb-1">Resepsi</h3>
             <p id="resepsi-time" class="text-xs font-semibold mb-2"></p>
             <p id="resepsi-location" class="text-xs text-muted-theme"></p>
+            <p id="resepsi-date-2" class="text-xs text-muted-theme mt-1"></p>
           </div>
         </div>
 
@@ -359,6 +518,21 @@
       </div>
     </section>
 
+    <!-- ============================================ -->
+    <!-- HAL 5 - LOVE STORY: 1 FOTO PER 1 CERITA -->
+    <!-- Foto bisa ON/OFF, kalau gak ada foto, cuma teks -->
+    <!-- ============================================ -->
+    <section id="story-section" class="hidden max-w-3xl mx-auto px-4 py-10 reveal">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Perjalanan Kami</p>
+        <h2 class="font-serif-elegant text-3xl sm:text-4xl font-bold mt-1">Cerita Cinta</h2>
+      </div>
+      <div id="story-timeline" class="space-y-4"></div>
+    </section>
+        <!-- ============================================ -->
+    <!-- HAL 6 - GALERI: gaya dari Owner -->
+    <!-- Kotak Kecil / Bulet Kecil / Bulat+Kotak Besar / dll -->
+    <!-- ============================================ -->
     <section id="gallery-section" class="hidden max-w-4xl mx-auto px-4 py-10 reveal">
       <div class="text-center mb-8">
         <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Momen Bahagia</p>
@@ -368,12 +542,27 @@
       <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- ============================================ -->
+    <!-- HAL 7 - AMPLOP: 4 MODE DARI OWNER -->
+    <!-- OFF / Transfer saja / Kado saja / Transfer + Kado -->
+    <!-- ============================================ -->
     <section id="gift-section" class="hidden max-w-2xl mx-auto px-4 py-10 reveal">
       <div id="gift-card-box" class="surface-card rounded-3xl p-8 text-center space-y-4">
         <i data-lucide="gift" class="w-7 h-7 mx-auto text-amber-500"></i>
         <h2 class="font-serif-elegant text-3xl font-bold">Amplop Digital</h2>
         <p class="text-xs text-muted-theme">Doa restu Anda merupakan karunia yang sangat berarti bagi kami.</p>
-        <div id="gift-card-details" class="p-4 rounded-2xl border border-[var(--border-color)] space-y-1 text-sm"></div>
+
+        <!-- MODE TRANSFER -->
+        <div id="gift-transfer-box" class="space-y-3">
+          <div id="gift-card-details" class="p-4 rounded-2xl border border-[var(--border-color)] space-y-1 text-sm"></div>
+        </div>
+
+        <!-- MODE KADO -->
+        <div id="gift-kado-box" class="hidden p-4 rounded-2xl border border-[var(--border-color)] space-y-2 text-sm">
+          <p class="text-xs uppercase tracking-wider font-bold">Kirim Kado</p>
+          <p id="gift-kado-address" class="text-xs text-muted-theme leading-relaxed"></p>
+          <button type="button" id="btn-copy-kado" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Salin Alamat Kado</button>
+        </div>
       </div>
 
       <div id="gift-ios-trigger-box" class="hidden surface-card rounded-3xl p-8 text-center space-y-4">
@@ -387,11 +576,15 @@
       </div>
     </section>
 
-    <section class="max-w-2xl mx-auto px-4 py-10 reveal">
+    <!-- ============================================ -->
+    <!-- HAL 8 - RSVP: KALEM + ON/OFF DARI OWNER -->
+    <!-- ============================================ -->
+    <section id="rsvp-section" class="max-w-2xl mx-auto px-4 py-10 reveal">
       <div class="surface-card rounded-3xl p-8 space-y-6">
         <div class="text-center">
           <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Konfirmasi & Doa</p>
           <h2 class="font-serif-elegant text-3xl font-bold mt-1">RSVP & Ucapan</h2>
+          <p class="text-xs text-muted-theme mt-1">Kehadiran Anda sangat berarti bagi kami.</p>
         </div>
 
         <form id="rsvp-form" class="space-y-3">
@@ -409,6 +602,47 @@
         </form>
 
         <div id="rsvp-feed" class="space-y-3 pt-4 border-t border-[var(--border-color)]"></div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HAL 9 - PENUTUP: bisa di edit Pembeli + Owner -->
+    <!-- ============================================ -->
+    <section id="hal9-penutup" class="max-w-3xl mx-auto px-4 py-10 text-center reveal">
+      <div class="surface-card rounded-3xl p-8 space-y-4">
+        <p class="text-xs uppercase tracking-[0.2em] text-muted-theme">Terima Kasih</p>
+        <h2 class="font-serif-elegant text-3xl font-bold">Penutup</h2>
+        <p id="hal9-teks" class="text-sm text-muted-theme leading-relaxed">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
+        </p>
+        <p id="hal9-salam" class="font-serif-elegant italic text-xl mt-2">Kami yang berbahagia,</p>
+        <p id="hal9-nama" class="font-serif-elegant text-2xl font-bold">Pulan & Cocom</p>
+        <p id="hal9-keluarga" class="text-xs text-muted-theme">Beserta keluarga besar kedua mempelai</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HAL 10 - COVER PENUTUP: Foto + Tgl / Jam / Tahun -->
+    <!-- Foto bisa ON/OFF -->
+    <!-- ============================================ -->
+    <section id="hal10-cover-penutup" class="max-w-3xl mx-auto px-4 py-10 text-center reveal">
+      <div id="hal10-foto-wrap" class="mb-5">
+        <img
+          id="hal10-foto"
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
+          alt="Foto Penutup"
+          class="w-full max-w-md h-64 object-cover rounded-3xl mx-auto border shadow-xl"
+          style="border-color: var(--border-color);"
+        />
+      </div>
+      <p id="hal10-tanggal" class="font-serif-elegant text-2xl font-bold"></p>
+      <p id="hal10-jam" class="text-xs text-muted-theme mt-1"></p>
+
+      <!-- TOMBOL BACK KE OWNER - REVISI 2: cuma muncul kalau lewat Owner -->
+      <div id="back-owner-wrap" class="hidden mt-8">
+        <a id="btn-back-owner" href="index.html" class="px-6 py-3 rounded-full bg-white/10 border border-white/20 text-xs font-bold inline-flex items-center gap-2">
+          <span>← Kembali ke Owner</span>
+        </a>
       </div>
     </section>
 
@@ -455,22 +689,25 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    // REVISI 7: 10 TEMA BARU - 5 TRIPLE + 5 KALEM
     const ALLOWED_THEMES = [
+      "triple-biru-pink-emas",
+      "triple-ungu-pink-silver",
+      "triple-tosca-krem-gold",
+      "triple-maroon-krem-emas",
+      "triple-sage-emas",
       "jawa-kraton",
       "classic",
       "bali",
       "minimalis",
-      "luxury",
       "botanical",
-      "burgundy",
-      "sultan",
-      "rustic-terracotta",
       "celestial-ivory"
     ];
 
     const params = new URLSearchParams(window.location.search);
     const slug = (params.get("u") || "").trim().toLowerCase();
     const guestName = (params.get("to") || "Tamu Undangan").trim();
+    const fromOwner = params.get("from") === "owner";
 
     const stateScreen = document.getElementById("state-screen");
     const coverScreen = document.getElementById("cover-screen");
@@ -499,31 +736,58 @@
       document.getElementById("state-desc").textContent = desc;
     }
 
+    // REVISI 7: ANIMASI MIX DARI OWNER
+    function renderAnimasi(animations) {
+      const layer = document.getElementById("animasi-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      const list = Array.isArray(animations) ? animations : [];
+      if (!list.length) return;
+      const emojiMap = {
+        hujan: "💧",
+        daun: "🍂",
+        "debu-emas": "✨",
+        bunga: "🌸",
+        kupu: "🦋",
+        hati: "❤️",
+        bintang: "⭐",
+        kunang: "✨",
+        mawar: "🌹"
+      };
+      list.forEach((type) => {
+        for (let i = 0; i < 12; i++) {
+          const span = document.createElement("span");
+          span.className = "anim-item";
+          span.textContent = emojiMap[type] || "✨";
+          span.style.left = Math.random() * 100 + "vw";
+          span.style.fontSize = (12 + Math.random() * 14) + "px";
+          span.style.animationDuration = (4 + Math.random() * 5) + "s";
+          span.style.animationDelay = (Math.random() * 4) + "s";
+          layer.appendChild(span);
+        }
+      });
+    }
+
     async function initInvitation() {
       if (!slug) {
         showErrorState("Link Undangan Tidak Ditemukan", "Pastikan link undangan menggunakan format ?u=nama-undangan.");
         return;
       }
-
       try {
         const snap = await getDoc(doc(db, "invitations", slug));
         if (!snap.exists()) {
           showErrorState("Undangan Belum Tersedia", "Data undangan dengan ID tersebut belum ditemukan.");
           return;
         }
-
         const d = snap.data();
-
         if (d.status !== "active") {
           showErrorState("Undangan Dalam Proses Aktivasi", "Undangan ini belum diaktifkan atau sedang menunggu konfirmasi.");
           return;
         }
-
         if (d.expiresAt && new Date(d.expiresAt).getTime() < Date.now()) {
           showErrorState("Masa Aktif Undangan Berakhir", "Masa berlaku undangan digital ini telah selesai.");
           return;
         }
-
         renderInvitation(d);
       } catch (err) {
         showErrorState("Gagal Memuat Undangan", err.message || "Terjadi kendala koneksi.");
@@ -534,6 +798,14 @@
       const themeKey = ALLOWED_THEMES.includes(d.theme) ? d.theme : "jawa-kraton";
       const subClean = String(d.subTheme || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
       document.body.className = `theme-${themeKey} ${subClean ? `sub-${subClean}` : ""} min-h-screen`;
+
+      // REVISI 7: animasi dari Owner
+      renderAnimasi(d.animations);
+
+      // REVISI 2: Back ke Owner cuma kalau dari Owner
+      if (fromOwner) {
+        document.getElementById("back-owner-wrap").classList.remove("hidden");
+      }
 
       const kickerEl = document.getElementById("cover-kicker");
       const salutationEl = document.getElementById("inv-salutation");
@@ -558,23 +830,46 @@
         coverScreen.style.backgroundImage = `url('${encodeURI(d.coverPhoto)}')`;
       }
 
-      document.getElementById("inv-quote").textContent = d.quote || "“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...”";
+      // HAL 1: Foto + Nama Panggilan + Countdown
+      const hal1Foto = document.getElementById("hal1-foto");
+      const frameStyle = d.frameStyle || "bulat";
+      hal1Foto.className = `frame-${frameStyle} w-56 h-56 sm:w-64 sm:h-64 object-cover mx-auto border-4 shadow-xl`;
+      if (isSafeUrl(d.coverPhoto)) hal1Foto.src = d.coverPhoto;
+      document.getElementById("hal1-nama-panggilan").textContent = coupleShort;
+      document.getElementById("hal1-tanggal").textContent = d.eventDateText || "";
+      document.getElementById("hal9-nama").textContent = coupleShort;
+      document.getElementById("hal10-tanggal").textContent = d.eventDateText || "";
+      document.getElementById("hal10-jam").textContent = (d.akadTime || "") + " - " + (d.resepsiTime || "");
+      if (isSafeUrl(d.coverPhoto)) {
+        document.getElementById("hal10-foto").src = d.coverPhoto;
+      }
+      if (d.coverPhoto === "" || d.showCoverPhoto === false) {
+        document.getElementById("hal10-foto-wrap").classList.add("hidden");
+      }
 
-      // Mempelai Pria & Wanita (ID unik terpisah)
+      // HAL 2: Ayat + Terjemah
+      document.getElementById("inv-quote").textContent = d.quote || "“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...”";
+      document.getElementById("hal2-terjemah").textContent = d.quoteTranslation || "";
+
+      // HAL 3: Mempelai
       document.getElementById("groom-full").textContent = d.groomFull || d.groomNick || "Mempelai Pria";
+      document.getElementById("groom-nick-label").textContent = d.groomNick ? `(${d.groomNick})` : "";
       document.getElementById("groom-parents").textContent = d.groomParents || "";
       if (isSafeUrl(d.groomPhoto)) document.getElementById("groom-photo").src = d.groomPhoto;
 
       document.getElementById("bride-full").textContent = d.brideFull || d.brideNick || "Mempelai Wanita";
+      document.getElementById("bride-nick-label").textContent = d.brideNick ? `(${d.brideNick})` : "";
       document.getElementById("bride-parents").textContent = d.brideParents || "";
       if (isSafeUrl(d.bridePhoto)) document.getElementById("bride-photo").src = d.bridePhoto;
 
+      // HAL 5: Love Story - 1 foto per cerita
       if (Array.isArray(d.loveStory) && d.loveStory.length > 0) {
         const storySec = document.getElementById("story-section");
         const storyTl = document.getElementById("story-timeline");
         storySec.classList.remove("hidden");
         storyTl.innerHTML = d.loveStory.map(s => `
           <div class="surface-card rounded-2xl p-5">
+            ${s.photo && isSafeUrl(s.photo) ? `<img src="${escapeAttr(s.photo)}" class="w-full h-48 object-cover rounded-xl mb-3" alt="Momen">` : ""}
             ${s.year ? `<span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full btn-accent mb-2">${escapeHtml(s.year)}</span>` : ""}
             <h3 class="font-serif-elegant text-2xl font-bold">${escapeHtml(s.title || "")}</h3>
             <p class="text-xs text-muted-theme leading-relaxed mt-1.5">${escapeHtml(s.desc || "")}</p>
@@ -582,27 +877,36 @@
         `).join("");
       }
 
+      // HAL 4: Event
       document.getElementById("event-date-text").textContent = d.eventDateText || "Tanggal Acara";
       document.getElementById("akad-time").textContent = d.akadTime || "";
       document.getElementById("akad-location").textContent = d.akadLocation || "";
       document.getElementById("resepsi-time").textContent = d.resepsiTime || "";
       document.getElementById("resepsi-location").textContent = d.resepsiLocation || "";
+      // Kalau alamat 2 kosong, sembunyikan box resepsi
+      if (!d.resepsiLocation && !d.resepsiTime) {
+        document.getElementById("event-resepsi-box").classList.add("hidden");
+      }
 
       if (isSafeUrl(d.mapsUrl)) {
         document.getElementById("maps-wrap").classList.remove("hidden");
         document.getElementById("btn-maps").href = d.mapsUrl;
       }
 
+      // Countdown - jalan di Hal 1
       if (d.countdownIso) {
         startCountdown(d.countdownIso);
       }
 
+      // HAL 6: Galeri - gaya dari Owner
       if (Array.isArray(d.gallery) && d.gallery.length > 0) {
         activeGalleryList = d.gallery.filter(isSafeUrl);
         if (activeGalleryList.length > 0) {
           const galSec = document.getElementById("gallery-section");
           const galGrid = document.getElementById("gallery-grid");
           galSec.classList.remove("hidden");
+          const galleryStyle = d.galleryStyle || "kotak-kecil";
+          galGrid.className = `gallery-${galleryStyle} grid grid-cols-2 sm:grid-cols-3 gap-4`;
           galGrid.innerHTML = activeGalleryList.map((url, idx) => `
             <button type="button" data-idx="${idx}" class="btn-open-lightbox aspect-square rounded-2xl overflow-hidden surface-card block text-left">
               <img src="${escapeAttr(url)}" alt="Galeri" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
@@ -612,7 +916,9 @@
         }
       }
 
+      // HAL 7: Amplop 4 mode + HAL 8: RSVP ON/OFF
       setupGiftSection(d);
+      setupRsvpSection(d);
 
       const audioEl = document.getElementById("bg-music");
       const musicBtn = document.getElementById("btn-music-toggle");
@@ -659,7 +965,6 @@
       const closeBtn = document.getElementById("lightbox-close");
       const prevBtn = document.getElementById("lightbox-prev");
       const nextBtn = document.getElementById("lightbox-next");
-
       const showAt = (idx) => {
         if (!activeGalleryList.length) return;
         lightboxIndex = (idx + activeGalleryList.length) % activeGalleryList.length;
@@ -667,16 +972,13 @@
         modal.classList.remove("hidden");
         modal.classList.add("flex");
       };
-
       document.querySelectorAll(".btn-open-lightbox").forEach(btn => {
         btn.addEventListener("click", () => showAt(Number(btn.dataset.idx)));
       });
-
       const closeModal = () => {
         modal.classList.add("hidden");
         modal.classList.remove("flex");
       };
-
       closeBtn.onclick = closeModal;
       prevBtn.onclick = () => showAt(lightboxIndex - 1);
       nextBtn.onclick = () => showAt(lightboxIndex + 1);
@@ -685,19 +987,34 @@
       };
     }
 
+    // REVISI 5: Amplop 4 mode
     function setupGiftSection(d) {
+      const amplopMode = d.amplopMode || d.giftMode || "off";
       const giftStyle = d.giftStyle || "card";
       const giftSection = document.getElementById("gift-section");
       const hasBankInfo = Boolean(d.bankName || d.bankNumber || d.bankHolder);
+      const hasKado = Boolean(d.kadoAddress);
 
-      if (giftStyle === "hidden" || !hasBankInfo) {
+      // OFF = gak ada amplop sama sekali
+      if (amplopMode === "off") {
         giftSection.classList.add("hidden");
         return;
       }
+      // Kalau mode transfer tapi gak ada rekening, dan mode kado tapi gak ada alamat kado, sembunyikan
+      if (amplopMode === "transfer" && !hasBankInfo) { giftSection.classList.add("hidden"); return; }
+      if (amplopMode === "kado" && !hasKado) { giftSection.classList.add("hidden"); return; }
+      if (amplopMode === "transfer-kado" && !hasBankInfo && !hasKado) { giftSection.classList.add("hidden"); return; }
 
       giftSection.classList.remove("hidden");
       const cardBox = document.getElementById("gift-card-box");
       const iosTriggerBox = document.getElementById("gift-ios-trigger-box");
+
+      // Atur tampil Transfer / Kado
+      const transferBox = document.getElementById("gift-transfer-box");
+      const kadoBox = document.getElementById("gift-kado-box");
+      if (amplopMode === "transfer") { transferBox.classList.remove("hidden"); kadoBox.classList.add("hidden"); }
+      if (amplopMode === "kado") { transferBox.classList.add("hidden"); kadoBox.classList.remove("hidden"); document.getElementById("gift-kado-address").textContent = d.kadoAddress || ""; }
+      if (amplopMode === "transfer-kado") { transferBox.classList.remove("hidden"); kadoBox.classList.remove("hidden"); document.getElementById("gift-kado-address").textContent = d.kadoAddress || ""; }
 
       const detailHtml = `
         <p class="text-xs uppercase tracking-wider font-bold text-amber-700">${escapeHtml(d.bankName || "Rekening / E-Wallet")}</p>
@@ -712,12 +1029,10 @@
         cardBox.classList.add("hidden");
         iosTriggerBox.classList.remove("hidden");
         document.getElementById("ios-gift-body").innerHTML = detailHtml;
-
         const sheet = document.getElementById("ios-gift-sheet");
         const panel = document.getElementById("ios-gift-panel");
         const openBtn = document.getElementById("btn-open-ios-gift");
         const closeBtn = document.getElementById("close-ios-gift");
-
         const openSheet = () => {
           sheet.classList.remove("hidden");
           sheet.classList.add("flex");
@@ -726,7 +1041,6 @@
             panel.classList.add("translate-y-0");
           });
         };
-
         const closeSheet = () => {
           panel.classList.remove("translate-y-0");
           panel.classList.add("translate-y-full");
@@ -735,7 +1049,6 @@
             sheet.classList.remove("flex");
           }, 280);
         };
-
         openBtn.onclick = openSheet;
         closeBtn.onclick = closeSheet;
         sheet.onclick = (e) => {
@@ -760,6 +1073,17 @@
       });
     }
 
+    // REVISI 6: RSVP kalem + ON/OFF
+    function setupRsvpSection(d) {
+      const rsvpSection = document.getElementById("rsvp-section");
+      const enabled = d.rsvpEnabled !== false;
+      if (!enabled) {
+        rsvpSection.classList.add("hidden");
+      } else {
+        rsvpSection.classList.remove("hidden");
+      }
+    }
+
     function setMusicIcon(playing) {
       document.getElementById("music-icon").setAttribute("data-lucide", playing ? "volume-2" : "volume-x");
       lucide.createIcons();
@@ -769,20 +1093,17 @@
       if (countdownTimer) clearInterval(countdownTimer);
       const target = new Date(isoString).getTime();
       if (Number.isNaN(target)) return;
-
       const tick = () => {
         const diff = Math.max(0, target - Date.now());
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
         const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const m = Math.floor((diff / (1000 * 60)) % 60);
         const s = Math.floor((diff / 1000) % 60);
-
         document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
         document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
         document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
         document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
       };
-
       tick();
       countdownTimer = setInterval(tick, 1000);
     }
@@ -793,7 +1114,6 @@
       const feedback = document.getElementById("rsvp-feedback");
       const submitBtn = document.getElementById("btn-submit-rsvp");
       const rsvpCol = collection(db, "invitations", slug, "rsvps");
-
       if (!rsvpBound) {
         rsvpBound = true;
         form.addEventListener("submit", async (e) => {
@@ -802,11 +1122,9 @@
           const status = document.getElementById("rsvp-status").value;
           const message = document.getElementById("rsvp-message").value.trim();
           if (!name || !message) return;
-
           submitBtn.disabled = true;
           submitBtn.textContent = "Mengirim...";
           feedback.classList.add("hidden");
-
           try {
             await addDoc(rsvpCol, {
               name,
@@ -826,7 +1144,6 @@
           }
         });
       }
-
       if (unsubscribeRsvp) unsubscribeRsvp();
       unsubscribeRsvp = onSnapshot(query(rsvpCol, orderBy("createdAt", "desc")), (snap) => {
         if (snap.empty) {
@@ -855,7 +1172,6 @@
           if (entry.isIntersecting) entry.target.classList.add("visible");
         });
       }, { threshold: 0.12 });
-
       els.forEach(el => observer.observe(el));
       els.forEach(el => {
         if (el.getBoundingClientRect().top < window.innerHeight) {
@@ -874,4 +1190,4 @@
     initInvitation();
   </script>
 </body>
-</html>
+  </html>
