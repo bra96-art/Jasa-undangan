@@ -95,7 +95,18 @@
             <option value="celestial-ivory">Style: Celestial Ivory</option>
           </select>
           <input type="text" id="tpl-price" required placeholder="Harga (misal: Rp 149.000)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-          <input type="url" id="tpl-thumb" required placeholder="URL Foto Thumbnail Tema" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+
+          <!-- UPLOAD THUMBNAIL KE CLOUDINARY - SAMA KAYAK LAGU -->
+          <div class="md:col-span-2 space-y-2">
+            <input type="file" id="tpl-thumb-file" accept="image/*" class="hidden">
+            <button type="button" id="btn-upload-thumb" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+              📸 Pilih Foto Thumbnail - Upload ke Cloudinary
+            </button>
+            <p id="thumb-upload-status" class="text-[11px] text-slate-400">Belum ada foto. Klik tombol di atas, pilih dari galeri HP.</p>
+            <img id="thumb-preview" class="hidden w-full h-32 object-cover rounded-xl border border-slate-700" alt="Preview thumbnail">
+            <input type="url" id="tpl-thumb" required readonly placeholder="Link Cloudinary otomatis keisi di sini" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-300">
+          </div>
+
           <input type="text" id="tpl-preview-slug" placeholder="Slug Demo (opsional, misal: demo-kraton)" class="md:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
           <div class="flex gap-2">
             <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
@@ -143,7 +154,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, deleteDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { firebaseConfig, OWNER_EMAIL } from "./assets/js/config.js";
+    import { firebaseConfig, OWNER_EMAIL, cloudinaryConfig } from "./assets/js/config.js";
 
     lucide.createIcons();
 
@@ -220,10 +231,47 @@
       loadInvitations();
     });
 
+    // === UPLOAD THUMBNAIL KE CLOUDINARY - SISTEM SAMA KAYAK LAGU ===
+    const thumbFileInput = document.getElementById("tpl-thumb-file");
+    const thumbUrlInput = document.getElementById("tpl-thumb");
+    const thumbStatus = document.getElementById("thumb-upload-status");
+    const thumbPreview = document.getElementById("thumb-preview");
+    const btnUploadThumb = document.getElementById("btn-upload-thumb");
+
+    btnUploadThumb.addEventListener("click", () => thumbFileInput.click());
+
+    thumbFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      btnUploadThumb.disabled = true;
+      btnUploadThumb.textContent = "⏳ Uploading ke Cloudinary...";
+      thumbStatus.textContent = "Uploading foto ke Cloudinary, tunggu bentar...";
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("upload_preset", cloudinaryConfig.uploadPreset);
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/image/upload`, { method: "POST", body: formData });
+        const data = await res.json();
+        if (!data.secure_url) throw new Error(data.error?.message || "Upload gagal");
+        thumbUrlInput.value = data.secure_url;
+        thumbPreview.src = data.secure_url;
+        thumbPreview.classList.remove("hidden");
+        thumbStatus.textContent = "✅ Berhasil! Link Cloudinary udah keisi otomatis. Tinggal klik Simpan Tema.";
+      } catch (err) {
+        thumbStatus.textContent = "❌ Gagal upload: " + err.message;
+      } finally {
+        btnUploadThumb.disabled = false;
+        btnUploadThumb.textContent = "📸 Pilih Foto Thumbnail - Upload ke Cloudinary";
+      }
+    });
+
     const tplForm = document.getElementById("template-form");
     document.getElementById("btn-reset-tpl").addEventListener("click", () => {
       tplForm.reset();
       document.getElementById("tpl-id").value = "";
+      thumbPreview.classList.add("hidden");
+      thumbPreview.src = "";
+      thumbStatus.textContent = "Belum ada foto. Klik tombol di atas, pilih dari galeri HP.";
     });
 
     tplForm.addEventListener("submit", async (e) => {
@@ -236,7 +284,7 @@
       const previewSlug = sanitizeSlug(document.getElementById("tpl-preview-slug").value);
 
       if (!isSafeUrl(thumbnail)) {
-        alert("URL thumbnail harus diawali http:// atau https://");
+        alert("Upload dulu foto nya bro, link Cloudinary belum keisi.");
         return;
       }
 
@@ -251,6 +299,9 @@
 
       tplForm.reset();
       document.getElementById("tpl-id").value = "";
+      thumbPreview.classList.add("hidden");
+      thumbPreview.src = "";
+      thumbStatus.textContent = "Belum ada foto. Klik tombol di atas, pilih dari galeri HP.";
     });
 
     function loadTemplates() {
@@ -304,6 +355,11 @@
             document.getElementById("tpl-price").value = item.price || "";
             document.getElementById("tpl-thumb").value = item.thumbnail || "";
             document.getElementById("tpl-preview-slug").value = item.previewSlug || "";
+            if (item.thumbnail) {
+              thumbPreview.src = item.thumbnail;
+              thumbPreview.classList.remove("hidden");
+              thumbStatus.textContent = "Foto lama dimuat. Pilih foto baru kalau mau ganti.";
+            }
           });
         });
 
