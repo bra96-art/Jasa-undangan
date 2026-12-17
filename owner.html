@@ -14,7 +14,7 @@
       <div class="text-center mb-6">
         <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-3"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
         <h1 class="text-2xl font-bold text-white">Dashboard Owner</h1>
-        <p class="text-xs text-slate-400 mt-1">Bikin Paket, Bikin Pembeli, Atur Animasi & Desain</p>
+        <p class="text-xs text-slate-400 mt-1">Bikin Paket, Bikin Pembeli, Atur Animasi, Amplop & Desain</p>
       </div>
       <form id="owner-login-form" class="space-y-4">
         <div><label class="block text-xs font-semibold text-slate-400 mb-1">Email Owner</label><input type="email" id="owner-email" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500"></div>
@@ -45,7 +45,7 @@
 
       <!-- 3. BIKIN PAKET DULU -->
       <section class="bg-slate-900 border border-amber-500/30 rounded-3xl p-6 space-y-6">
-        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i><span>3. Bikin Paket Jualan - Isi Full Desain Disini</span></h2><p class="text-xs text-slate-400 mt-0.5">Bikin dulu disini, baru muncul di No.1. Desain + Animasi dikunci Owner. Galeri / Amplop / RSVP default disini, tapi pembeli boleh ubah sendiri nanti.</p></div>
+        <div><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i><span>3. Bikin Paket Jualan - Isi Full Desain Disini</span></h2><p class="text-xs text-slate-400 mt-0.5">Bikin dulu disini, baru muncul di No.1. Desain + Animasi + Tipe Amplop dikunci Owner. Galeri / Amplop / RSVP / Bingkai / E-Wallet default disini, tapi pembeli boleh ubah sesuai haknya.</p></div>
         <form id="template-form" class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
           <input type="hidden" id="tpl-id">
           <input type="text" id="tpl-name" required placeholder="Nama Paket (misal: Paket Hemat Nikah)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
@@ -71,6 +71,33 @@
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Bingkai Foto Cover Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-frame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="bulat">Bulat</option><option value="kotak">Kotak</option><option value="love">Love</option><option value="lonjong">Lonjong</option></select></div>
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Amplop Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-amplop" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="off">OFF - Gak Ada Amplop</option><option value="transfer">Transfer Saja</option><option value="kado">Kado Saja</option><option value="transfer-kado">Transfer + Kado</option></select></div>
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">RSVP Default - Pembeli Boleh Ubah Nanti</label><select id="tpl-rsvp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="on">ON - Tampil</option><option value="off">OFF - Sembunyi</option></select></div>
+
+          <!-- Hak W: Tipe Amplop Eksklusif (hanya 1 aktif) & E-Wallet Default -->
+          <div>
+            <label class="block text-xs font-semibold text-amber-300 mb-1">Tipe Amplop Default (Hak Owner - Hanya 1 Aktif)</label>
+            <select id="tpl-amplop-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+              <option value="inline">Langsung di Halaman (Seperti RSVP)</option>
+              <option value="click-tab">Klik Baru Muncul Tab Amplop</option>
+              <option value="iphone-sheet">Tombol Gaya iPhone (Keluar Tab dari Bawah)</option>
+              <option value="draggable-btn">Tombol Bisa Digeser (Klik Keluar Tab)</option>
+              <option value="none">OFF Semua (Tidak Ada Tipe Amplop)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-300 mb-1">E-Wallet / Bank Default (Hak Owner & Pembeli)</label>
+            <select id="tpl-wallet" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+              <option value="dana">DANA</option>
+              <option value="ovo">OVO</option>
+              <option value="bca">BCA</option>
+              <option value="seabank">SeaBank</option>
+              <option value="mandiri">Mandiri</option>
+              <option value="bni">BNI</option>
+              <option value="bri">BRI</option>
+              <option value="gopay">GoPay</option>
+              <option value="shopeepay">ShopeePay</option>
+            </select>
+          </div>
+
           <div class="md:col-span-2 space-y-2">
             <input type="file" id="tpl-thumb-file" accept="image/*" class="hidden">
             <button type="button" id="btn-upload-thumb" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">📸 Pilih Foto Thumbnail Paket - Upload ke Cloudinary</button>
@@ -119,7 +146,7 @@
       <!-- 2. ATUR TIAP UNDANGAN -->
       <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
         <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i><span>2. Atur Tiap Undangan - Override Khusus (Hanya Owner)</span></h2>
-        <p class="text-xs text-slate-400">Buat ngubah 1 undangan doang kalau ada request khusus. Animasi cuma Owner yang bisa ubah disini. Galeri / Amplop / RSVP / Bingkai juga bisa diubah Owner disini, tapi pembeli juga bisa ubah sendiri di dashboard nya.</p>
+        <p class="text-xs text-slate-400">Buat ngubah 1 undangan doang kalau ada request khusus. Animasi & Tipe Amplop cuma Owner yang bisa ubah disini. Galeri / Amplop / RSVP / Bingkai / E-Wallet juga bisa diubah Owner disini, tapi pembeli juga bisa ubah sendiri di dashboard nya.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Undangan</label><select id="config-slug" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="">-- Pilih Slug --</option></select></div>
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Animasi - Dikunci Owner (bisa mix)</label><div class="flex flex-wrap gap-2">
@@ -137,6 +164,32 @@
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Bingkai Foto Cover (Pembeli juga bisa ubah)</label><select id="config-frame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="bulat">Bulat</option><option value="kotak">Kotak</option><option value="love">Love</option><option value="lonjong">Lonjong</option></select></div>
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">Amplop Digital (Pembeli juga bisa ubah)</label><select id="config-amplop" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="off">OFF - Gak Ada Amplop</option><option value="transfer">Transfer Saja</option><option value="kado">Kado Saja</option><option value="transfer-kado">Transfer + Kado</option></select></div>
           <div><label class="block text-xs font-semibold text-slate-400 mb-1">RSVP (Pembeli juga bisa ubah)</label><select id="config-rsvp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"><option value="on">ON - Tampil</option><option value="off">OFF - Sembunyi</option></select></div>
+
+          <!-- Hak W: Tipe Amplop Eksklusif & E-Wallet -->
+          <div>
+            <label class="block text-xs font-semibold text-amber-300 mb-1">Tipe Amplop (Hak Owner - Hanya 1 Aktif)</label>
+            <select id="config-amplop-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+              <option value="inline">Langsung di Halaman (Seperti RSVP)</option>
+              <option value="click-tab">Klik Baru Muncul Tab Amplop</option>
+              <option value="iphone-sheet">Tombol Gaya iPhone (Keluar Tab dari Bawah)</option>
+              <option value="draggable-btn">Tombol Bisa Digeser (Klik Keluar Tab)</option>
+              <option value="none">OFF Semua (Tidak Ada Tipe Amplop)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-300 mb-1">E-Wallet / Bank (Hak Owner & Pembeli)</label>
+            <select id="config-wallet" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+              <option value="dana">DANA</option>
+              <option value="ovo">OVO</option>
+              <option value="bca">BCA</option>
+              <option value="seabank">SeaBank</option>
+              <option value="mandiri">Mandiri</option>
+              <option value="bni">BNI</option>
+              <option value="bri">BRI</option>
+              <option value="gopay">GoPay</option>
+              <option value="shopeepay">ShopeePay</option>
+            </select>
+          </div>
         </div>
         <button type="button" id="btn-save-config" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Simpan Setting Per-Undangan</button>
         <p id="config-status" class="hidden text-xs p-3 rounded-xl"></p>
@@ -205,7 +258,7 @@
       if(!id){ info.textContent="Belum ada paket. Scroll ke bawah ke No.3, bikin paket dulu ya bro."; return; }
       const p = templatesStore.get(id);
       if(!p) return;
-      info.innerHTML = `Dipilih: <b>${escapeHtml(p.name||"")}</b> - ${escapeHtml(p.price||"")} | Desain: ${escapeHtml(p.themeKey||"")} | Animasi: ${(p.animations||[]).join(", ")||"none"} | Galeri: ${escapeHtml(p.galleryStyle||"")} | Amplop: ${escapeHtml(p.amplopMode||"")} | RSVP: ${p.rsvpEnabled===false?"OFF":"ON"}`;
+      info.innerHTML = `Dipilih: <b>${escapeHtml(p.name||"")}</b> - ${escapeHtml(p.price||"")} | Desain: ${escapeHtml(p.themeKey||"")} | Animasi: ${(p.animations||[]).join(", ")||"none"} | Galeri: ${escapeHtml(p.galleryStyle||"")} | Amplop: ${escapeHtml(p.amplopMode||"")} | Tipe Amplop: ${escapeHtml(p.amplopType||"inline")} | Wallet: ${escapeHtml((p.walletProvider||"dana").toUpperCase())} | RSVP: ${p.rsvpEnabled===false?"OFF":"ON"}`;
     });
     document.getElementById("create-buyer-form").addEventListener("submit", async (e)=>{
       e.preventDefault();
@@ -226,7 +279,6 @@
       btnCreate.disabled=true; btnCreate.textContent="⏳ Lagi Bikin Akun...";
       let warnMsg = "";
       try{
-        // FIX BUG 1: Cek slug duplikat dulu, jangan timpa
         const existing = await getDoc(doc(db,"invitations",slug));
         if(existing.exists()){ statusEl.textContent=`❌ Slug "${slug}" udah dipake sama ${existing.data().groomNick||""} & ${existing.data().brideNick||""}. Ganti slug lain bro, misal ${slug}-2`; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); return; }
         let buyerUid = "";
@@ -240,6 +292,8 @@
             warnMsg = `⚠️ Email <b>${escapeHtml(email)}</b> udah pernah dibikin. Undangan tetep gua bikin, Pembeli login pake sandi lama nya.<br>`;
           } else { throw authErr; }
         }
+        const amplopType = paket.amplopType || "inline";
+        const amplopMode = amplopType === "none" ? "off" : (paket.amplopMode || "off");
         await setDoc(doc(db,"invitations",slug),{
           groomNick:groom, brideNick:bride, groomFull:groom, brideFull:bride,
           ownerEmail:email, ownerUid: buyerUid || "",
@@ -249,12 +303,16 @@
           musicUrl: music||"", musicName: music ? "Lagu dari Owner" : "",
           quote: "", quoteTranslation: "",
           closingText: "", closingSalam: "Kami yang berbahagia,",
-          kadoAddress: "", showCoverPhoto: true,
+          kadoAddress: "", qrisUrl: "",
+          walletProvider: paket.walletProvider || "dana",
+          walletNumber: "", walletHolder: "",
+          showCoverPhoto: true,
           status:"pending", expiresAt:"",
           animations: Array.isArray(paket.animations) ? paket.animations : [],
           galleryStyle: paket.galleryStyle || "kotak-kecil",
           frameStyle: paket.frameStyle || "bulat",
-          amplopMode: paket.amplopMode || "off",
+          amplopMode: amplopMode,
+          amplopType: amplopType,
           rsvpEnabled: paket.rsvpEnabled !== false,
           createdByOwner:true, createdAt:new Date().toISOString()
         });
@@ -287,6 +345,8 @@
         document.getElementById("config-gallery").value = d.galleryStyle || "kotak-kecil";
         document.getElementById("config-frame").value = d.frameStyle || "bulat";
         document.getElementById("config-amplop").value = d.amplopMode || "off";
+        document.getElementById("config-amplop-type").value = d.amplopType || "inline";
+        document.getElementById("config-wallet").value = d.walletProvider || "dana";
         document.getElementById("config-rsvp").value = d.rsvpEnabled === false ? "off" : "on";
         statusEl.textContent = "Setting lama untuk " + slug + " udah ke-load. Tinggal ubah lalu Simpan.";
         statusEl.className = "text-xs p-3 rounded-xl bg-slate-800 text-slate-200"; statusEl.classList.remove("hidden");
@@ -299,17 +359,19 @@
       const anims=[...document.querySelectorAll(".anim-check:checked")].map(c=>c.value);
       const gallery=document.getElementById("config-gallery").value;
       const frame=document.getElementById("config-frame").value;
-      const amplop=document.getElementById("config-amplop").value;
+      const amplopType=document.getElementById("config-amplop-type").value;
+      const walletProvider=document.getElementById("config-wallet").value;
+      const amplop=amplopType==="none"?"off":document.getElementById("config-amplop").value;
       const rsvp=document.getElementById("config-rsvp").value==="on";
       try{
-        await updateDoc(doc(db,"invitations",slug),{ animations:anims, galleryStyle:gallery, frameStyle:frame, amplopMode:amplop, rsvpEnabled:rsvp });
-        statusEl.textContent="✅ Tersimpan! Animasi: "+(anims.join(", ")||"none")+" | Galeri: "+gallery+" | Amplop: "+amplop+" | RSVP: "+(rsvp?"ON":"OFF");
+        await updateDoc(doc(db,"invitations",slug),{ animations:anims, galleryStyle:gallery, frameStyle:frame, amplopMode:amplop, amplopType:amplopType, walletProvider:walletProvider, rsvpEnabled:rsvp });
+        statusEl.textContent="✅ Tersimpan! Animasi: "+(anims.join(", ")||"none")+" | Galeri: "+gallery+" | Amplop: "+amplop+" | Tipe Amplop: "+amplopType+" | Wallet: "+walletProvider.toUpperCase()+" | RSVP: "+(rsvp?"ON":"OFF");
         statusEl.className="text-xs p-3 rounded-xl bg-emerald-500/20 text-emerald-100"; statusEl.classList.remove("hidden");
       }catch(err){ statusEl.textContent="Gagal simpan: "+err.message; statusEl.className="text-xs p-3 rounded-xl bg-rose-500/20 text-rose-200"; statusEl.classList.remove("hidden"); }
     });
     const tplForm=document.getElementById("template-form");
     document.getElementById("btn-reset-tpl").addEventListener("click",()=>{ tplForm.reset(); document.getElementById("tpl-id").value=""; document.querySelectorAll(".tpl-anim-check").forEach(c=>c.checked=false); thumbPreview.classList.add("hidden"); thumbPreview.src=""; thumbStatus.textContent="Belum ada foto."; });
-    tplForm.addEventListener("submit", async (e)=>{ e.preventDefault(); const rawId=document.getElementById("tpl-id").value||"tpl-"+Date.now(); const name=document.getElementById("tpl-name").value.trim(); const themeKey=document.getElementById("tpl-key").value; const price=document.getElementById("tpl-price").value.trim(); const thumbnail=document.getElementById("tpl-thumb").value.trim(); const previewSlug=sanitizeSlug(document.getElementById("tpl-preview-slug").value); const animations=[...document.querySelectorAll(".tpl-anim-check:checked")].map(c=>c.value); const galleryStyle=document.getElementById("tpl-gallery").value; const frameStyle=document.getElementById("tpl-frame").value; const amplopMode=document.getElementById("tpl-amplop").value; const rsvpEnabled=document.getElementById("tpl-rsvp").value==="on"; if(!isSafeUrl(thumbnail)){ alert("Upload dulu foto nya bro."); return; } await setDoc(doc(db,"templates",rawId),{name,themeKey,price,thumbnail,previewSlug,animations,galleryStyle,frameStyle,amplopMode,rsvpEnabled,updatedAt:new Date().toISOString()}); tplForm.reset(); document.getElementById("tpl-id").value=""; document.querySelectorAll(".tpl-anim-check").forEach(c=>c.checked=false); thumbPreview.classList.add("hidden"); });
+    tplForm.addEventListener("submit", async (e)=>{ e.preventDefault(); const rawId=document.getElementById("tpl-id").value||"tpl-"+Date.now(); const name=document.getElementById("tpl-name").value.trim(); const themeKey=document.getElementById("tpl-key").value; const price=document.getElementById("tpl-price").value.trim(); const thumbnail=document.getElementById("tpl-thumb").value.trim(); const previewSlug=sanitizeSlug(document.getElementById("tpl-preview-slug").value); const animations=[...document.querySelectorAll(".tpl-anim-check:checked")].map(c=>c.value); const galleryStyle=document.getElementById("tpl-gallery").value; const frameStyle=document.getElementById("tpl-frame").value; const amplopType=document.getElementById("tpl-amplop-type").value; const walletProvider=document.getElementById("tpl-wallet").value; const amplopMode=amplopType==="none"?"off":document.getElementById("tpl-amplop").value; const rsvpEnabled=document.getElementById("tpl-rsvp").value==="on"; if(!isSafeUrl(thumbnail)){ alert("Upload dulu foto nya bro."); return; } await setDoc(doc(db,"templates",rawId),{name,themeKey,price,thumbnail,previewSlug,animations,galleryStyle,frameStyle,amplopMode,amplopType,walletProvider,rsvpEnabled,updatedAt:new Date().toISOString()}); tplForm.reset(); document.getElementById("tpl-id").value=""; document.querySelectorAll(".tpl-anim-check").forEach(c=>c.checked=false); thumbPreview.classList.add("hidden"); });
     function loadTemplates(){
       if(unsubTemplates) unsubTemplates();
       unsubTemplates=onSnapshot(collection(db,"templates"),(snap)=>{
@@ -318,9 +380,9 @@
         const paketSel=document.getElementById("buyer-paket"); const prevPaket=paketSel.value;
         if(snap.empty){ paketSel.innerHTML=`<option value="">-- Bikin Paket Dulu di No.3 --</option>`; document.getElementById("buyer-paket-info").textContent="Belum ada paket. Scroll ke bawah ke No.3, bikin paket dulu ya bro."; listEl.innerHTML=`<p class="text-xs text-slate-400 col-span-full">Belum ada paket. Bikin paket pertama lu di form atas. Nanti paket ini yang muncul di No.1 dan di Halaman Depan.</p>`; return; }
         paketSel.innerHTML=`<option value="">-- Pilih Paket --</option>`+snap.docs.map(d=>{ const t=d.data(); return `<option value="${escapeAttr(d.id)}">${escapeHtml(t.name||"")} - ${escapeHtml(t.price||"")} (${escapeHtml(t.themeKey||"")})</option>`; }).join(""); if(prevPaket) paketSel.value=prevPaket;
-        const cards=[]; snap.docs.forEach(d=>{ const t=d.data(); templatesStore.set(d.id,{id:d.id,...t}); const safeThumb=isSafeUrl(t.thumbnail)?t.thumbnail:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"; cards.push(`<div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col"><img src="${escapeAttr(safeThumb)}" class="h-36 w-full object-cover"><div class="p-4 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm text-white">${escapeHtml(t.name)}</h3><span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${escapeHtml(t.themeKey)}</span></div><p class="text-xs text-emerald-400 font-semibold mt-1">${escapeHtml(t.price)}</p><p class="text-[11px] text-slate-400 mt-1">Animasi: ${escapeHtml((t.animations||[]).join(", ")||"none")} | Galeri: ${escapeHtml(t.galleryStyle||"")} | Amplop: ${escapeHtml(t.amplopMode||"")} | RSVP: ${t.rsvpEnabled===false?"OFF":"ON"}</p></div><div class="flex gap-2 mt-4 pt-3 border-t border-slate-800"><button type="button" data-id="${escapeAttr(d.id)}" class="btn-edit-tpl flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Edit</button><button type="button" data-del="${escapeAttr(d.id)}" class="btn-del-tpl py-1.5 px-3 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">Hapus</button></div></div></div>`); });
+        const cards=[]; snap.docs.forEach(d=>{ const t=d.data(); templatesStore.set(d.id,{id:d.id,...t}); const safeThumb=isSafeUrl(t.thumbnail)?t.thumbnail:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"; cards.push(`<div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col"><img src="${escapeAttr(safeThumb)}" class="h-36 w-full object-cover"><div class="p-4 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm text-white">${escapeHtml(t.name)}</h3><span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${escapeHtml(t.themeKey)}</span></div><p class="text-xs text-emerald-400 font-semibold mt-1">${escapeHtml(t.price)}</p><p class="text-[11px] text-slate-400 mt-1">Animasi: ${escapeHtml((t.animations||[]).join(", ")||"none")} | Galeri: ${escapeHtml(t.galleryStyle||"")} | Amplop: ${escapeHtml(t.amplopMode||"")} (${escapeHtml(t.amplopType||"inline")}) | Wallet: ${escapeHtml((t.walletProvider||"dana").toUpperCase())} | RSVP: ${t.rsvpEnabled===false?"OFF":"ON"}</p></div><div class="flex gap-2 mt-4 pt-3 border-t border-slate-800"><button type="button" data-id="${escapeAttr(d.id)}" class="btn-edit-tpl flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Edit</button><button type="button" data-del="${escapeAttr(d.id)}" class="btn-del-tpl py-1.5 px-3 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">Hapus</button></div></div></div>`); });
         listEl.innerHTML=cards.join("");
-        listEl.querySelectorAll(".btn-edit-tpl").forEach(btn=>{ btn.addEventListener("click",()=>{ const item=templatesStore.get(btn.dataset.id); if(!item) return; document.getElementById("tpl-id").value=item.id; document.getElementById("tpl-name").value=item.name||""; document.getElementById("tpl-key").value=item.themeKey||"jawa-kraton"; document.getElementById("tpl-price").value=item.price||""; document.getElementById("tpl-thumb").value=item.thumbnail||""; document.getElementById("tpl-preview-slug").value=item.previewSlug||""; document.getElementById("tpl-gallery").value=item.galleryStyle||"kotak-kecil"; document.getElementById("tpl-frame").value=item.frameStyle||"bulat"; document.getElementById("tpl-amplop").value=item.amplopMode||"off"; document.getElementById("tpl-rsvp").value=item.rsvpEnabled===false?"off":"on"; const anims=Array.isArray(item.animations)?item.animations:[]; document.querySelectorAll(".tpl-anim-check").forEach(c=>{ c.checked=anims.includes(c.value); }); if(item.thumbnail){ thumbPreview.src=item.thumbnail; thumbPreview.classList.remove("hidden"); } window.scrollTo({top:0,behavior:"smooth"}); }); });
+        listEl.querySelectorAll(".btn-edit-tpl").forEach(btn=>{ btn.addEventListener("click",()=>{ const item=templatesStore.get(btn.dataset.id); if(!item) return; document.getElementById("tpl-id").value=item.id; document.getElementById("tpl-name").value=item.name||""; document.getElementById("tpl-key").value=item.themeKey||"jawa-kraton"; document.getElementById("tpl-price").value=item.price||""; document.getElementById("tpl-thumb").value=item.thumbnail||""; document.getElementById("tpl-preview-slug").value=item.previewSlug||""; document.getElementById("tpl-gallery").value=item.galleryStyle||"kotak-kecil"; document.getElementById("tpl-frame").value=item.frameStyle||"bulat"; document.getElementById("tpl-amplop").value=item.amplopMode||"off"; document.getElementById("tpl-amplop-type").value=item.amplopType||"inline"; document.getElementById("tpl-wallet").value=item.walletProvider||"dana"; document.getElementById("tpl-rsvp").value=item.rsvpEnabled===false?"off":"on"; const anims=Array.isArray(item.animations)?item.animations:[]; document.querySelectorAll(".tpl-anim-check").forEach(c=>{ c.checked=anims.includes(c.value); }); if(item.thumbnail){ thumbPreview.src=item.thumbnail; thumbPreview.classList.remove("hidden"); } window.scrollTo({top:0,behavior:"smooth"}); }); });
         listEl.querySelectorAll(".btn-del-tpl").forEach(btn=>{ btn.addEventListener("click", async ()=>{ if(confirm("Yakin mau hapus paket ini? Undangan yang udah pake paket ini gak ikut kehapus, aman.")){ await deleteDoc(doc(db,"templates",btn.dataset.del)); } }); });
       });
     }
