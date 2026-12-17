@@ -15,7 +15,7 @@
         <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto mb-3"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
         <h1 class="text-2xl font-bold text-slate-900">Dashboard Pembeli</h1>
         <p class="text-xs text-slate-500 mt-1">Masuk untuk mengatur isi, foto, musik, cerita cinta, dan tamu undangan</p>
-        <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 p-2 rounded-xl mt-3">Login pakai Email + Sandi yang dikasih Owner.<br>🔒 Dikunci Owner: Tema / Desain & Animasi. Mau ganti = Upgrade Paket, chat Owner ya.<br>✅ Boleh Pembeli Ubah: Foto, MP3, Teks, Bingkai Foto, Gaya Galeri, Amplop, RSVP, Sandi.</p>
+        <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 p-2 rounded-xl mt-3">Login pakai Email + Sandi yang dikasih Owner.<br>🔒 Dikunci Owner: Tema / Desain, Animasi & Tipe Amplop.<br>✅ Boleh Pembeli Ubah: Foto, MP3, Teks, Bingkai Foto, Gaya Galeri, Amplop, E-Wallet, QRIS, RSVP, Sandi.</p>
       </div>
       <form id="login-form" class="space-y-4">
         <div><label class="block text-xs font-semibold text-slate-600 mb-1">Email</label><input type="email" id="login-email" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-slate-900"></div>
@@ -46,7 +46,7 @@
     <main class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
       <div id="info-banner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed"></div>
 
-      <!-- TAMU BULK 50 - REVISI FINAL -->
+      <!-- TAMU BULK 50 -->
       <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm">
         <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2"><i data-lucide="send" class="w-4 h-4 text-amber-600"></i><span>Daftar Tamu - Tempel 50 Nama Sekaligus</span></h2>
         <p class="text-xs text-slate-500 mb-4">Tempel nama tamu, 1 nama 1 baris. Maksimal <b>50 tamu</b> per undangan. Kalau udah 50, hapus dulu yang lama baru bisa nambah baru. Nama kesimpen di database, kalau refresh HP / keluar masuk lagi gak ilang. Hapus manual kalau mau.<br><span class="text-slate-400">Catatan: Kalau nama dihapus dari sini, link lama yang udah terlanjur dikirim ke tamu itu tetep bisa dibuka. Yang kehapus cuma daftarnya aja, biar tamu gak gagal buka gara-gara kehapus gak sengaja.</span></p>
@@ -70,7 +70,7 @@
       <form id="invitation-form" class="space-y-6">
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm">
           <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-amber-600"></i><span>Tema Utama, Variasi Sub-Tema & Pengaturan Dasar</span></h2>
-          <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 p-2.5 rounded-xl mb-4">🔒 Tema & Animasi dikunci Owner. Mau ganti desain = Upgrade Paket, chat Owner ya.<br>✅ Yang boleh lu ubah di bawah: Bingkai Foto, Gaya Galeri, Amplop, RSVP, Foto, MP3, Teks.</p>
+          <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 p-2.5 rounded-xl mb-4">🔒 Tema, Animasi & Tipe Amplop dikunci Owner.<br>✅ Yang boleh lu ubah di bawah: Bingkai Foto, Gaya Galeri, Amplop, E-Wallet, QRIS, RSVP, Foto, MP3, Teks.</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Slug / ID Unik Link Undangan (Dikunci Owner)</label>
@@ -110,7 +110,7 @@
 
         <section class="bg-white rounded-3xl border border-emerald-200 p-6 shadow-sm space-y-4">
           <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-emerald-600"></i><span>Pengaturan Yang Boleh Kamu Ubah Sendiri</span></h2>
-          <p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">Ini bebas lu ubah kapan aja, gak perlu chat Owner. Yang dikunci cuma Tema & Animasi aja.</p>
+          <p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">Ini bebas lu ubah kapan aja, gak perlu chat Owner. Yang dikunci cuma Tema, Animasi & Tipe Amplop aja.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Bingkai Foto Cover / Border Foto (Boleh Ubah)</label><select id="buyer-frame" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-white"><option value="bulat">Bulat</option><option value="kotak">Kotak</option><option value="love">Love</option><option value="lonjong">Lonjong</option></select></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Gaya Galeri (Boleh Ubah)</label><select id="buyer-gallery" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-white"><option value="kotak-kecil">Kotak Kecil</option><option value="bulet-kecil">Bulet Kecil</option><option value="bulat-kotak-besar">Bulat + Kotak Besar</option><option value="kotak-besar">Kotak Besar</option><option value="kotak-kecil-bulet">Kotak Kecil + Bulet</option></select></div>
@@ -118,6 +118,7 @@
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">RSVP (Boleh Ubah)</label><select id="buyer-rsvp" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-white"><option value="on">ON - Tampil</option><option value="off">OFF - Sembunyi</option></select></div>
           </div>
           <p id="buyer-anim-label" class="text-[11px] text-slate-500">Animasi dari Owner: - (Dikunci, mau ganti chat Owner)</p>
+          <p id="buyer-amplop-type-label" class="text-[11px] text-slate-500">Tipe Amplop dari Owner: inline (Dikunci, mau ganti chat Owner)</p>
         </section>
 
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm">
@@ -174,6 +175,7 @@
             <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Link Google Maps</label><input type="url" id="maps-url" placeholder="https://maps.google.com/..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></div>
           </div>
         </section>
+
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-6">
           <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="image" class="w-4 h-4 text-amber-600"></i><span>Foto Sampul, Galeri & Musik MP3 (Cloudinary)</span></h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -184,7 +186,7 @@
               <button type="button" data-upload-target="coverPhoto" data-preview="preview-cover-photo" data-file-input="file-cover-photo" class="btn-cloud-upload px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Upload Foto Sampul</button>
               <input type="hidden" id="url-cover-photo">
               <div class="mt-3 flex items-center gap-2">
-                <label class="text-xs font-semibold text-slate-600">Tampilkan Foto di Hal 10 (Cover Penutup)?</label>
+                <label class="text-xs font-semibold text-slate-600">Tampilkan Foto di Cover Penutup?</label>
                 <select id="show-cover-photo" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs bg-white"><option value="on">ON - Tampil</option><option value="off">OFF - Sembunyi</option></select>
               </div>
             </div>
@@ -200,27 +202,62 @@
         </section>
 
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4 text-amber-600"></i><span>Amplop Digital (Rekening / E-Wallet)</span></h2>
-          <p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">Mode Amplop lu atur di Pengaturan di atas (Transfer / Kado / Transfer+Kado / OFF). Di sini lu tinggal isi rekening & alamat kado nya.</p>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4 text-amber-600"></i><span>Amplop Digital (Rekening / E-Wallet & QRIS)</span></h2>
+          <p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">Mode Amplop lu atur di Pengaturan di atas (Transfer / Kado / Transfer+Kado / OFF). Di sini lu bisa pilih E-Wallet / Bank, isi rekening, alamat kado, dan upload gambar QRIS.</p>
           <p id="amplop-mode-label" class="text-xs font-semibold text-slate-700"></p>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Gaya Tampilan Amplop Digital (Info saja, mode dari Pengaturan di atas)</label>
-            <select id="gift-style" disabled class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-stone-100 text-slate-500"><option value="card">Kartu Biasa di Halaman</option><option value="floating-ios">Melayang ala Menu iPhone (Popup Bawah)</option><option value="hidden">Sembunyikan Amplop Digital</option></select>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Gaya Tampilan Amplop (Dikunci Owner)</label>
+              <select id="gift-style" disabled class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-stone-100 text-slate-500">
+                <option value="card">Kartu Biasa di Halaman</option>
+                <option value="floating-ios">Melayang ala Menu iPhone (Popup Bawah)</option>
+                <option value="hidden">Sembunyikan Amplop Digital</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih E-Wallet / Bank (Hak Pembeli)</label>
+              <select id="wallet-provider" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                <option value="dana">DANA</option>
+                <option value="ovo">OVO</option>
+                <option value="bca">BCA</option>
+                <option value="seabank">SeaBank</option>
+                <option value="mandiri">Mandiri</option>
+                <option value="bni">BNI</option>
+                <option value="bri">BRI</option>
+                <option value="gopay">GoPay</option>
+                <option value="shopeepay">ShopeePay</option>
+              </select>
+            </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <input type="text" id="bank-name" placeholder="Nama Bank / E-Wallet" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
+            <input type="text" id="bank-name" placeholder="Label Tambahan / Cabang (opsional)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
             <input type="text" id="bank-number" placeholder="Nomor Rekening / No. HP" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
             <input type="text" id="bank-holder" placeholder="Atas Nama Penerima" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
           </div>
+
+          <!-- Upload QRIS (Hak Pembeli saat Amplop Aktif) -->
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+            <p class="text-xs font-semibold text-slate-700">Upload Gambar QRIS (Opsional — tampil saat Amplop aktif)</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <img id="preview-qris" src="" alt="Preview QRIS" class="hidden w-24 h-24 object-contain rounded-xl border border-stone-300 bg-white p-1">
+              <div class="flex-1 min-w-[200px]">
+                <input type="file" id="file-qris" accept="image/*" class="hidden">
+                <button type="button" id="btn-upload-qris" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Upload QRIS</button>
+                <button type="button" id="btn-remove-qris" class="ml-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold">Hapus QRIS</button>
+                <input type="hidden" id="url-qris">
+              </div>
+            </div>
+          </div>
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Kirim Kado (Hal 7 - kalau mode Kado / Transfer+Kado)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Kirim Kado (kalau mode Kado / Transfer+Kado)</label>
             <textarea id="kado-address" rows="2" placeholder="Contoh: Jl. Melati No. 12, Ciawi, Bogor, Jawa Barat 16720 - a.n. Pulan & Cocom" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
             <span class="text-[11px] text-slate-400">Kalau mode Kado saja tapi ini kosong, Amplop di Undangan bakal sembunyi.</span>
           </div>
         </section>
 
         <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-amber-600"></i><span>Penutup (Hal 9)</span></h2>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-amber-600"></i><span>Penutup</span></h2>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Teks Penutup</label><textarea id="closing-text" rows="3" placeholder="Merupakan suatu kehormatan..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea></div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Salam Penutup</label><input type="text" id="closing-salam" placeholder="Contoh: Kami yang berbahagia," class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></div>
         </section>
@@ -277,8 +314,8 @@
     let currentSlug = "";
     let unsubscribeRsvp = null;
     let unsubGuests = null;
-    let ownerLocked = { theme: "", animations: [] };
-    let buyerSettings = { galleryStyle: "kotak-kecil", frameStyle: "bulat", amplopMode: "off", rsvpEnabled: true };
+    let ownerLocked = { theme: "", animations: [], amplopType: "inline" };
+    let buyerSettings = { galleryStyle: "kotak-kecil", frameStyle: "bulat", amplopMode: "off", rsvpEnabled: true, walletProvider: "dana" };
     let guestsCache = [];
     const MAX_GUESTS = 50;
     const authView = document.getElementById("auth-view");
@@ -328,20 +365,24 @@
     }
     function fillForm(d) {
       const themeVal = d.theme || "jawa-kraton";
-      ownerLocked.theme = themeVal; ownerLocked.animations = d.animations || [];
+      ownerLocked.theme = themeVal;
+      ownerLocked.animations = d.animations || [];
+      ownerLocked.amplopType = d.amplopType || "inline";
       buyerSettings.galleryStyle = d.galleryStyle || "kotak-kecil";
       buyerSettings.frameStyle = d.frameStyle || "bulat";
       buyerSettings.amplopMode = d.amplopMode || "off";
       buyerSettings.rsvpEnabled = d.rsvpEnabled !== false;
+      buyerSettings.walletProvider = d.walletProvider || "dana";
       if ([...themeSelect.options].some(o => o.value === themeVal)) themeSelect.value = themeVal;
-      document.getElementById("locked-theme-label").textContent = "🔒 Tema: " + themeVal + " | Animasi: " + (ownerLocked.animations.join(", ") || "diatur Owner");
+      document.getElementById("locked-theme-label").textContent = "🔒 Tema: " + themeVal + " | Animasi: " + (ownerLocked.animations.join(", ") || "diatur Owner") + " | Tipe Amplop: " + ownerLocked.amplopType;
       document.getElementById("paket-label").textContent = d.paketName ? `📦 Paket: ${d.paketName} - ${d.paketPrice || ""}` : "";
       document.getElementById("buyer-frame").value = buyerSettings.frameStyle;
       document.getElementById("buyer-gallery").value = buyerSettings.galleryStyle;
       document.getElementById("buyer-amplop").value = buyerSettings.amplopMode;
       document.getElementById("buyer-rsvp").value = buyerSettings.rsvpEnabled ? "on" : "off";
       document.getElementById("buyer-anim-label").textContent = "Animasi dari Owner: " + (ownerLocked.animations.join(", ") || "none") + " (Dikunci, mau ganti chat Owner)";
-      document.getElementById("amplop-mode-label").textContent = "Mode Amplop sekarang: " + buyerSettings.amplopMode + " (bisa lu ubah di Pengaturan di atas)";
+      document.getElementById("buyer-amplop-type-label").textContent = "Tipe Amplop dari Owner: " + ownerLocked.amplopType + " (Dikunci, mau ganti chat Owner)";
+      document.getElementById("amplop-mode-label").textContent = "Mode Amplop sekarang: " + buyerSettings.amplopMode + " | Tipe (Owner): " + ownerLocked.amplopType;
       document.getElementById("rsvp-mode-label").textContent = "RSVP sekarang: " + (buyerSettings.rsvpEnabled ? "ON" : "OFF") + " (bisa lu ubah di Pengaturan di atas)";
       populateSubthemes(themeVal, d.subTheme || "");
       document.getElementById("inv-quote").value = d.quote || "";
@@ -352,7 +393,8 @@
       document.getElementById("akad-time").value = d.akadTime || ""; document.getElementById("akad-location").value = d.akadLocation || "";
       document.getElementById("resepsi-time").value = d.resepsiTime || ""; document.getElementById("resepsi-location").value = d.resepsiLocation || "";
       document.getElementById("maps-url").value = d.mapsUrl || "";
-      document.getElementById("gift-style").value = d.giftStyle || "card";
+      document.getElementById("gift-style").value = ownerLocked.amplopType === "iphone-sheet" ? "floating-ios" : (ownerLocked.amplopType === "none" ? "hidden" : "card");
+      document.getElementById("wallet-provider").value = buyerSettings.walletProvider;
       document.getElementById("bank-name").value = d.bankName || ""; document.getElementById("bank-number").value = d.bankNumber || ""; document.getElementById("bank-holder").value = d.bankHolder || "";
       document.getElementById("kado-address").value = d.kadoAddress || "";
       document.getElementById("show-cover-photo").value = d.showCoverPhoto === false ? "off" : "on";
@@ -360,6 +402,7 @@
       if (isSafeMediaUrl(d.groomPhoto)) { document.getElementById("url-groom-photo").value = d.groomPhoto; document.getElementById("preview-groom-photo").src = d.groomPhoto; }
       if (isSafeMediaUrl(d.bridePhoto)) { document.getElementById("url-bride-photo").value = d.bridePhoto; document.getElementById("preview-bride-photo").src = d.bridePhoto; }
       if (isSafeMediaUrl(d.coverPhoto)) { document.getElementById("url-cover-photo").value = d.coverPhoto; document.getElementById("preview-cover-photo").src = d.coverPhoto; }
+      if (isSafeMediaUrl(d.qrisUrl)) { document.getElementById("url-qris").value = d.qrisUrl; const qPrev = document.getElementById("preview-qris"); qPrev.src = d.qrisUrl; qPrev.classList.remove("hidden"); }
       if (isSafeMediaUrl(d.musicUrl)) { document.getElementById("url-music").value = d.musicUrl; document.getElementById("name-music").value = d.musicName || "Lagu Undangan"; document.getElementById("music-status-text").textContent = d.musicName ? `Lagu aktif: ${d.musicName}` : "Lagu MP3 aktif tersimpan."; const audioPrev = document.getElementById("preview-audio"); audioPrev.src = d.musicUrl; audioPrev.classList.remove("hidden"); }
       galleryUrls = Array.isArray(d.gallery) ? d.gallery.filter(isSafeMediaUrl) : []; renderGalleryPreview();
       storyItems = Array.isArray(d.loveStory) ? d.loveStory.map(s => ({ year: s.year || "", title: s.title || "", desc: s.desc || "", photo: s.photo || "" })) : []; renderStoryEditor();
@@ -393,10 +436,39 @@
     async function uploadToCloudinary(file, resourceType = "auto") { const folderSlug = getActiveSlug() || "umum"; const formData = new FormData(); formData.append("file", file); formData.append("upload_preset", cloudinaryConfig.uploadPreset); formData.append("folder", `undangan/${folderSlug}`); const endpoint = `https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/${resourceType}/upload`; const res = await fetch(endpoint, { method: "POST", body: formData }); const data = await res.json(); if (!res.ok) throw new Error(data.error?.message || "Gagal upload ke Cloudinary"); return data.secure_url; }
     async function registerMusicToLibrary(url, title) { if (!isSafeMediaUrl(url)) return; try { await addDoc(collection(db, "music_library"), { title: title || "Lagu Pembeli", url, source: "buyer", uploadedBy: currentUser?.email || "pembeli", slug: getActiveSlug(), createdAt: new Date().toISOString() }); } catch (e) { console.warn("Pustaka musik belum bisa dicatat:", e.message); } }
     document.querySelectorAll(".btn-cloud-upload").forEach(btn => { const fileInput = document.getElementById(btn.dataset.fileInput); const previewImg = document.getElementById(btn.dataset.preview); const targetField = btn.dataset.uploadTarget; btn.addEventListener("click", () => fileInput.click()); fileInput.addEventListener("change", async () => { const file = fileInput.files[0]; if (!file) return; const errMsg = validateFile(file, "image"); if (errMsg) { alert(errMsg); fileInput.value = ""; return; } const originalText = btn.textContent; btn.disabled = true; btn.textContent = "Mengupload..."; try { const url = await uploadToCloudinary(file, "image"); previewImg.src = url; if (targetField === "groomPhoto") document.getElementById("url-groom-photo").value = url; if (targetField === "bridePhoto") document.getElementById("url-bride-photo").value = url; if (targetField === "coverPhoto") document.getElementById("url-cover-photo").value = url; } catch (err) { alert("Upload gagal: " + err.message); } finally { btn.disabled = false; btn.textContent = originalText; fileInput.value = ""; } }); });
+
+    // Upload QRIS Pembeli
+    const btnQrisUpload = document.getElementById("btn-upload-qris");
+    const fileQrisInput = document.getElementById("file-qris");
+    const btnQrisRemove = document.getElementById("btn-remove-qris");
+    btnQrisUpload.addEventListener("click", () => fileQrisInput.click());
+    fileQrisInput.addEventListener("change", async () => {
+      const file = fileQrisInput.files[0];
+      if (!file) return;
+      const errMsg = validateFile(file, "image");
+      if (errMsg) { alert(errMsg); fileQrisInput.value = ""; return; }
+      btnQrisUpload.disabled = true; btnQrisUpload.textContent = "Mengupload QRIS...";
+      try {
+        const url = await uploadToCloudinary(file, "image");
+        document.getElementById("url-qris").value = url;
+        const prev = document.getElementById("preview-qris");
+        prev.src = url; prev.classList.remove("hidden");
+      } catch (err) {
+        alert("Gagal upload QRIS: " + err.message);
+      } finally {
+        btnQrisUpload.disabled = false; btnQrisUpload.textContent = "Upload QRIS"; fileQrisInput.value = "";
+      }
+    });
+    btnQrisRemove.addEventListener("click", () => {
+      document.getElementById("url-qris").value = "";
+      const prev = document.getElementById("preview-qris");
+      prev.src = ""; prev.classList.add("hidden");
+    });
+
     const btnMusicUpload = document.getElementById("btn-upload-music"); const fileMusicInput = document.getElementById("file-music"); btnMusicUpload.addEventListener("click", () => fileMusicInput.click()); fileMusicInput.addEventListener("change", async () => { const file = fileMusicInput.files[0]; if (!file) return; const errMsg = validateFile(file, "audio"); if (errMsg) { alert(errMsg); fileMusicInput.value = ""; return; } btnMusicUpload.disabled = true; btnMusicUpload.textContent = "Mengupload MP3..."; try { const url = await uploadToCloudinary(file, "video"); const cleanTitle = file.name.replace(/\.[^/.]+$/, ""); document.getElementById("url-music").value = url; document.getElementById("name-music").value = cleanTitle; document.getElementById("music-status-text").textContent = `Terupload: ${file.name}`; const audioPrev = document.getElementById("preview-audio"); audioPrev.src = url; audioPrev.classList.remove("hidden"); await registerMusicToLibrary(url, cleanTitle); } catch (err) { alert("Gagal upload MP3: " + err.message); } finally { btnMusicUpload.disabled = false; btnMusicUpload.textContent = "Upload File MP3"; fileMusicInput.value = ""; } });
     const btnGalleryUpload = document.getElementById("btn-upload-gallery"); const fileGalleryInput = document.getElementById("file-gallery"); btnGalleryUpload.addEventListener("click", () => fileGalleryInput.click()); fileGalleryInput.addEventListener("change", async () => { const files = Array.from(fileGalleryInput.files); if (!files.length) return; for (const f of files) { const errMsg = validateFile(f, "image"); if (errMsg) { alert(`${f.name}: ${errMsg}`); fileGalleryInput.value = ""; return; } } btnGalleryUpload.disabled = true; btnGalleryUpload.textContent = `Mengupload (${files.length})...`; try { for (const file of files) { const url = await uploadToCloudinary(file, "image"); galleryUrls.push(url); } renderGalleryPreview(); } catch (err) { alert("Gagal upload galeri: " + err.message); } finally { btnGalleryUpload.disabled = false; btnGalleryUpload.textContent = "+ Tambah Foto Galeri"; fileGalleryInput.value = ""; } });
     function renderGalleryPreview() { const wrap = document.getElementById("gallery-preview-list"); wrap.innerHTML = galleryUrls.map((url, idx) => `<div class="relative group aspect-square rounded-xl overflow-hidden border border-stone-200 bg-white"><img src="${escapeAttr(url)}" alt="Galeri" class="w-full h-full object-cover"><button type="button" data-idx="${idx}" class="btn-remove-gallery absolute top-1 right-1 bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded-md opacity-90">Hapus</button></div>`).join(""); wrap.querySelectorAll(".btn-remove-gallery").forEach(b => { b.addEventListener("click", () => { galleryUrls.splice(Number(b.dataset.idx), 1); renderGalleryPreview(); }); }); }
-    document.getElementById("buyer-amplop").addEventListener("change", (e) => { document.getElementById("amplop-mode-label").textContent = "Mode Amplop sekarang: " + e.target.value + " (klik Simpan di bawah biar ke-save)"; });
+    document.getElementById("buyer-amplop").addEventListener("change", (e) => { document.getElementById("amplop-mode-label").textContent = "Mode Amplop sekarang: " + e.target.value + " | Tipe (Owner): " + ownerLocked.amplopType; });
     document.getElementById("buyer-rsvp").addEventListener("change", (e) => { document.getElementById("rsvp-mode-label").textContent = "RSVP sekarang: " + (e.target.value === "on" ? "ON" : "OFF") + " (klik Simpan di bawah biar ke-save)"; });
     document.getElementById("invitation-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const btn = document.getElementById("btn-save-invitation"); const feedback = document.getElementById("save-feedback"); feedback.textContent = "";
@@ -419,10 +491,13 @@
         coverPhoto: document.getElementById("url-cover-photo").value, showCoverPhoto: document.getElementById("show-cover-photo").value !== "off",
         musicUrl: document.getElementById("url-music").value, musicName: document.getElementById("name-music").value, gallery: galleryUrls,
         giftStyle: document.getElementById("gift-style").value,
+        walletProvider: document.getElementById("wallet-provider").value,
         bankName: document.getElementById("bank-name").value.trim(), bankNumber: document.getElementById("bank-number").value.trim(), bankHolder: document.getElementById("bank-holder").value.trim(),
+        qrisUrl: document.getElementById("url-qris").value,
         kadoAddress: document.getElementById("kado-address").value.trim(),
         closingText: document.getElementById("closing-text").value.trim(), closingSalam: document.getElementById("closing-salam").value.trim(),
         animations: ownerLocked.animations,
+        amplopType: ownerLocked.amplopType,
         galleryStyle: document.getElementById("buyer-gallery").value,
         frameStyle: document.getElementById("buyer-frame").value,
         amplopMode: document.getElementById("buyer-amplop").value,
@@ -431,14 +506,13 @@
       };
       try {
         const existingSnap = await getDoc(doc(db, "invitations", slug));
-        if (existingSnap.exists()) { payload.status = existingSnap.data().status || "pending"; payload.expiresAt = existingSnap.data().expiresAt || ""; payload.paketId = existingSnap.data().paketId || ""; payload.paketName = existingSnap.data().paketName || ""; payload.paketPrice = existingSnap.data().paketPrice || ""; }
+        if (existingSnap.exists()) { payload.status = existingSnap.data().status || "pending"; payload.expiresAt = existingSnap.data().expiresAt || ""; payload.paketId = existingSnap.data().paketId || ""; payload.paketName = existingSnap.data().paketName || ""; payload.paketPrice = existingSnap.data().paketPrice || ""; payload.amplopType = existingSnap.data().amplopType || ownerLocked.amplopType || "inline"; }
         else { payload.status = "pending"; payload.expiresAt = ""; }
         await setDoc(doc(db, "invitations", slug), payload, { merge: true });
         await setDoc(doc(db, "users", currentUser.uid), { email: currentUser.email, slug }, { merge: true });
         updateStatusUI(payload); updateGuestLinkGenerator(); listenRsvp(slug); feedback.textContent = "Perubahan berhasil disimpan!";
       } catch (err) { alert("Gagal menyimpan: " + err.message); } finally { btn.disabled = false; btn.textContent = "Simpan Perubahan Undangan"; }
     });
-    // TAMU BULK - 50 MAKS, KESIMPEN, PILIHAN A
     const guestBulkInput = document.getElementById("guest-bulk-input");
     const guestListBox = document.getElementById("guest-list-box");
     const guestCountEl = document.getElementById("guest-count");
